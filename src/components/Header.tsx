@@ -379,21 +379,9 @@ export function Header({ translatedSlugs }: { translatedSlugs: string[] }) {
           marginBottom: 'var(--header-mb)',
         }}
       >
-        {isHomePage && (
-          <>
-            <div className="order-last mt-[calc(theme(spacing.16)-theme(spacing.3))]" />
-            <Container
-              className="top-0 order-last -mb-3 pt-3"
-              style={{
-                position:
-                  'var(--header-position)' as React.CSSProperties['position'],
-              }}
-            ></Container>
-          </>
-        )}
         <div
           ref={headerRef}
-          className="top-0 z-10 h-16 pt-6"
+          className="top-0 z-10 h-16 flex-none pt-6"
           style={{
             position:
               'var(--header-position)' as React.CSSProperties['position'],
