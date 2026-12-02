@@ -112,7 +112,7 @@ const withMDX = nextMDX({
   options: {
     // Plugins are referenced by package name so Turbopack can serialize them
     remarkPlugins: ['remark-gfm', 'remark-math'],
-    rehypePlugins: ['rehype-slug', '@mapbox/rehype-prism', 'rehype-katex'],
+    rehypePlugins: ['rehype-slug', 'rehype-katex', '@mapbox/rehype-prism'],
   },
 })
 

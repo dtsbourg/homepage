@@ -1,0 +1,197 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import PhaseMap from '@/components/mdx/PhaseMap'
+import ogImage from '../og.png'
+
+export const article = {
+  author: 'Dylan Bourgeois',
+  date: '2026-12-02',
+  title: 'The swarm rider’s tax',
+  description:
+    'When a promising lead recruits a swarm of agents faster than the swarm can test its rivals, collaboration tips into herding. A phase map of collective reasoning, a two-basin model, and an experiment to find the tipping point.',
+  slug: 'swarm-riders-tax',
+  lang: 'en',
+  keywords: [
+    'multi-agent systems',
+    'agent swarms',
+    'collective intelligence',
+    'herding',
+    'exploration and exploitation',
+    'pitchfork bifurcation',
+    'consensus dynamics',
+    'LLM agents',
+  ],
+}
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+Everyone seems to be building an agent factory. Give it a problem on Friday and by Monday you can
+have a mountain of output and the same unsolved problem. How do you steer a swarm so it solves the
+problem instead of spending all weekend refining a bad idea?
+
+Give a promising idea enough help to find out whether it works, and give its strongest rival enough
+time to beat it. Our hypothesis is that collaboration tips into herding when a lead recruits
+followers faster than the swarm can test competing ideas. Here’s that hypothesis in the form of a
+phase diagram.
+
+<PhaseMap />
+
+To see how a team could cross the line into herding, imagine eight agents investigating a customer’s
+report of two confirmation emails for one order. One agent suspects a double-click. A colleague
+opens the browser to try it. Meanwhile, the agent reading the mail log has just seen the same order
+ID twice. So far, sharing the hunch has bought the team a cheap test, and the log investigation is
+still going.
+
+Rewind a minute and send the hunch to a few more agents. Three of them post that they’re testing
+double-clicks. The agent with the log offers to help. One entry below where it stopped, the mail
+service recorded a retry. All eight agents are still working. Nobody is reading the log.
+
+That abandoned line of inquiry is the swarm rider’s tax. It can be worth paying. Suppose the agent
+with the log gets another minute, reproduces the duplicate email by forcing a retry, and shares the
+test. Now the browser team has a good reason to change course. In both versions a message redirects
+the team. In the second, the recipients can check the reason for themselves.
+
+## What’s worth passing on?
+
+At Paradigm, Georgios Konstantopoulos and his team rebuilt Tempo in more than five languages in
+days. He calls this [“swarm riding”](https://www.paradigm.xyz/writing/swarms). Imagine making the
+call about what those teams share. One implementation finds a quicker way to read from disk. I’d
+send the benchmark to every team and let each try it on its own workload. If that same
+implementation happens to finish first, I’d give the others time to finish too. The version that
+takes another day to write might turn out to run twice as fast.
+
+To tell whether a team is getting that kind of payoff, we need to follow what happens to the
+alternatives after a result spreads.
+[Bespoke Labs](https://bespokelabs.ai/blog/how-models-explore-ideas) did the first part of that
+accounting for individual research runs. It grouped submissions by the method each used. Nearly half
+the runs spent all 24 hours in their opening “idea basin.” Ten submissions could be ten refinements
+of the same method. In a swarm, we could group attempts the same way across agents to ask how many
+different methods are still getting a fair test.
+
+We’d also want to know whether a discovery gets used outside the approach that produced it.
+[Anthropic](https://www.anthropic.com/research/multiagent-systems) found a similar distinction when
+it asked swarms of agents to build a fantasy game. Opus 4.8 agents merged most of their pull
+requests, but mostly by keeping to their own files. Sonnet 5 was the only model whose agents kept a
+high merge rate while regularly working on files their peers had touched. File sharing gives a clue
+about where to look. For the Tempo example, I’d want the stronger observation that a second
+implementation picked up the disk optimization, measured a gain, and kept pursuing its own design.
+That’s a team I’d put in the collective reasoning region.
+
+## Why draw a boundary at all?
+
+Give the swarm just two ideas, equally good. Half the agents work on each. Now move one agent from B
+to A. Independent exploration tends to undo that move. There are more agents on A who might wander
+back to B. Imitation can amplify it. A now has more advocates, and each new recruit becomes another
+advocate. Which force wins determines whether a 51–49 split shrinks or grows.
+
+In a simple model of those two forces, the balance changes at a precise threshold. Below it, either
+small lead fades. Above it, either idea can hold a lasting majority, even though the ideas are
+equally good. This change in stability is called a _pitchfork bifurcation_. The starting splits that
+lead to each stable majority form its _basin of attraction_. Even if a few agents leave the
+majority, the same pull can bring the team back. Where a real team produces its best work is a
+separate question we can answer by scoring what it produces.
+
+<details className="not-prose my-8 rounded-2xl border border-zinc-200 px-5 py-4 text-base text-zinc-700 dark:border-zinc-700/60 dark:text-zinc-300 [&_p]:mt-3">
+<summary className="cursor-pointer font-semibold text-zinc-900 dark:text-zinc-100">The two-basin model</summary>
+
+Let $m$ be the fraction working on A minus the fraction working on B. In the symmetric model,
+$\kappa$ sets the strength of majority reinforcement and $\mu$ is the rate at which an agent
+independently switches ideas.
+
+$$
+\frac{dm}{dt} = \frac{\kappa}{2}\, m\,(1 - m^2) - 2\mu m
+$$
+
+Near an even split, a small lead grows at rate $\kappa/2 - 2\mu$. Its sign changes at
+$\kappa = 4\mu$, the solid line in the map above. Above that threshold the stable splits are
+${m = \pm\sqrt{1 - 4\mu/\kappa}}$. The factor of four comes from these update rules. The model
+predicts the split between two equally good ideas. It has no measure of solution quality from which
+to calculate an optimum.
+
+The swarm in the figure adds one. Sixteen agents start on the double-click hunch. Each round, an
+agent switches leads with probability $\mu$, adopts the majority of three random peers with
+probability $\kappa$, and otherwise keeps working. An agent on the mail log reproduces the retry
+with a 3% chance per round. Once that test exists, an agent who checks with its peers switches to
+the log if any of the three is on it.
+
+</details>
+
+The toy model treats every agent as equally influential. In a real network, the same hunch can
+travel much farther from one starting point than another. In a
+[simulated naming game](https://arxiv.org/abs/2610.31165) using decision rules measured from
+language models, a minority committed to a new name could overturn an established convention. It
+took a smaller minority when its members occupied the best-connected positions: on the most uneven
+network, about a sixth as many as when they were placed at random. That experiment had an easy
+definition of success. Everyone could use the same name. For a reasoning task, we also need to know
+whether agreement produced a better answer.
+
+[Seier and colleagues](https://lukasseier.com/blog/opinimarl/) set up a game with an answer to get
+right. A thousand agents each saw a noisy clue about a hidden yes-or-no answer. They were trained to
+guess it while also being rewarded for agreeing with their neighbours. On a network copied from a
+real social-media community, the reward mix that best reproduced which accounts people there pay
+attention to leaned heavily toward agreement, and that conformity cost the agents accuracy. Even
+agents rewarded only for agreeing split into camps along the network’s fault lines.
+
+## Who gets the next message?
+
+To test whether sharing actually improves the answer, save every workspace when the first promising
+result appears. In one branch, keep the result private. In another, send it to two peers. In a
+third, broadcast it. Repeat with the evidence attached, and vary how much time agents get for fresh
+starts. Give every branch the same total compute, including the cost of reading the messages.
+
+[Wang, Chen and colleagues](https://arxiv.org/abs/2611.09798) ran a coarse version of this test. On
+twelve long optimization tasks, agents in a team of ten shared one plain forum. With 100 agents to
+spend, the best result from ten separate teams of ten was 27% higher on average than the best from
+100 agents working alone. The ten teams also beat a single team of 100 on all four tasks where the
+authors ran one, though from only a run or two each. Sharing paid, and so did keeping most of the
+swarm out of earshot. Those tasks came with a verifier that could score every attempt, and agents
+were asked to post the measured score with each change. The checkout team has no score to attach.
+
+My prediction is that a hunch is often worth sending to one agent who can test it, and a checked
+result is worth sending farther. Track which approaches survive, then grade the best solution on a
+held-out test. If broadcasting wins everywhere, the best results belong at the right edge of the
+map. If a hunch and a checked result have different sweet spots, a rider needs to know when to
+change course.
+
+## What should stay stable?
+
+I expect swarm builders to rediscover a classical control problem as soon as they try to tune how
+often agents talk. A guess prompts three replies. Each reply makes the guess more visible to the
+next agent. Suppose one agent then finds evidence against it. Does the group change course, or does
+it pull that agent back?
+[Classical consensus theory](https://authors.library.caltech.edu/records/t2gnt-vd720) gives us tools
+for asking how the answer depends on who hears whom and how late a message arrives. In some
+networks, a stability proof works by showing that a measure of disagreement decays to zero. Our
+eight agents could pass that test while blaming the wrong part of the checkout.
+
+For the checkout team, I’d want the reproducible test to survive a change of personnel and the
+double-click theory to be easy to dislodge. There’s a further wrinkle. The two-basin model gives the
+agents A and B at the outset. An agent reading the mail log can discover a third explanation, then
+write the test that lets everyone investigate it. A model of collective reasoning has to account for
+a message that changes the choices available to its recipients.
+
+[Model predictive control](https://sites.engineering.ucsb.edu/~jbraw/mpc/) offers one way to act on
+such a model. If the replays can predict which leads will survive the next few rounds, a rider can
+compare sending a clue to one tester with broadcasting it now, act once, and plan again when the
+test returns. I’d judge that rider against the best fixed sharing rule on the same compute budget.
+By Monday, which team has a solution that holds up on a case none of its agents saw on Friday?
+
+## Sources
+
+- Georgios Konstantopoulos,
+  [Effective swarm riding for engineers](https://www.paradigm.xyz/writing/swarms), Paradigm, 2026.
+- Bespoke Labs,
+  [How models explore ideas](https://bespokelabs.ai/blog/how-models-explore-ideas), 2026.
+- Anthropic,
+  [Patterns and problems in emerging multiagent systems](https://www.anthropic.com/research/multiagent-systems), 2026.
+- Passaro, Flint, Pastor-Satorras, Baronchelli and Aiello,
+  [Network topology shapes consensus and vulnerability in LLM populations](https://arxiv.org/abs/2610.31165), 2026.
+- Seier, Kaplowitz, Towers, Bailey and Foerster,
+  [Modelling opinion dynamics at scale with deep MARL](https://lukasseier.com/blog/opinimarl/), 2026.
+- Wang, Chen, Li, Chalamala and Liu,
+  [Test-time compute scales better with parallel agent teams](https://arxiv.org/abs/2611.09798), 2026.
+- Olfati-Saber and Murray,
+  [Consensus problems in networks of agents with switching topology and time-delays](https://authors.library.caltech.edu/records/t2gnt-vd720),
+  IEEE Transactions on Automatic Control, 2004.
+- Rawlings, Mayne and Diehl,
+  [Model predictive control: theory, computation, and design](https://sites.engineering.ucsb.edu/~jbraw/mpc/),
+  2nd ed., Nob Hill, 2017.
