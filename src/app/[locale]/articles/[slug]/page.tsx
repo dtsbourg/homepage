@@ -49,7 +49,7 @@ async function getOgImageUrl(article: ArticleWithSlug, locale: Locale) {
   const src = await getArticleOgImageSrc(article, locale)
 
   if (!src) {
-    return `${siteUrl}/portrait.jpg`
+    return `${siteUrl}/og/${locale}/${article.slug}/card.png`
   }
 
   return src.startsWith('http') ? src : new URL(src, siteUrl).toString()

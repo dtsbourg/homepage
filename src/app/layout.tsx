@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     siteName: 'Dylan Bourgeois',
     images: [
       {
-        url: `${siteUrl}/portrait.jpg`,
+        url: `${siteUrl}/og/site.png`,
         width: 1200,
         height: 630,
         alt: 'Dylan Bourgeois',
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     title: 'Dylan Bourgeois | Crafting Artificially Intelligent Minds',
     description:
       'Dylan Bourgeois is an AI researcher, engineer and entrepreneur based in New York City. Explore his thoughts on artificial intelligence, robotics, and their impact on society.',
-    images: [`${siteUrl}/portrait.jpg`],
+    images: [`${siteUrl}/og/site.png`],
     creator: '@dtsbourg',
   },
   robots: {
