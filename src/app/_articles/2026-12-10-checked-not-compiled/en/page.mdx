@@ -1,0 +1,340 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import FindingsTable from '@/components/mdx/law/FindingsTable'
+import GapSize from '@/components/mdx/law/GapSize'
+import GreenBuild from '@/components/mdx/law/GreenBuild'
+import LawHole from '@/components/mdx/law/LawHole'
+
+export const article = {
+  author: 'Dylan Bourgeois',
+  date: '2026-12-10',
+  title: 'Checked, not compiled: putting French law through a proof assistant',
+  description:
+    'A typo in a 2026 French decree left one community without a pay rate. A small checker found it in seconds, while the Lean proofs certified less than they seemed to. What formal methods can and can’t do for the law.',
+  slug: 'checked-not-compiled',
+  lang: 'en',
+  keywords: [
+    'law as code',
+    'formal verification',
+    'Lean 4',
+    'Z3',
+    'French law',
+    'computational law',
+    'legislative drafting',
+    'regression testing',
+  ],
+}
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+In France, towns band together into groupings that run buses, water and waste. The president of a
+mid-sized one, a _communauté d’agglomération_, is paid a percentage of a civil-service reference
+salary, and the percentage depends on how many people live there. For almost twenty-two years, the
+first row of the pay table read “De 20 000 à 49 999”, from 20,000 to 49,999 inhabitants.
+
+In May 2026 [a decree](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054110796) rewrote the
+table, and that row now reads “De 20 000 à 49 000”. The next row still starts at 50,000. Somebody
+typed three zeros where there should have been three nines, and a hole opened in the law between
+49,001 and 49,999 inhabitants.
+
+France has 230 of these communities. Exactly one of them lives in the hole: Grand Villeneuvois, in
+the south-west, official population 49,595.
+
+<LawHole />
+
+It is an easy mistake to understand and to repair. The same decree has the row right in its table
+for smaller groupings, so anyone can see what was meant. On the day it came out,
+[Maire-info](https://www.maire-info.com/statut-elu/indemnites-presidents-vice-presidents-depci-allocation-fin-mandat-decret-enfin-publie-article-30795),
+a daily for mayors, reported that the amounts had not changed. In November, the official archive
+still said 49 000.
+
+I found the row with a program that reads France’s legal codes and looks for numbers that fall
+between two rules. This year several teams have begun checking law with the tools mathematicians and
+engineers use to check proofs and software, and the results can sound as if statutes now compile. Do
+they? Having tried it on French law, here are four claims.
+
+1. **Law can be checked like code today.** The check that found this row takes three seconds to run
+   on the tables of the French codes.
+2. **The proof is the easy part.** The risk sits in turning a sentence into a formula, and no proof
+   checker looks at that step.
+3. **A gap is only a bug if someone can stand in it.** Most of the gaps a machine finds are a single
+   day or a single euro wide.
+4. **Law needs regression tests.** The most useful moment to run a check is when a text changes, and
+   before it is signed.
+
+## What does it mean to compile a law?
+
+The tool behind most of these projects is Lean, a programming language in which you can also write
+mathematical proofs. You state a theorem, you give the argument, and Lean accepts it only if every
+step follows. If the project builds, its theorems hold.
+
+Lexifina used it on the United States. [Its repository](https://github.com/lexifina/lean-us-law)
+holds the federal law in force, written in Lean, along with a list of 65,233 faults, 26,188 of them
+proved. About half of the faults are references that lead nowhere, such as a section citing another
+that has been repealed. [A second project](https://github.com/dg996/dvns-law), by the Italian group
+Dove Vanno I Nostri Soldi (“where our money goes”), did the same for Italy. It lists 1,658 errors,
+each with its own theorem, and again most are references to repealed provisions.
+
+Earlier this month, Michael Bommarito wrote
+[an essay](https://michaelbommarito.com/blog/compiling-the-law/) that asks what such projects have
+actually checked. He sorts the work into five levels, and they are the clearest map of the subject:
+
+- **Level 0** is the source. Is this the text that was enacted, or an editor’s copy of it?
+- **Level 1** is the structure. Does every section a law cites exist, and is it still in force?
+- **Level 2** is the numbers: amounts, dates, ages, and the words that compare them.
+- **Level 3** is rules you can run. Give the program a person’s situation and it returns what the
+  law says about them.
+- **Level 4** is judgment: what the facts were, and what a court makes of them. No compiler goes
+  there.
+
+The American proofs live at level 1. That work resembles what a linker does when a program is built:
+it checks that every name points at something that exists.
+
+France has a long history at level 3. The tax administration computes income tax with rules written
+in its own programming language, designed in 1990, for which researchers have built
+[a modern compiler](https://arxiv.org/abs/2011.07966). Two of them went on to co-create
+[Catala](https://arxiv.org/abs/2103.03198), a language for writing statutes as programs. While
+testing it on real texts, its authors found a bug in an official implementation.
+
+Level 2 is less crowded, and it is where the missing 999 inhabitants were.
+
+## How do you find a hole?
+
+The French state publishes its legal codes as open data, in a regular format, with every past
+version. The [audit](https://github.com/dtsbourg/fr-law-formal) reads 160,019 articles from that
+archive.
+
+Tables are the friendly case. Each row becomes a condition on a number. “De 20 000 à 49 000” turns
+into $20000 \le x \le 49000$, the next row into $50000 \le x \le 99999$, and so on. Then you ask a
+question: is there a number between two rows that satisfies none of these conditions? A program
+called a solver, here Microsoft’s Z3, is built for exactly this. It either produces such a number or
+establishes that there is none. For the decree of May 2026, it answers 49,001.
+
+That number is called a witness, and it is what makes this kind of check pleasant to work with. You
+don’t have to trust the program. You take its number, open the article, and see for yourself.
+
+Sentences are harder.
+[One article](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000027298318) of the Code de
+l’environnement bans appliances containing PCBs, the toxic oils once used in transformers. It says
+they are forbidden “from 1 January 2017 if the appliance was made before 1 January 1976”. An early
+version of the audit saw a date that had to be after 2017 and before 1976, and reported a
+contradiction. A person knows that the first date belongs to the ban and the second to the machine.
+To recover that, the audit uses CamemBERT, a language model trained on French, to work out which
+word each number is attached to, and compares only the numbers that describe the same thing.
+
+The article did have a gap, as it happens. Its three cases cover appliances made “before 1 January
+1976”, “after 1 January 1976 and before 1 January 1981”, and “after 1 January 1981”. An appliance
+made on either of those two New Year’s Days is covered by none of them.
+
+Some checks found nothing, and that is worth knowing too. French law separates statutes, voted by
+Parliament, from the decrees that carry them out, and a decree may not contradict its statute. The
+audit compared 64,805 pairs. In the pairs that looked most like a contradiction, the two articles
+turned out to govern different people or different rules once they were read in full.
+
+## Can anyone stand in it?
+
+After reading, 22 findings were left. To the solver they are nearly interchangeable: a rule for less
+than some number, a rule for more than it, and nothing for the number itself. To the people they
+apply to, they are very different.
+
+<GapSize />
+
+Take night work. The Code du travail defines the night for young workers “of more than sixteen” and
+“of less than sixteen”. If age is a whole number, every 16-year-old in France has been forgotten. If
+age is counted in days, the forgotten are 16 for a single day. The
+[official guidance](https://www.service-public.fr/particuliers/vosdroits/F1688) settles it without
+fuss, by writing “from 16 to under 18”.
+
+The television tax is cleaner still. Its table closes every boundary except one: there is a rate
+below ten million euros of revenue, a rate above, and none for ten million. But each rate applies
+only to its own slice of revenue, so the missing point changes no tax bill.
+
+The hospital contracts are the opposite case. Temporary practitioners owe one month’s notice on
+contracts of less than six months and two on contracts of more than six. Six months exactly is a
+perfectly ordinary length for a contract, and the article has nothing to say about it. Its authors
+knew how to say it. The article just before it, on trial periods, says “six months or less”.
+
+A few others have room for someone. When a company goes through insolvency, checking a claim of
+exactly €150 earns two different fees, because it falls in two rows of
+[the same table](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041684942). Since 2013,
+[a rule](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000027375982) that moves money
+between richer and poorer towns has said when to collect contributions below €10,000 and above
+€10,000, and has left out €10,000.
+
+Here are all 22, sorted by how much room the gap leaves.
+
+<FindingsTable />
+
+A solver can’t tell you which of these matters. It doesn’t know that people sign six-month
+contracts, or that nobody lives on their sixteenth birthday for long. Someone has to read the
+article and ask who could be standing there.
+
+## What does the proof add?
+
+Each of the 22 findings has a theorem in Lean, and the project builds without an error. It sounds
+like the strongest evidence in the audit. It is the weakest. This is the theorem behind the
+six-month contract:
+
+```
+theorem csp_R6152_942_gap_6mois :
+    ∃ m : Int, m = 6 ∧ ¬ ((m < 6) ∨ (m > 6))
+```
+
+In words: there is a number, six, that is neither less than six nor more than six. That is true, and
+it has nothing to do with hospitals. It is just as true of any other number, and Lean will accept
+the general version as readily:
+
+```
+theorem gap_any (n : Int) :
+    ∃ x, x = n ∧ ¬ (x < n ∨ x > n)
+```
+
+Fourteen of the 22 theorems have this form. What makes the finding real is the claim that the
+article says “less than six” and “more than six”, and Lean never sees the article. It sees what the
+program wrote down after reading it. The first version of the audit misread “égale ou supérieure à”,
+equal to or greater than, as plain “greater than”. That invented a gap at €90,000 in the public
+procurement code, and a proof of it would have gone through without complaint.
+
+It gets worse as the models grow. The project also contains ten small programs at level 3, which
+compute an answer from a person’s situation. One computes the minimum severance pay owed to an
+employee who is dismissed. It comes with theorems, for example that severance grows with each year
+in the job. Everything built.
+
+<GreenBuild />
+
+The Code du travail opens the right to severance after eight months, at a quarter of a month’s
+salary per year. The model counted completed years, so someone dismissed after eight months got
+nothing. But [another article](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035644687)
+says that an incomplete year counts in proportion to its full months. That employee is owed a sixth
+of a month’s salary. No theorem failed, because no theorem knew about that article. It took someone
+reading the Code next to the model to notice. The model is now labelled a simplification, and the
+build is as green as it was before.
+
+Bommarito has a sentence for this: “a green build checks internal consistency, while leaving
+faithfulness to the statute untested.” Faithfulness has to be tested from outside, with cases whose
+answers come from somewhere other than the model. The researchers who rebuilt the French tax
+compiler did that. They checked it against the tax administration’s own private test suite.
+
+Proofs do earn their place once the translation is right. They can show that a rule gives an answer
+for every possible person, which no list of examples can. But they come second. Reading comes first.
+
+## What would a test suite for the law look like?
+
+Software teams met a version of this problem long ago. Most bugs arrive in an edit, when someone
+changes a line that worked. So before a change goes in, they run the old checks again and look at
+what is different. This is called a regression test, and it asks an easier question than “is this
+program correct?” It asks, “did this edit break something that worked yesterday?”
+
+The pay table is a textbook case. It worked on 19 May and was broken on 20 May. Would a regression
+test have caught it?
+
+The archive keeps every version of every article, so the question can be put to history. I ran the
+table check on all 9,737 recorded versions of articles with a table, and looked at each of the 6,566
+times that one version replaced another. The check raised a new alarm on two of them. Both are the
+decree of May 2026: the table for _communautés d’agglomération_ and its twin for _communautés
+urbaines_, where the same row was mistyped. There was not one false alarm, and once the tables were
+extracted, the whole history took eleven seconds.
+
+That result is narrower than it sounds. In only 372 of those replacements could the program read the
+brackets on both sides of the change. It says nothing about the tables that were born with a fault.
+And it missed a second hole in the same decree: one row stops at 99,999, the next begins at “more
+than 100,000”, and a community of exactly 100,000 has no rate for its president. A stricter check
+catches that one, along with fifteen false alarms from tables it misreads.
+
+Even so, it is a good trade. The people who draft decrees could run the narrow check on every draft
+and almost never hear from it. When they did, it would come as a question with a number attached:
+what happens at 49,001? The answer takes a minute. After publication, it takes another decree or a
+correction in the _Journal officiel_.
+
+None of this needs a formal model of French law. It needs the old text, the new text, a program that
+can read a table, and a place in the process where someone looks at the result. The proof assistant
+can wait for the cases where a witness isn’t enough.
+
+## Where could this go next?
+
+This audit was a first pass. It touched every level of Bommarito’s ladder except the last, and each
+one has an obvious next step.
+
+**Check every Journal officiel as it comes out.** DILA publishes each day’s _Journal officiel_ as
+open data, in the same format as the codes. A daily job that compares every amended table with its
+previous version, and reports new holes, is a small program. The harder part is where its report
+lands. It is worth most to the people who draft texts, before the texts are signed.
+
+**Build the linker.** In the American and Italian projects, most faults were broken references:
+33,989 of 65,233 in the first, and in the second, 1,424 of 1,658 were citations of repealed
+provisions. French articles cite each other constantly, and the archive records which ones have been
+repealed. The same goes for outdated names. The conference in the table above still has a “président
+du conseil général”, although the _conseils généraux_ became _conseils départementaux_ in 2015. This
+is level 1, and it is the level where the other two countries found the most.
+
+**Trace each article to its source.** Whether the typo was in the decree itself, or only in the
+consolidated code, had to be settled by hand, through a law firm’s blog post. The archive links
+every article to the text in the _Journal officiel_ that enacted it. Comparing the two automatically
+answers the question at level 0, and would catch errors made during consolidation, which is a
+different job done by different people.
+
+**Teach the checks more formats.** The table check could read both sides of only 372 of the 6,566
+edits. The fifteen false alarms from the stricter check form a list of what to teach it next: rows
+that give a single value, rows written “comprise entre … et …”, ages written in years and months.
+Thresholds written out in sentences are a larger job.
+
+**Borrow answers from existing models.** The severance model failed because it had nothing outside
+itself to be checked against. France already has two large sources of such answers.
+[OpenFisca-France](https://github.com/openfisca/openfisca-france), an open-source model of the
+French tax and benefit system, has about four thousand parameter files, and each records a value by
+date with a link to the text it comes from. Each parameter can be checked against the article it
+cites, and a disagreement points at one of the two. [Catala](https://catala-lang.org) programs sit
+next to the statute they encode, paragraph by paragraph, and they can serve as the reference a
+hand-written model lacks.
+
+**Make the proofs depend on the text.** Today a theorem keeps compiling when the article it was read
+from changes. If each theorem were generated from the parsed text and pinned to the version it was
+read from, an amendment would break the build. That would put the regression test inside the proof
+assistant, where it would finally earn its keep. The theorems themselves could then say something
+worth proving, such as “every population gets exactly one rate”, instead of restating a gap.
+
+Level 4 stays out of reach, and that is fine. Courts decide what a law means. A checker can only
+tell them, and the people who write it, where the text leaves the question open.
+
+As for Grand Villeneuvois, it may not need a new decree. Last year’s official count was
+[49,185](https://www.collectivites-locales.gouv.fr/files/files/Etudes-et-statistiques/Liste%20et%20composition%20des%20EPCI%20%C3%A0%20fiscalit%C3%A9%20propre/2025/listeCAjanvier2025.pdf),
+and this year’s is 49,595. If it grows by as much again, it will have 50,005 inhabitants, and the
+law will have a rate for its president once more.
+
+## Running it yourself
+
+The audit is open source, under the MIT license, at
+[github.com/dtsbourg/fr-law-formal](https://github.com/dtsbourg/fr-law-formal). It starts from the
+same public archive anyone can download from
+[DILA’s open-data server](https://echanges.dila.gouv.fr/OPENDATA/LEGI/), and it has four parts:
+
+- **The index.**
+  [`ingest_legi.py`](https://github.com/dtsbourg/fr-law-formal/blob/main/src/ingest_legi.py) streams
+  the archive into a SQLite database, one row per article, with the identifiers that lead back to
+  Légifrance.
+- **The checks.** One script per kind of text: numbered lists, tables
+  ([`table_parser.py`](https://github.com/dtsbourg/fr-law-formal/blob/main/src/table_parser.py), the
+  one that found the pay table), sentences with CamemBERT, and statute–decree pairs.
+- **The proofs.** A Lean project with a theorem for each finding and the ten small level-3 models,
+  including the severance one above. `cd lean && lake build` checks all of it in a few seconds.
+- **The report.** [`REPORT.md`](https://github.com/dtsbourg/fr-law-formal/blob/main/REPORT.md) lists
+  every finding with a link to the article on Légifrance, so each one can be checked by reading it.
+
+The checks are the place to start. Point the table check at a draft before it is published, or adapt
+its French patterns to another country’s codes, and see what it finds.
+
+## Sources
+
+- [Décret n° 2026-380 du 15 mai 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054110796),
+  and the pay table it rewrote,
+  [Code général des collectivités territoriales, art. R. 5216-1](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054112145).
+- Direction générale des collectivités locales,
+  [Liste des communautés d’agglomération au 1er janvier 2026](https://www.collectivites-locales.gouv.fr/files/files/Etudes-et-statistiques/DESL/2026/EPCI/listeCAjanvier2026.pdf).
+- DILA, LEGI open-data archive of the French codes, 8 November 2026.
+- Michael Bommarito,
+  [What it would mean to compile the law](https://michaelbommarito.com/blog/compiling-the-law/), 2026.
+- Lexifina, [lean-us-law](https://github.com/lexifina/lean-us-law), 2026.
+- Dove Vanno I Nostri Soldi, [dvns-law](https://github.com/dg996/dvns-law), 2026.
+- Merigoux, Monat and Protzenko,
+  [A modern compiler for the French tax code](https://arxiv.org/abs/2011.07966), 2021.
+- Merigoux, Chataing and Protzenko,
+  [Catala: a programming language for the law](https://arxiv.org/abs/2103.03198), 2021.
