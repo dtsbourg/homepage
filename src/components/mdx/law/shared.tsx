@@ -53,6 +53,30 @@ export function Chip({
   )
 }
 
+export function PageButton({
+  onClick,
+  disabled,
+  label,
+  children,
+}: {
+  onClick: () => void
+  disabled: boolean
+  label: string
+  children: React.ReactNode
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={label}
+      className="flex size-8 items-center justify-center rounded-full text-sm text-zinc-700 ring-1 ring-zinc-200 transition-colors hover:bg-zinc-100 disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent dark:text-zinc-300 dark:ring-zinc-700 dark:hover:bg-zinc-800"
+    >
+      {children}
+    </button>
+  )
+}
+
 // A value on a horizontal axis, set by dragging anywhere on the plot or with
 // the arrow keys. `touch-action: pan-y` keeps the page scrollable on phones.
 export function useScrub({

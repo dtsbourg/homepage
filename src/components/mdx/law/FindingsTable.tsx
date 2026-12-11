@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import clsx from 'clsx'
-import { tone } from './shared'
+import { PageButton, tone } from './shared'
 
 // The 22 single-article findings of fr-law-formal that survived reading,
 // with the wording of each article as of the archive of 8 November 2026.
@@ -311,30 +311,6 @@ function Glyph({ width }: { width: Width }) {
         <span className="absolute -inset-y-1 left-[58%] w-px -translate-x-1/2 bg-zinc-500 dark:bg-zinc-400" />
       )}
     </span>
-  )
-}
-
-function PageButton({
-  onClick,
-  disabled,
-  label,
-  children,
-}: {
-  onClick: () => void
-  disabled: boolean
-  label: string
-  children: React.ReactNode
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      aria-label={label}
-      className="flex size-8 items-center justify-center rounded-full text-sm text-zinc-700 ring-1 ring-zinc-200 transition-colors hover:bg-zinc-100 disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent dark:text-zinc-300 dark:ring-zinc-700 dark:hover:bg-zinc-800"
-    >
-      {children}
-    </button>
   )
 }
 
