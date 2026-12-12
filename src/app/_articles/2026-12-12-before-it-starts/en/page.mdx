@@ -1,0 +1,225 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import AheadTable from '@/components/mdx/law/AheadTable'
+import KeptEdit from '@/components/mdx/law/KeptEdit'
+
+export const article = {
+  author: 'Dylan Bourgeois',
+  date: '2026-12-12',
+  title: 'Before it starts: checking French law that is not in force yet',
+  description:
+    'French law is written months or years before it applies. The checks from this series, run on 8,027 scheduled articles, find errors that can still be fixed before anyone has to apply them, rewrites that repeat an old fault, and decrees whose statute is gone.',
+  slug: 'before-it-starts',
+  lang: 'en',
+  keywords: [
+    'law as code',
+    'French law',
+    'legislative drafting',
+    'regression testing',
+    'overseas France',
+    'consolidated law',
+    'Légifrance',
+  ],
+}
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+On 1 January 2027, a new version of an article of the French rural code comes into force. It has one
+job: to say how a rule on helping farmers set up applies in Saint-Martin, in the Caribbean. The
+version in force today adapts two articles, D. 343-20 and D. 343-21. The new one drops D. 343-21,
+which goes on the same day, and keeps D. 343-20, which was repealed on 9 September 2026. From
+January, the article will adapt a rule that no longer exists.
+
+France writes much of its law ahead of time. A decree signed this year can rewrite an article from
+2027 or 2028, and the official archive of the codes already holds those future versions: 8,027 of
+them. Most are due by 2036, 4,304 of them in a rewrite of the code of criminal procedure on 1
+January 2029, and 185 are still waiting for a date. They can be checked like any other text, against
+the law as it will stand on the day they start.
+[The first article](/en/articles/checked-not-compiled) in this series checked tables of numbers, and
+[the second](/en/articles/find-and-replace) checked edits and references in the law in force. This
+one runs the same checks on the law that is coming.
+
+Most of it is clean. No scheduled table has a gap like the one in the first article, and no edit in
+force today, among those that apply overseas automatically and name their target, loses its words to
+a change already scheduled. The faults that do turn up come in three kinds:
+
+1. **Six errors in texts not yet in force.** They can be corrected before anyone has to apply them.
+2. **Thirteen rewrites that repeat a fault the article already had.** Someone had the article open
+   and the fault survived.
+3. **Twenty decrees whose statute was repealed this year.** They still set fines, limits and
+   contributions, and the members of councils and committees that no longer exist.
+
+The idea of checking scheduled law comes from Pascal Birchler, who ran similar checks on Swiss
+federal law and [wrote them up](https://pascalbirchler.com/errors-in-swiss-federal-law/) this month.
+Of the errors he confirmed, 36 were in Swiss consolidations that had not taken effect yet.
+
+## Errors that have not happened yet
+
+The rural code article above is the first. The second is in the rules on housing aid. From January
+2027, when a household falls behind on rent, the body that pays its housing aid can direct it to «
+le fonds départemental de solidarité pour le logement mentionné à l’article 6 de loi n° 90-449 »,
+the solidarity fund each département runs. The word « la » is missing before « loi ».
+Saint-Barthélemy and Saint-Martin have their own fund, so their versions of the rule, due the same
+day, replace the phrase with « un fonds de solidarité pour le logement applicable localement ». They
+quote it with the « la ». A reader sees what is meant at once. A literal search finds nothing to
+replace, and as written, the rule for both islands still names the departmental fund. The missing
+word may be a slip in the consolidated text rather than in the decree, which is the question from
+level 0 of [the second article](/en/articles/find-and-replace): is this the text that was signed?
+
+The third is a sentence in the labour code that will apply in Mayotte from January 2028:
+
+> Pour l’application à Mayotte de l’article L. 5428-1, les mots : « sous réserve de l’application
+> des dispositions des articles L. 131-1, L. 241-2, L. 242-13 et L. 711-2 du code de la sécurité
+> sociale » sont remplacés par les articles L. 131-1, L. 241-2, L. 242-13 et L. 711-2 du code de la
+> sécurité sociale s’entendent dans leurs versions applicables à Mayotte.
+
+Two drafting formulas run into each other. The first says which words to replace, and the second,
+which should have been the replacement, is a separate sentence about which versions apply. The
+result has no words to put in. It also quotes article L. 131-1 of the social security code, where
+the national text, on unemployment benefits being exempt from contributions, says L. 131-2.
+
+Three more are in the table. The model agreement between the State and the managers of social
+residences in the overseas départements is rewritten for 1 January 2027, the day of the housing aid
+reform above, and still cites article R. 824-31, which that reform repeals. The other two take
+effect on 1 January 2029. From that date, the national customs code speaks of « contributions
+douanières » where it said « contributions indirectes », and the New Caledonia version, rewritten
+for the same day, still deletes the phrase with the old word. Likewise, the articles that apply
+municipal police rules in New Caledonia and French Polynesia are updated to the 2029 national text,
+and still replace « contraventions aux dispositions du code de la route », which that text no longer
+contains.
+
+All six are in texts that have been signed and published but do not apply yet, so a correction can
+reach them before anyone reads them as law.
+
+## Rewrites that keep the bug
+
+The second article found 61 edits that look for words no longer there. Each of those articles gets
+rewritten from time to time, for other reasons, and a rewrite is the best moment to catch an old
+fault: the drafter has the article open. Thirteen rewrites, scheduled or recent, leave a fault in
+place.
+
+The clearest is in the housing code. Article L. 822-2 lists who can receive housing aid, and since 1
+July 2026 it treats foreign nationals in two separate points. The Mayotte version, L. 861-5, still
+looks for the old wording, « les deux premiers alinéas », to replace it with a local rule. A new
+version of L. 861-5 is due on 1 January 2028. It updates the local rule and keeps the old words to
+find.
+
+<KeptEdit />
+
+The others follow the same pattern:
+
+- **Hospital doctors.** Article R. 6152-419 of the public health code gives part-time contract
+  doctors « des congés définis à l’article R. 6152-46 ». That article was repealed in February 2022.
+  The article is rewritten for January 2027, and the reference stays.
+- **Banking in Wallis-et-Futuna.** An edit in the monetary and financial code replaces « au sens de
+  l’article 238-0 du code général des impôts », the list of non-cooperative tax jurisdictions. The
+  article it edits says 238-0 A. The edit has applied since April 2026 and is repeated in the
+  version due in January 2027.
+- **House arrest in Mayotte.** An edit in the immigration code deletes a phrase about help to return
+  home from article L. 743-16, which has never contained it since the code was renumbered in 2021.
+  It is repeated in the version due in July 2028.
+- **Consumer credit in New Caledonia and French Polynesia.** On 20 November 2026, new national rules
+  on consumer credit took effect, together with a new version of the article that adapts them for
+  the two territories. That version updates one point for the new rules and leaves the next, which
+  now deletes words the national article no longer contains.
+- **Trafficking and tax.** An article of the tax code lists offences, among them those « à l’article
+  1810 du code général des impôts », which was repealed on 1 May 2026. Its version for 2029 updates
+  every reference to the code of criminal procedure and keeps 1810.
+- **Home services.** The labour code article on declaring a home-services business cites article L.
+  7233-3, repealed in 2011. The version due in January 2027 narrows the reference next to it and
+  keeps this one.
+
+The table below has the other six, from Saint-Pierre-et-Miquelon’s customs rules to a 2012 reference
+in the code of military justice. A check that runs whenever an article is rewritten would have
+flagged all thirteen on the day.
+
+## Rules with nothing under them
+
+A law of 26 May 2026 abolished several advisory councils and repealed a handful of articles in the
+labour and commercial codes. The decrees that carried those articles out are still in force, twelve
+of them in all.
+
+One sets a fine. Article R. 6227-8 of the labour code punishes an employer who breaches article L.
+6223-1, on employing apprentices, with the fine for the most serious class of minor offence. L.
+6223-1 was repealed on 28 May 2026. An offence needs a text that defines it, so the fine can no
+longer be applied. Another shortens « la durée maximale de la vente en liquidation fixée à deux mois
+par l’article L. 310-1 », the two-month limit on closing-down sales, to fifteen days for seasonal
+businesses. The law no longer sets the two months.
+
+The rest point to repealed articles on advisory bodies. Decrees still list the members of the
+Conseil stratégique de la recherche, the Conseil supérieur de l’aviation civile and the Conseil
+supérieur de la réserve militaire, and others refer to an observatory of farmland, the council for
+arts education and a joint commission on performers’ rights. The national research agency is still
+required to present its yearly report to the research council, whose chapter of the research code
+was repealed.
+
+Eight more decrees lost their statute to other texts this year. The Fonds de solidarité vieillesse,
+which funded the minimum old-age allowance, was wound up on 1 January 2026 and its duties passed to
+the national old-age insurance fund. Four decrees still cite its articles, one of them to set up a
+supervisory committee for its board. Others still convene young people to the defence and
+citizenship day under an article repealed in August, and three rules for New Caledonia,
+Saint-Barthélemy and Saint-Martin cite articles whose content has moved elsewhere.
+
+The same check flagged seventeen more, and they show where a reader is needed. Those decrees carry
+out the chapter of the energy code on hydroelectric concessions, which a law of 29 June 2026
+repealed from 1 September. But
+[article 21](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000054351970) of that law keeps
+the old chapter for the concessions that exist, « jusqu’à leur résiliation », and for the small ones
+with no end date. The decrees still apply to them. A program can see that an article was repealed.
+Whether the law keeps it alive for someone is written in a different text, in a sentence a reader
+has to find.
+
+<AheadTable />
+
+## What the checks flag and leave out
+
+The checks flagged more than these thirty-nine, and most of the rest are not faults. Of 138
+references to articles that will not exist on the day, 123 are in the code of criminal procedure,
+whose legislative articles are replaced on 1 January 2029. Regulatory articles due the same day
+still use the old numbers. That is probably work still to come, not an error, and they are not
+counted here. The other fifteen have all been read.
+
+So have the 61 scheduled edits the edit check flagged. Those not in the table fall into three
+groups. Many repeat a finding above for another territory or another date. Some differ only by a
+hyphen, a comma or « € » for « euros ». The rest are for territories that apply an older version of
+the national text, named in a table in the overseas article. The archive keeps the text of an
+article only while it is in force, so whether those older versions had the words is still open, and
+they are left out.
+
+## Getting them fixed
+
+Birchler sent his findings to the Federal Chancellery, which keeps the official Swiss texts, and it
+replied that it would work on corrections. The French counterparts are the DILA, which publishes the
+consolidated codes on Légifrance, and the Secrétariat général du Gouvernement, which reviews
+government texts before they are signed. Every finding above comes with the identifiers both use, in
+a dossier in French in the repository.
+
+The six errors that have not taken effect are the easiest: they can be corrected before they apply,
+three of them by 1 January. The others need a new text, or the next rewrite, done with the check
+switched on.
+
+## Running it yourself
+
+The checks are open source, under the MIT license, at
+[github.com/dtsbourg/fr-law-formal](https://github.com/dtsbourg/fr-law-formal).
+[`future_checks.py`](https://github.com/dtsbourg/fr-law-formal/blob/main/src/future_checks.py) reads
+every scheduled version from the DILA archive, and runs the edit and reference checks against the
+text that will be in force on each date.
+[`dila_report_draft.md`](https://github.com/dtsbourg/fr-law-formal/blob/main/results/dila_report_draft.md)
+is the dossier, and
+[`EXPLORATION.md`](https://github.com/dtsbourg/fr-law-formal/blob/main/EXPLORATION.md) records the
+method and what was set aside.
+
+## Sources
+
+- DILA, [LEGI open-data archive](https://echanges.dila.gouv.fr/OPENDATA/LEGI/) of the French codes,
+  8 November 2026, including the versions scheduled to take effect.
+- Pascal Birchler,
+  [Finding errors in Swiss federal law with Lean and AI](https://pascalbirchler.com/errors-in-swiss-federal-law/),
+  11 December 2026.
+- [Loi n° 2026-403 du 26 mai 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054131304),
+  articles 1 and 5.
+- [Loi n° 2026-554 du 29 juin 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054340720),
+  articles 7 and 21.
+- [Loi n° 2025-199 du 28 février 2025](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051269481),
+  article 24, on the Fonds de solidarité vieillesse.
+- Each article quoted is linked from the table above, in its current and scheduled versions.

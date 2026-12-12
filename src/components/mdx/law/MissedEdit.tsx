@@ -7,13 +7,13 @@ import { Chip, Frame, tone } from './shared'
 // Edits written into one article, set against the sentence they edit.
 // Wording from the LEGI archive of 8 November 2026.
 
-type Part = { kind: 'same' | 'gone' | 'new'; text: string }
+export type Part = { kind: 'same' | 'gone' | 'new'; text: string }
 
 // Word-level diff (longest common subsequence over words and spaces), with
 // short shared runs inside a change folded into it so the change reads whole.
 type Op = { op: 'same' | 'del' | 'ins'; text: string }
 
-function diff(before: string, after: string): [Part[], Part[]] {
+export function diff(before: string, after: string): [Part[], Part[]] {
   let a = before.split(/(\s+)/)
   let b = after.split(/(\s+)/)
   let lcs = Array.from({ length: a.length + 1 }, () =>
@@ -69,7 +69,7 @@ function diff(before: string, after: string): [Part[], Part[]] {
 }
 
 // Render a diffed line, shading the span that spells out `find`.
-function Line({ parts, find }: { parts: Part[]; find?: string }) {
+export function Line({ parts, find }: { parts: Part[]; find?: string }) {
   let text = parts.map((p) => p.text).join('')
   let start = find ? text.indexOf(find) : -1
   let end = start < 0 ? -1 : start + (find?.length ?? 0)
