@@ -28,6 +28,24 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: '/en', destination: '/en/articles', permanent: true },
+      { source: '/fr', destination: '/fr/articles', permanent: true },
+      // Posts from the 2018 blog, which other sites still link to
+      ...Object.entries({
+        'selection-bias-oped': 'selection-bias-oped',
+        'semi-supervised-classification-gcn':
+          'semi-supervised-classification-gcn',
+        'clickbait-11-dimensions': 'clickbait-eleven-dimensions',
+        'data-jam-days': 'data-jam-days',
+        'pose-sketching1': 'pose-sketching-1',
+        'pose-sketching2': 'pose-sketching-2',
+        'starry-nights': 'starry-nights',
+      }).map(([from, to]) => ({
+        source: `/thoughts/posts/${from}`,
+        destination: `/en/articles/${to}`,
+        permanent: true,
+      })),
+      { source: '/thoughts', destination: '/en/articles', permanent: true },
       // Article URLs from before the /en and /fr split
       {
         source:

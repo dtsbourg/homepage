@@ -1,5 +1,6 @@
 import { type Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { ArticleEnding } from '@/components/ArticleEnding'
 import {
   type ArticleWithSlug,
   getAllArticles,
@@ -180,6 +181,7 @@ export default async function ArticlePage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <Content />
+      <ArticleEnding article={article} locale={locale} />
     </>
   )
 }

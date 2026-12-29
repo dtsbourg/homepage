@@ -33,6 +33,13 @@ export function Footer() {
                 <NavLink href="/projects">Projects</NavLink>
                 <NavLink href="/services">Services</NavLink>
                 <NavLink href="/research">Research</NavLink>
+                {/* A plain link: the feed is not a page to prefetch */}
+                <a
+                  href="/feed.xml"
+                  className="transition hover:text-darkLavender dark:hover:text-lavender"
+                >
+                  RSS
+                </a>
               </div>
               <p className="text-sm text-zinc-400 dark:text-zinc-500">
                 &copy; {new Date().getFullYear()} Dylan Bourgeois. All rights

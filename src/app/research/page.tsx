@@ -79,6 +79,7 @@ export default function Speaking() {
             authors="D. Bourgeois"
             event="MSc. Thesis"
             ctas={[
+              { title: 'PDF', href: '/MSc_Thesis_Dylan_Bourgeois.pdf' },
               { title: 'Code', href: 'https://github.com/dtsbourg/BiFocalE' },
               {
                 title: 'Slides',
@@ -167,7 +168,12 @@ export default function Speaking() {
             description="The VErtex LOcator (VELO) is the closest subdetector to the collision point. We reconstruct collision tracks and the residuals of each hit with respect to the initial estimated straight line. Using recurrent networks, we estimate the position and uncertainty of a VELO track's closest to beam state. The resolution of this prediction as well as its ability to estimate the uncertainty is shown to be superior to existing methods."
             authors="C. Hasse, J. Albrecht, B. Couturier, D. Bourgeois, V. Coco, N. Nolte, S. Ponce"
             event=" JHEP 2018"
-            ctas={[]}
+            ctas={[
+              {
+                title: "Poster (CHEP'18)",
+                href: '/Poster_268-compressed.pdf',
+              },
+            ]}
           />
         </ResearchSection>
         <ResearchSection title="Patents">

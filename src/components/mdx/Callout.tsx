@@ -100,7 +100,7 @@ export default function Callout({
         {icon && <div className={`shrink-0 ${style.icon}`}>{icon}</div>}
         <div className="min-w-0 flex-1">
           {title && (
-            <p className="mb-1 font-semibold text-zinc-900 dark:text-zinc-100">
+            <p className="mt-0! mb-1! font-semibold text-zinc-900 dark:text-zinc-100">
               {title}
             </p>
           )}

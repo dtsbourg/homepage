@@ -10,7 +10,7 @@ import { siteUrl } from '@/lib/site'
 // Articles render through client components (ArticleLayout, interactive MDX
 // widgets), so the feed reuses the rendered page HTML instead of rendering
 // the MDX itself.
-async function getArticleHtml(url: string) {
+async function getArticleHtml(url: string, publicUrl: string) {
   const response = await fetch(url, { signal: AbortSignal.timeout(10_000) })
 
   if (!response.ok) {
@@ -30,8 +30,8 @@ async function getArticleHtml(url: string) {
   visit(content, 'element', ({ properties }) => {
     for (const attr of ['src', 'href']) {
       const value = properties[attr]
-      if (typeof value === 'string' && value.startsWith('/')) {
-        properties[attr] = new URL(value, siteUrl).toString()
+      if (typeof value === 'string' && /^[/#]/.test(value)) {
+        properties[attr] = new URL(value, publicUrl).toString()
       }
     }
     delete properties.srcSet
@@ -71,7 +71,10 @@ export async function GET(req: Request) {
       let content: string | null = null
 
       try {
-        content = await getArticleHtml(String(new URL(path, origin)))
+        content = await getArticleHtml(
+          String(new URL(path, origin)),
+          `${siteUrl}${path}`,
+        )
       } catch (error) {
         console.error(`Feed: falling back to description for ${path}`, error)
       }

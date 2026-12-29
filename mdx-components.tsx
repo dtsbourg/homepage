@@ -1,6 +1,8 @@
 import Image, { type ImageProps } from 'next/image'
 import { type MDXComponents } from 'mdx/types'
 
+import { proseImageSizes } from '@/lib/images'
+
 export function useMDXComponents(components: MDXComponents) {
   return {
     ...components,
@@ -10,6 +12,14 @@ export function useMDXComponents(components: MDXComponents) {
         <table {...props} />
       </div>
     ),
-    Image: ({ alt, ...props }: ImageProps) => <Image alt={alt} {...props} />,
+    Image: ({ alt, ...props }: ImageProps) => (
+      <Image alt={alt} sizes={proseImageSizes} {...props} />
+    ),
+    // Eager images become preload hints, which run as soon as a page that
+    // links to the article is prefetched
+    img: ({ alt, ...props }: React.ComponentPropsWithoutRef<'img'>) => (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img alt={alt} loading="lazy" {...props} />
+    ),
   }
 }

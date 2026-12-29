@@ -1,6 +1,8 @@
 import Image, { type ImageProps } from 'next/image'
 import { ReactNode } from 'react'
 
+import { proseImageSizes } from '@/lib/images'
+
 interface FigureProps extends Omit<ImageProps, 'alt'> {
   alt: string
   caption?: string
@@ -39,7 +41,12 @@ function parseMarkdownLinks(text: string): ReactNode[] {
 export default function Figure({ caption, alt, ...imageProps }: FigureProps) {
   return (
     <figure className="my-8">
-      <Image alt={alt} {...imageProps} className="rounded-lg" />
+      <Image
+        alt={alt}
+        sizes={proseImageSizes}
+        {...imageProps}
+        className="rounded-lg"
+      />
       {caption && (
         <figcaption className="mt-3 text-center text-sm text-zinc-500 dark:text-zinc-400 [&_a]:text-teal-500 [&_a]:underline [&_a]:underline-offset-2 [&_a]:hover:text-teal-600 dark:[&_a]:hover:text-teal-400">
           {parseMarkdownLinks(caption)}
