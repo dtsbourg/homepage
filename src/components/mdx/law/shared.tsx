@@ -145,7 +145,7 @@ export function useScrub({
 }
 
 export const tone = {
-  covered: 'bg-turquoise/[0.12] dark:bg-aqua/[0.16]',
+  covered: 'bg-turquoise/12 dark:bg-aqua/16',
   solid: 'bg-turquoise dark:bg-aqua',
   hole: 'bg-amber-500/25 dark:bg-amber-300/25',
   holeSolid: 'bg-amber-600 dark:bg-amber-300',
@@ -169,10 +169,10 @@ export function Handle({
       {...handle}
       aria-label={label}
       aria-valuetext={valueText}
-      className="absolute inset-y-0 z-10 w-px cursor-ew-resize bg-zinc-900 outline-none dark:bg-zinc-100 [&:focus-visible>span]:ring-zinc-400"
+      className="absolute inset-y-0 z-10 w-px cursor-ew-resize bg-zinc-900 outline-hidden dark:bg-zinc-100 [&:focus-visible>span]:ring-zinc-400"
       style={{ left: `${left}%` }}
     >
-      <span className="absolute -bottom-2 left-1/2 size-4 -translate-x-1/2 rounded-full bg-zinc-900 shadow ring-4 ring-white dark:bg-white dark:ring-zinc-900" />
+      <span className="absolute -bottom-2 left-1/2 size-4 -translate-x-1/2 rounded-full bg-zinc-900 shadow-sm ring-4 ring-white dark:bg-white dark:ring-zinc-900" />
     </div>
   )
 }

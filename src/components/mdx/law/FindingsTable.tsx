@@ -284,7 +284,7 @@ const findings: Finding[] = [
 
 // A small picture of each gap: two rules on a line, and what lies between.
 function Glyph({ width }: { width: Width }) {
-  let rule = 'absolute inset-y-0 rounded-sm bg-zinc-300 dark:bg-zinc-600'
+  let rule = 'absolute inset-y-0 rounded-xs bg-zinc-300 dark:bg-zinc-600'
   return (
     <span
       className="relative block h-3 w-10 shrink-0 sm:w-14"
@@ -294,15 +294,15 @@ function Glyph({ width }: { width: Width }) {
         <span className={clsx(rule, 'inset-x-0')} />
       ) : (
         <>
-          <span className={clsx(rule, 'left-0 right-[58%]')} />
-          <span className={clsx(rule, 'left-[58%] right-0')} />
+          <span className={clsx(rule, 'right-[58%] left-0')} />
+          <span className={clsx(rule, 'right-0 left-[58%]')} />
         </>
       )}
       {width === 'wide' && (
-        <span className="absolute inset-y-0 left-[34%] right-[42%] rounded-sm bg-amber-500/60 dark:bg-amber-300/70" />
+        <span className="absolute inset-y-0 right-[42%] left-[34%] rounded-xs bg-amber-500/60 dark:bg-amber-300/70" />
       )}
       {width === 'overlap' && (
-        <span className="absolute -inset-y-0.5 left-[52%] w-[12%] rounded-sm bg-darkLavender dark:bg-lavender" />
+        <span className="absolute -inset-y-0.5 left-[52%] w-[12%] rounded-xs bg-darkLavender dark:bg-lavender" />
       )}
       {width === 'value' && (
         <span className="absolute -inset-y-1 left-[58%] w-[3px] -translate-x-1/2 rounded-full bg-turquoise dark:bg-aqua" />
@@ -396,14 +396,14 @@ export default function FindingsTable() {
           >
             <span className={clsx('size-2 rounded-full', widths[w].dot)} />
             {widths[w].label}
-            <span className="tabular-nums text-zinc-400 dark:text-zinc-500">
+            <span className="text-zinc-400 tabular-nums dark:text-zinc-500">
               {count(w)}
             </span>
           </button>
         ))}
       </div>
 
-      <ul className="mt-6 min-h-[25rem] divide-y divide-zinc-100 border-y border-zinc-100 sm:min-h-[21rem] dark:divide-zinc-800 dark:border-zinc-800">
+      <ul className="mt-6 min-h-100 divide-y divide-zinc-100 border-y border-zinc-100 sm:min-h-84 dark:divide-zinc-800 dark:border-zinc-800">
         {rows.map((f) => {
           let expanded = open === f.id
           return (
@@ -458,7 +458,7 @@ export default function FindingsTable() {
                 </span>
               </button>
               {expanded && (
-                <div className="pb-4 sm:pl-[4.5rem] sm:pr-7">
+                <div className="pb-4 sm:pr-7 sm:pl-18">
                   <blockquote
                     lang="fr"
                     className={clsx(

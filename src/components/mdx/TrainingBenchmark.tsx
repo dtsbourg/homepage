@@ -70,10 +70,10 @@ export default function TrainingBenchmark() {
                   </dt>
                   <dd className="flex items-center gap-2">
                     <span
-                      className={clsx('h-5 rounded', styles[bar.kind].bar)}
+                      className={clsx('h-5 rounded-sm', styles[bar.kind].bar)}
                       style={{ width: `${bar.value * 0.85}%` }}
                     />
-                    <span className="tabular-nums text-zinc-800 dark:text-zinc-200">
+                    <span className="text-zinc-800 tabular-nums dark:text-zinc-200">
                       {bar.value.toFixed(1)}%
                     </span>
                   </dd>
@@ -87,7 +87,7 @@ export default function TrainingBenchmark() {
         {(Object.keys(styles) as Kind[]).map((kind) => (
           <span key={kind} className="flex items-center gap-1.5">
             <span
-              className={clsx('h-2.5 w-2.5 rounded-sm', styles[kind].swatch)}
+              className={clsx('h-2.5 w-2.5 rounded-xs', styles[kind].swatch)}
             />
             {styles[kind].name}
           </span>

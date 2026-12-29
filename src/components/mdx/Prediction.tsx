@@ -61,7 +61,7 @@ function GradedPrediction({
       <div className={`flex items-center gap-4 px-5 py-4 ${v.soft}`}>
         <VerdictIcon verdict={outcome} className="h-10 w-10" />
         <div className="min-w-0">
-          <div className={`text-2xl font-semibold leading-tight ${v.text}`}>
+          <div className={`text-2xl leading-tight font-semibold ${v.text}`}>
             {v.label}
           </div>
           {note && (
@@ -74,7 +74,7 @@ function GradedPrediction({
 
       {/* What was predicted */}
       <div className="px-5 py-4">
-        <div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+        <div className="mb-1.5 text-xs font-semibold tracking-wider text-zinc-400 uppercase dark:text-zinc-500">
           What I predicted
         </div>
         <div className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 [&>p]:m-0">
@@ -92,7 +92,7 @@ function GradedPrediction({
             />
           )}
           <div
-            className="absolute -top-1 h-4 w-0.5 rounded bg-zinc-900 dark:bg-zinc-100"
+            className="absolute -top-1 h-4 w-0.5 rounded-sm bg-zinc-900 dark:bg-zinc-100"
             style={{ left: `${confidence}%` }}
           />
         </div>
@@ -109,7 +109,7 @@ function GradedPrediction({
             ) : (
               <>
                 Brier cost{' '}
-                <span className="font-semibold tabular-nums text-zinc-800 dark:text-zinc-200">
+                <span className="font-semibold text-zinc-800 tabular-nums dark:text-zinc-200">
                   {cost.toFixed(2)}
                 </span>
               </>
@@ -141,8 +141,8 @@ export default function Prediction({
   return (
     <div className="my-8 overflow-hidden rounded-xl border border-lavender/30 bg-lavender/5 dark:border-lavender/20 dark:bg-lavender/5">
       {/* Header */}
-      <div className="flex items-center gap-3 border-b border-lavender/20 bg-gradient-to-r from-lavender/10 to-transparent px-5 py-3 dark:border-lavender/10 dark:from-lavender/10">
-        <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-darkLavender dark:bg-lavender">
+      <div className="flex items-center gap-3 border-b border-lavender/20 bg-linear-to-r from-lavender/10 to-transparent px-5 py-3 dark:border-lavender/10 dark:from-lavender/10">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-darkLavender dark:bg-lavender">
           <svg
             className="h-4 w-4 text-white dark:text-zinc-900"
             viewBox="0 0 24 24"
@@ -156,7 +156,7 @@ export default function Prediction({
             <polyline points="12,6 12,12 16,14" />
           </svg>
         </div>
-        <span className="text-sm font-semibold uppercase tracking-wider text-darkLavender dark:text-lavender">
+        <span className="text-sm font-semibold tracking-wider text-darkLavender uppercase dark:text-lavender">
           Prediction
         </span>
       </div>

@@ -101,9 +101,9 @@ export default function CollapsibleCallout({
       className={`group my-6 rounded-lg border-l-4 ${style.container}`}
       open={defaultOpen}
     >
-      <summary className="flex cursor-pointer select-none items-center gap-3 p-4 [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer items-center gap-3 p-4 select-none [&::-webkit-details-marker]:hidden">
         <svg
-          className="h-4 w-4 flex-shrink-0 text-zinc-500 transition-transform duration-200 group-open:rotate-90 dark:text-zinc-400"
+          className="h-4 w-4 shrink-0 text-zinc-500 transition-transform duration-200 group-open:rotate-90 dark:text-zinc-400"
           viewBox="0 0 20 20"
           fill="currentColor"
         >
@@ -113,13 +113,13 @@ export default function CollapsibleCallout({
             clipRule="evenodd"
           />
         </svg>
-        {icon && <span className={`flex-shrink-0 ${style.icon}`}>{icon}</span>}
+        {icon && <span className={`shrink-0 ${style.icon}`}>{icon}</span>}
         <span className="font-semibold text-zinc-900 dark:text-zinc-100">
           {title}
         </span>
       </summary>
       <div className="overflow-hidden">
-        <div className="px-4 pb-4 pt-0">
+        <div className="px-4 pt-0 pb-4">
           <div
             className={`${icon ? 'ml-12' : 'ml-7'} text-sm text-zinc-700 dark:text-zinc-300 [&>p]:m-0`}
           >

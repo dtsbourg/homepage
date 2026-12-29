@@ -45,7 +45,7 @@ export default function GreenBuild() {
           <p className={clsx('text-xs', tone.faint)}>Time in the job</p>
           <p
             className={clsx(
-              'text-2xl font-semibold tabular-nums tracking-tight',
+              'text-2xl font-semibold tracking-tight tabular-nums',
               tone.ink,
             )}
           >
@@ -65,7 +65,7 @@ export default function GreenBuild() {
             </p>
             <p
               className={clsx(
-                'text-2xl font-semibold tabular-nums tracking-tight',
+                'text-2xl font-semibold tracking-tight tabular-nums',
                 tone.ink,
               )}
             >
@@ -78,7 +78,7 @@ export default function GreenBuild() {
       <div className="mt-8 grid grid-cols-[auto_1fr] gap-x-3">
         <div
           className={clsx(
-            'flex flex-col justify-between text-right text-[11px] tabular-nums leading-none',
+            'flex flex-col justify-between text-right text-[11px] leading-none tabular-nums',
             tone.faint,
           )}
           aria-hidden="true"
@@ -165,7 +165,7 @@ export default function GreenBuild() {
 
       <p
         className={clsx(
-          'mt-6 inline-flex max-w-full items-center gap-2 whitespace-nowrap rounded-lg bg-zinc-100 px-3 py-1.5 font-mono text-[11px] sm:text-xs dark:bg-zinc-800',
+          'mt-6 inline-flex max-w-full items-center gap-2 rounded-lg bg-zinc-100 px-3 py-1.5 font-mono text-[11px] whitespace-nowrap sm:text-xs dark:bg-zinc-800',
           tone.soft,
         )}
       >

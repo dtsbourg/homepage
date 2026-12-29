@@ -104,7 +104,7 @@ export function Line({ parts, find }: { parts: Part[]; find?: string }) {
                 'line-through decoration-amber-600 decoration-2 dark:decoration-amber-300',
               !blank &&
                 piece.kind === 'new' &&
-                'rounded-sm bg-amber-500/15 dark:bg-amber-300/20',
+                'rounded-xs bg-amber-500/15 dark:bg-amber-300/20',
             )}
           >
             {piece.text}

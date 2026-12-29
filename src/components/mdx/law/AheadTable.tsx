@@ -45,7 +45,7 @@ function Marked({ text }: { text: string }) {
         ) : part.startsWith('{+') ? (
           <ins
             key={k}
-            className="rounded-sm bg-amber-500/15 no-underline dark:bg-amber-300/20"
+            className="rounded-xs bg-amber-500/15 no-underline dark:bg-amber-300/20"
           >
             {part.slice(2, -2)}
           </ins>
@@ -155,7 +155,7 @@ export default function AheadTable() {
         ))}
       </div>
 
-      <ul className="mt-6 min-h-[34.5rem] divide-y divide-zinc-100 border-y border-zinc-100 sm:min-h-[57rem] dark:divide-zinc-800 dark:border-zinc-800">
+      <ul className="mt-6 min-h-138 divide-y divide-zinc-100 border-y border-zinc-100 sm:min-h-228 dark:divide-zinc-800 dark:border-zinc-800">
         {rows.map((f) => {
           let expanded = current === f.key
           return (

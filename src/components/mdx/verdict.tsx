@@ -83,7 +83,7 @@ export function VerdictIcon({
   const v = verdicts[verdict]
   return (
     <span
-      className={`flex flex-shrink-0 items-center justify-center rounded-full text-white dark:text-zinc-900 ${v.solid} ${className}`}
+      className={`flex shrink-0 items-center justify-center rounded-full text-white dark:text-zinc-900 ${v.solid} ${className}`}
     >
       <svg className="h-[60%] w-[60%]" viewBox="0 0 24 24" aria-hidden="true">
         {v.icon}

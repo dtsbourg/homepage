@@ -97,7 +97,7 @@ export default function Callout({
   return (
     <div className={`my-6 rounded-lg border-l-4 p-4 ${style.container}`}>
       <div className={`flex ${icon ? 'gap-3' : ''}`}>
-        {icon && <div className={`flex-shrink-0 ${style.icon}`}>{icon}</div>}
+        {icon && <div className={`shrink-0 ${style.icon}`}>{icon}</div>}
         <div className="min-w-0 flex-1">
           {title && (
             <p className="mb-1 font-semibold text-zinc-900 dark:text-zinc-100">

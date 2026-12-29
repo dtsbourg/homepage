@@ -16,15 +16,15 @@ export function ServiceList({ services }: { services: Service[] }) {
   return (
     <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
       <div className="order-2 lg:order-1 lg:pt-14">
-        <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
-          <span className="tabular-nums text-zinc-800 dark:text-zinc-200">
+        <p className="font-mono text-xs tracking-widest text-zinc-500 uppercase">
+          <span className="text-zinc-800 tabular-nums dark:text-zinc-200">
             {String(active + 1).padStart(2, '0')}
           </span>
           {' / '}
           {String(services.length).padStart(2, '0')}
         </p>
         {/* min-h keeps the list from jumping when descriptions differ in length */}
-        <div className="mt-6 min-h-[8rem]">
+        <div className="mt-6 min-h-32">
           {services.map((service, index) => (
             <p
               key={service.name}
@@ -45,7 +45,7 @@ export function ServiceList({ services }: { services: Service[] }) {
           <span className="h-2.5 w-2.5 rounded-full bg-darkLavender dark:bg-lavender" />
           What I can help with
         </p>
-        <ul role="tablist" aria-label="Services" className="-ml-2 mt-8">
+        <ul role="tablist" aria-label="Services" className="mt-8 -ml-2">
           {services.map((service, index) => (
             <li key={service.name}>
               <button
@@ -58,7 +58,7 @@ export function ServiceList({ services }: { services: Service[] }) {
                 onFocus={() => setActive(index)}
                 onClick={() => setActive(index)}
                 className={clsx(
-                  'block rounded-lg px-2 py-1 text-left text-4xl font-bold leading-none tracking-tight transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkLavender motion-reduce:transition-none sm:text-5xl lg:text-6xl dark:focus-visible:ring-lavender',
+                  'block rounded-lg px-2 py-1 text-left text-4xl leading-none font-bold tracking-tight transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-darkLavender focus-visible:outline-hidden motion-reduce:transition-none sm:text-5xl lg:text-6xl dark:focus-visible:ring-lavender',
                   index === active
                     ? 'text-zinc-900 dark:text-zinc-50'
                     : 'text-zinc-300 dark:text-zinc-700',

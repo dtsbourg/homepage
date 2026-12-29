@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const toggleClassName =
-  'group block rounded-full bg-white/90 px-3 py-2 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur transition hover:ring-lavender disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:ring-zinc-900/5 dark:bg-zinc-800/90 dark:ring-white/10 dark:hover:ring-white/20 dark:disabled:hover:ring-white/10'
+  'group block rounded-full bg-white/90 px-3 py-2 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur-sm transition hover:ring-lavender disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:ring-zinc-900/5 dark:bg-zinc-800/90 dark:ring-white/10 dark:hover:ring-white/20 dark:disabled:hover:ring-white/10'
 
 function LanguageLabel({ children }: { children: React.ReactNode }) {
   return (
@@ -98,7 +98,7 @@ export function LanguageToggle({
           <LanguageLabel>{label}</LanguageLabel>
         </button>
       )}
-      <div className="pointer-events-none absolute left-1/2 top-full z-50 mt-2 w-max -translate-x-1/2 rounded-lg bg-white/95 px-3 py-2 text-sm font-medium text-zinc-800 opacity-0 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur transition-opacity duration-150 group-hover/tooltip:opacity-100 dark:bg-zinc-800/95 dark:text-zinc-200 dark:ring-white/10">
+      <div className="pointer-events-none absolute top-full left-1/2 z-50 mt-2 w-max -translate-x-1/2 rounded-lg bg-white/95 px-3 py-2 text-sm font-medium text-zinc-800 opacity-0 shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm transition-opacity duration-150 group-hover/tooltip:opacity-100 dark:bg-zinc-800/95 dark:text-zinc-200 dark:ring-white/10">
         {tooltip}
       </div>
     </div>

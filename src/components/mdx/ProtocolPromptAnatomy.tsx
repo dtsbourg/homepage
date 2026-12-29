@@ -414,7 +414,7 @@ export default function ProtocolPromptAnatomy() {
             <li key={region.key} className="flex items-center gap-2">
               <span
                 className={clsx(
-                  'h-2.5 w-2.5 flex-none rounded-sm',
+                  'h-2.5 w-2.5 flex-none rounded-xs',
                   REGIONS[region.key].swatch,
                 )}
               />
@@ -443,7 +443,7 @@ export default function ProtocolPromptAnatomy() {
                 onFocus={() => setActiveName(cell.name)}
                 aria-label={`${cell.name}, ${cell.words} words, ${((cell.words / total) * 100).toFixed(1)} percent`}
                 aria-pressed={isActive}
-                className="absolute p-[2px] focus:outline-none"
+                className="absolute p-[2px] focus:outline-hidden"
                 style={{
                   left: `${(cell.x / W) * 100}%`,
                   top: `${(cell.y / H) * 100}%`,
@@ -458,12 +458,12 @@ export default function ProtocolPromptAnatomy() {
                   )}
                 >
                   {showLabel && (
-                    <span className="line-clamp-2 text-[11px] font-medium leading-tight text-zinc-800 dark:text-zinc-100">
+                    <span className="line-clamp-2 text-[11px] leading-tight font-medium text-zinc-800 dark:text-zinc-100">
                       {cell.short}
                     </span>
                   )}
                   {showPct && (
-                    <span className="mt-0.5 text-[10px] tabular-nums text-zinc-600 dark:text-zinc-400">
+                    <span className="mt-0.5 text-[10px] text-zinc-600 tabular-nums dark:text-zinc-400">
                       {((cell.words / total) * 100).toFixed(1)}%
                     </span>
                   )}
@@ -482,7 +482,7 @@ export default function ProtocolPromptAnatomy() {
           })}
         </div>
 
-        <div className="mt-4 min-h-[8.5rem] rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-700/60 dark:bg-zinc-900/60">
+        <div className="mt-4 min-h-34 rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-700/60 dark:bg-zinc-900/60">
           {active ? (
             <div>
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -492,7 +492,7 @@ export default function ProtocolPromptAnatomy() {
                 <span className={clsx('text-xs', REGIONS[active.region].text)}>
                   {REGIONS[active.region].label}
                 </span>
-                <span className="text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+                <span className="text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
                   {active.words.toLocaleString()} words ·{' '}
                   {((active.words / total) * 100).toFixed(1)}%
                 </span>
@@ -512,7 +512,7 @@ export default function ProtocolPromptAnatomy() {
                     ] as const
                   ).map(([label, value]) => (
                     <div key={label}>
-                      <dt className="text-[11px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                      <dt className="text-[11px] font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
                         {label}
                       </dt>
                       <dd className="mt-0.5 text-xs leading-5 text-zinc-700 dark:text-zinc-300">

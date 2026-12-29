@@ -26,7 +26,7 @@ export default function PredictionScorecard({
           return (
             <div key={verdict} className="bg-white px-5 py-4 dark:bg-zinc-900">
               <div
-                className={`text-4xl font-semibold tabular-nums leading-none ${v.text}`}
+                className={`text-4xl leading-none font-semibold tabular-nums ${v.text}`}
               >
                 {count}
               </div>
@@ -45,7 +45,7 @@ export default function PredictionScorecard({
             key={item.n}
             href={`#${item.anchor}`}
             title={`${item.n}. ${item.title}: ${verdicts[item.verdict].label}`}
-            className={`flex h-7 flex-1 items-center justify-center rounded text-xs font-semibold tabular-nums text-white transition-opacity hover:opacity-80 dark:text-zinc-900 ${verdicts[item.verdict].solid}`}
+            className={`flex h-7 flex-1 items-center justify-center rounded-sm text-xs font-semibold text-white tabular-nums transition-opacity hover:opacity-80 dark:text-zinc-900 ${verdicts[item.verdict].solid}`}
           >
             {item.n}
           </a>
@@ -65,7 +65,7 @@ export default function PredictionScorecard({
                 <VerdictIcon verdict={item.verdict} className="h-6 w-6" />
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-medium text-zinc-800 dark:text-zinc-200">
-                    <span className="mr-1.5 tabular-nums text-zinc-400 dark:text-zinc-500">
+                    <span className="mr-1.5 text-zinc-400 tabular-nums dark:text-zinc-500">
                       {item.n}.
                     </span>
                     {item.title}
@@ -76,11 +76,11 @@ export default function PredictionScorecard({
                     </span>
                   )}
                 </span>
-                <span className="hidden flex-shrink-0 text-xs tabular-nums text-zinc-400 sm:block dark:text-zinc-500">
+                <span className="hidden shrink-0 text-xs text-zinc-400 tabular-nums sm:block dark:text-zinc-500">
                   said {item.confidence}%
                 </span>
                 <span
-                  className={`w-28 flex-shrink-0 rounded-full px-2.5 py-1 text-center text-xs font-semibold ${v.soft} ${v.text}`}
+                  className={`w-28 shrink-0 rounded-full px-2.5 py-1 text-center text-xs font-semibold ${v.soft} ${v.text}`}
                 >
                   {v.label}
                 </span>
@@ -105,7 +105,7 @@ export function StatRow({ stats }: { stats: Stat[] }) {
     <div className="not-prose my-8 grid gap-px overflow-hidden rounded-xl border border-zinc-200 bg-zinc-200 sm:grid-cols-3 dark:border-zinc-700/50 dark:bg-zinc-700/50">
       {stats.map((stat) => (
         <div key={stat.label} className="bg-white px-5 py-4 dark:bg-zinc-900">
-          <div className="text-3xl font-semibold tabular-nums leading-none text-zinc-900 dark:text-zinc-100">
+          <div className="text-3xl leading-none font-semibold text-zinc-900 tabular-nums dark:text-zinc-100">
             {stat.value}
           </div>
           <div className="mt-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">

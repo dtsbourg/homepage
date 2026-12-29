@@ -142,7 +142,7 @@ export default function EarlyStart() {
             </p>
             <p
               className={clsx(
-                'text-xl font-semibold tabular-nums tracking-tight',
+                'text-xl font-semibold tracking-tight tabular-nums',
                 tone.ink,
               )}
             >
@@ -228,7 +228,7 @@ export default function EarlyStart() {
             ))}
           </svg>
           <p
-            className="pointer-events-none absolute left-1 top-1 text-[11px] font-semibold leading-tight text-amber-700 dark:text-amber-300"
+            className="pointer-events-none absolute top-1 left-1 text-[11px] leading-tight font-semibold text-amber-700 dark:text-amber-300"
             style={{ maxWidth: `${x(NO_GAIN_END) - 2}%` }}
           >
             No earlier than the legal age
@@ -243,7 +243,7 @@ export default function EarlyStart() {
       </div>
       <div
         className={clsx(
-          'relative ml-8 mt-4 h-4 text-xs tabular-nums',
+          'relative mt-4 ml-8 h-4 text-xs tabular-nums',
           tone.faint,
         )}
         aria-hidden="true"

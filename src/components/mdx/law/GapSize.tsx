@@ -153,7 +153,7 @@ function Strip({ view }: { view: View }) {
           >
             <span
               className={clsx(
-                'whitespace-nowrap text-[13px] font-semibold leading-snug sm:text-sm',
+                'text-[13px] leading-snug font-semibold whitespace-nowrap sm:text-sm',
                 tone.ink,
               )}
             >
@@ -166,7 +166,7 @@ function Strip({ view }: { view: View }) {
         ))}
         <div
           className={clsx(
-            'absolute rounded-sm',
+            'absolute rounded-xs',
             point
               ? ['-inset-y-2 w-1 -translate-x-1/2 rounded-full', tone.holeSolid]
               : ['inset-y-0', tone.hole],
@@ -306,7 +306,7 @@ export default function GapSize() {
               className={clsx(
                 'rounded-full px-3 py-0.5 text-xs font-medium transition-colors motion-reduce:transition-none',
                 practice === value
-                  ? 'bg-white text-zinc-900 shadow-sm dark:bg-zinc-600 dark:text-zinc-50'
+                  ? 'bg-white text-zinc-900 shadow-xs dark:bg-zinc-600 dark:text-zinc-50'
                   : 'text-zinc-600 dark:text-zinc-400',
               )}
             >
@@ -320,7 +320,7 @@ export default function GapSize() {
         {view === 'tax' ? <TaxDue /> : <Strip view={view} />}
       </div>
 
-      <div className="mt-6 min-h-[8.5rem] sm:min-h-[6.5rem]" aria-live="polite">
+      <div className="mt-6 min-h-34 sm:min-h-26" aria-live="polite">
         <p className={clsx('text-xs', tone.faint)}>{rule.article}</p>
         <p
           className={clsx(

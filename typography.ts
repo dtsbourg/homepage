@@ -1,4 +1,6 @@
-import { type PluginUtils } from 'tailwindcss/types/config'
+// Tailwind 4 no longer exports a type for this. Values are strings or tuples,
+// depending on the path.
+type PluginUtils = { theme: (path: string) => any }
 
 export default function typographyStyles({ theme }: PluginUtils) {
   return {
@@ -223,7 +225,7 @@ export default function typographyStyles({ theme }: PluginUtils) {
           marginBottom: theme('spacing.20'),
           borderTopWidth: '1px',
           borderColor: 'var(--tw-prose-hr)',
-          '@screen lg': {
+          '@media (min-width: 1024px)': {
             marginLeft: `calc(${theme('spacing.12')} * -1)`,
             marginRight: `calc(${theme('spacing.12')} * -1)`,
           },

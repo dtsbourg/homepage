@@ -141,7 +141,7 @@ export default function LawHole() {
           </p>
           <p
             className={clsx(
-              'text-2xl font-semibold tabular-nums tracking-tight',
+              'text-2xl font-semibold tracking-tight tabular-nums',
               tone.ink,
             )}
           >
@@ -153,7 +153,7 @@ export default function LawHole() {
             <p className={clsx('text-xs', tone.faint)}>{table.title}</p>
             <p
               className={clsx(
-                'flex items-center gap-2 text-2xl font-semibold tabular-nums tracking-tight',
+                'flex items-center gap-2 text-2xl font-semibold tracking-tight tabular-nums',
                 tone.ink,
               )}
             >
@@ -172,7 +172,7 @@ export default function LawHole() {
       <div
         {...scrub.plot}
         onPointerUp={settle}
-        className="relative mt-8 cursor-ew-resize touch-pan-y select-none pb-6"
+        className="relative mt-8 cursor-ew-resize touch-pan-y pb-6 select-none"
       >
         {tables.map((table, i) => (
           <div key={table.title} className={i ? 'mt-4' : ''}>
@@ -192,7 +192,7 @@ export default function LawHole() {
                   >
                     <span
                       className={clsx(
-                        'text-sm font-semibold tabular-nums leading-tight',
+                        'text-sm leading-tight font-semibold tabular-nums',
                         tone.ink,
                       )}
                     >
@@ -200,7 +200,7 @@ export default function LawHole() {
                     </span>
                     <span
                       className={clsx(
-                        'whitespace-nowrap text-[11px] tabular-nums leading-tight',
+                        'text-[11px] leading-tight whitespace-nowrap tabular-nums',
                         tone.soft,
                       )}
                     >

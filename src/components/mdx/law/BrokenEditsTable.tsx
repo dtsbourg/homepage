@@ -131,7 +131,7 @@ export default function BrokenEditsTable() {
         ))}
       </div>
 
-      <ul className="mt-6 min-h-[34.5rem] divide-y divide-zinc-100 border-y border-zinc-100 dark:divide-zinc-800 dark:border-zinc-800">
+      <ul className="mt-6 min-h-138 divide-y divide-zinc-100 border-y border-zinc-100 dark:divide-zinc-800 dark:border-zinc-800">
         {rows.map((edit) => {
           let key = edit.id + edit.targetId
           let expanded = open === key

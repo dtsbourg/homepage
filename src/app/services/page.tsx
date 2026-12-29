@@ -67,7 +67,7 @@ function EngagementCard({ engagement }: { engagement: Engagement }) {
   return (
     <Card as="li" className="py-6">
       <div className="flex items-center gap-4">
-        <div className="relative z-10 flex h-12 w-12 flex-none items-center justify-center overflow-hidden rounded-full bg-white shadow-md shadow-zinc-800/5 ring-1 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:bg-zinc-800 dark:ring-0">
+        <div className="relative z-10 flex h-12 w-12 flex-none items-center justify-center overflow-hidden rounded-full bg-white shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:bg-zinc-800 dark:ring-0">
           <Image
             src={engagement.logo}
             alt={`${engagement.name} logo`}
@@ -225,7 +225,7 @@ export default function Services() {
   return (
     <Container className="mt-16 sm:mt-32">
       <header className="max-w-4xl">
-        <h1 className="text-4xl font-bold tracking-tight text-zinc-800 [text-wrap:balance] sm:text-5xl dark:text-zinc-100">
+        <h1 className="text-4xl font-bold tracking-tight text-balance text-zinc-800 sm:text-5xl dark:text-zinc-100">
           Output is no longer scarce. Your processes still assume it is.
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">
@@ -234,7 +234,7 @@ export default function Services() {
         </p>
         <Link
           href="/en/articles/new-ai-playbook"
-          className="mt-6 inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white/60 px-4 py-1.5 text-sm text-zinc-600 transition-colors hover:border-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkLavender focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-50 motion-reduce:transition-none dark:border-zinc-700/60 dark:bg-zinc-900/60 dark:text-zinc-400 dark:hover:border-zinc-600 dark:focus-visible:ring-lavender dark:focus-visible:ring-offset-black"
+          className="mt-6 inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white/60 px-4 py-1.5 text-sm text-zinc-600 transition-colors hover:border-zinc-300 focus-visible:ring-2 focus-visible:ring-darkLavender focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-50 focus-visible:outline-hidden motion-reduce:transition-none dark:border-zinc-700/60 dark:bg-zinc-900/60 dark:text-zinc-400 dark:hover:border-zinc-600 dark:focus-visible:ring-lavender dark:focus-visible:ring-offset-black"
         >
           Read the argument:
           <span className="font-semibold text-darkLavender dark:text-lavender">
@@ -263,10 +263,10 @@ export default function Services() {
           <div className="flex-none">
             <a
               href={`mailto:contact@dtsbourg.me?subject=${encodeURIComponent('Working together')}`}
-              className="group inline-flex items-center gap-2 rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-darkLavender focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkLavender focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-50 motion-reduce:transition-none dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-lavender dark:focus-visible:ring-lavender dark:focus-visible:ring-offset-black"
+              className="group inline-flex items-center gap-2 rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-darkLavender focus-visible:ring-2 focus-visible:ring-darkLavender focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-50 focus-visible:outline-hidden motion-reduce:transition-none dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-lavender dark:focus-visible:ring-lavender dark:focus-visible:ring-offset-black"
             >
               Start a conversation
-              <ArrowUpRightIcon className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" />
+              <ArrowUpRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
             </a>
           </div>
         </div>

@@ -38,7 +38,7 @@ function isInternal(href: string) {
 
 function ProjectLinkItem({ link }: { link: ProjectLink }) {
   let className =
-    'group/link inline-flex items-center rounded-lg px-2 py-1 text-darkLavender transition hover:bg-zinc-100 focus-visible:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkLavender/40 dark:text-lavender dark:hover:bg-zinc-800/70 dark:focus-visible:bg-zinc-800/70 dark:focus-visible:ring-lavender/40'
+    'group/link inline-flex items-center rounded-lg px-2 py-1 text-darkLavender transition hover:bg-zinc-100 focus-visible:bg-zinc-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-darkLavender/40 dark:text-lavender dark:hover:bg-zinc-800/70 dark:focus-visible:bg-zinc-800/70 dark:focus-visible:ring-lavender/40'
 
   if (isInternal(link.href)) {
     return (
@@ -59,7 +59,7 @@ function ProjectLinkItem({ link }: { link: ProjectLink }) {
       <ArrowUpRight
         aria-hidden="true"
         strokeWidth={1.75}
-        className="ml-1 h-4 w-4 transition group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+        className="ml-1 h-4 w-4 transition group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
       />
     </a>
   )
@@ -102,7 +102,7 @@ function ProjectPicture({ project }: { project: Project }) {
       src={project.image.src}
       alt={project.image.alt}
       sizes="(min-width: 1024px) 20rem, (min-width: 640px) 36rem, 100vw"
-      className="aspect-[16/10] w-full object-cover object-top"
+      className="aspect-16/10 w-full object-cover object-top"
     />
   )
   let primary = project.links?.[0]
@@ -111,7 +111,7 @@ function ProjectPicture({ project }: { project: Project }) {
     return <div className={frame}>{picture}</div>
   }
 
-  let linked = `${frame} hover:ring-darkLavender/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkLavender/60 dark:hover:ring-lavender/60 dark:focus-visible:ring-lavender/60`
+  let linked = `${frame} hover:ring-darkLavender/60 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-darkLavender/60 dark:hover:ring-lavender/60 dark:focus-visible:ring-lavender/60`
 
   return isInternal(primary.href) ? (
     <Link href={primary.href} className={linked}>
@@ -144,7 +144,7 @@ function ProjectEntry({ project }: { project: Project }) {
           {project.description}
         </p>
         {project.links && (
-          <ul className="-ml-2 mt-3 flex flex-wrap gap-x-1 gap-y-1 text-sm font-medium">
+          <ul className="mt-3 -ml-2 flex flex-wrap gap-x-1 gap-y-1 text-sm font-medium">
             {project.links.map((link) => (
               <li key={link.href}>
                 <ProjectLinkItem link={link} />

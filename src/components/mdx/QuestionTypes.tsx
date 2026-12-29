@@ -45,7 +45,7 @@ function Panel({
 }) {
   return (
     <div className="rounded-xl border border-zinc-200 p-4 dark:border-zinc-700/60">
-      <p className="font-mono text-xs uppercase tracking-wider text-darkLavender dark:text-lavender">
+      <p className="font-mono text-xs tracking-wider text-darkLavender uppercase dark:text-lavender">
         {kind}
       </p>
       <p className="mt-1 text-sm font-medium text-zinc-800 dark:text-zinc-100">
@@ -89,7 +89,7 @@ export default function QuestionTypes() {
       </div>
 
       <div className="mt-4 rounded-xl bg-zinc-50 p-4 dark:bg-zinc-800/50">
-        <p className="font-mono text-xs uppercase tracking-wider text-zinc-500">
+        <p className="font-mono text-xs tracking-wider text-zinc-500 uppercase">
           State
         </p>
         <p className="mt-1 text-sm text-zinc-700 dark:text-zinc-300">
@@ -114,10 +114,10 @@ export default function QuestionTypes() {
                 >
                   {name}
                 </span>
-                <span className="h-2 rounded bg-zinc-100 dark:bg-zinc-800">
+                <span className="h-2 rounded-sm bg-zinc-100 dark:bg-zinc-800">
                   <span
                     className={clsx(
-                      'block h-2 rounded transition-[width] duration-300 motion-reduce:transition-none',
+                      'block h-2 rounded-sm transition-[width] duration-300 motion-reduce:transition-none',
                       index === team
                         ? 'bg-darkLavender dark:bg-lavender'
                         : 'bg-zinc-300 dark:bg-zinc-600',
@@ -125,7 +125,7 @@ export default function QuestionTypes() {
                     style={{ width: `${example.team[index] * 100}%` }}
                   />
                 </span>
-                <span className="text-right tabular-nums text-zinc-500">
+                <span className="text-right text-zinc-500 tabular-nums">
                   {example.team[index].toFixed(2)}
                 </span>
               </li>
@@ -168,14 +168,14 @@ export default function QuestionTypes() {
 
         <Panel kind="Noul" question="The customer is threatening to leave.">
           <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-semibold tabular-nums text-zinc-900 dark:text-zinc-50">
+            <span className="text-3xl font-semibold text-zinc-900 tabular-nums dark:text-zinc-50">
               {example.cancel.toFixed(2)}
             </span>
             <span className="text-xs text-zinc-500">probability true</span>
           </div>
-          <div className="mt-3 h-2 rounded bg-zinc-100 dark:bg-zinc-800">
+          <div className="mt-3 h-2 rounded-sm bg-zinc-100 dark:bg-zinc-800">
             <span
-              className="block h-2 rounded bg-darkLavender transition-[width] duration-300 motion-reduce:transition-none dark:bg-lavender"
+              className="block h-2 rounded-sm bg-darkLavender transition-[width] duration-300 motion-reduce:transition-none dark:bg-lavender"
               style={{ width: `${example.cancel * 100}%` }}
             />
           </div>

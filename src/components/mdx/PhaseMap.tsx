@@ -196,29 +196,29 @@ const tones: Record<
   { fill: string; active: string; stroke: string; band: string; solid: string }
 > = {
   collective: {
-    fill: 'fill-turquoise/[0.08] dark:fill-aqua/[0.13]',
-    active: 'fill-turquoise/[0.18] dark:fill-aqua/[0.24]',
+    fill: 'fill-turquoise/8 dark:fill-aqua/13',
+    active: 'fill-turquoise/18 dark:fill-aqua/24',
     stroke: 'stroke-turquoise dark:stroke-aqua',
     band: 'fill-turquoise/15 dark:fill-aqua/25',
     solid: 'bg-turquoise dark:bg-aqua',
   },
   herding: {
-    fill: 'fill-darkLavender/[0.08] dark:fill-lavender/[0.13]',
-    active: 'fill-darkLavender/[0.18] dark:fill-lavender/[0.24]',
+    fill: 'fill-darkLavender/[0.08] dark:fill-lavender/13',
+    active: 'fill-darkLavender/[0.18] dark:fill-lavender/24',
     stroke: 'stroke-darkLavender dark:stroke-lavender',
     band: 'fill-darkLavender/15 dark:fill-lavender/25',
     solid: 'bg-darkLavender dark:bg-lavender',
   },
   scattered: {
-    fill: 'fill-amber-500/[0.08] dark:fill-amber-300/[0.13]',
-    active: 'fill-amber-500/[0.18] dark:fill-amber-300/[0.24]',
+    fill: 'fill-amber-500/8 dark:fill-amber-300/13',
+    active: 'fill-amber-500/18 dark:fill-amber-300/24',
     stroke: 'stroke-amber-600 dark:stroke-amber-300',
     band: 'fill-amber-500/15 dark:fill-amber-300/25',
     solid: 'bg-amber-600 dark:bg-amber-300',
   },
   stagnation: {
-    fill: 'fill-ash/[0.10] dark:fill-zinc-400/[0.13]',
-    active: 'fill-ash/[0.22] dark:fill-zinc-400/[0.24]',
+    fill: 'fill-ash/10 dark:fill-zinc-400/13',
+    active: 'fill-ash/22 dark:fill-zinc-400/24',
     stroke: 'stroke-ash dark:stroke-zinc-400',
     band: 'fill-ash/15 dark:fill-zinc-400/25',
     solid: 'bg-ash dark:bg-zinc-400',
@@ -238,7 +238,7 @@ function Meter({
     <div>
       <div className="flex items-baseline justify-between gap-3 text-xs">
         <span className="text-zinc-600 dark:text-zinc-400">{label}</span>
-        <span className="font-mono tabular-nums text-zinc-900 dark:text-zinc-100">
+        <span className="font-mono text-zinc-900 tabular-nums dark:text-zinc-100">
           {Math.round(value * 100)}%
         </span>
       </div>
@@ -386,7 +386,7 @@ export default function PhaseMap() {
             </p>
             <div
               ref={plotRef}
-              className="relative aspect-[4/3] touch-none select-none overflow-hidden rounded-lg ring-1 ring-zinc-200 sm:aspect-[5/3] dark:ring-zinc-700/60"
+              className="relative aspect-4/3 touch-none overflow-hidden rounded-lg ring-1 ring-zinc-200 select-none sm:aspect-5/3 dark:ring-zinc-700/60"
               onPointerDown={(event) => {
                 cancelAnimationFrame(glide.current)
                 event.currentTarget.setPointerCapture(event.pointerId)
@@ -463,7 +463,7 @@ export default function PhaseMap() {
                 aria-valuenow={Math.round(u * 100)}
                 aria-valuetext={`${regions[region].name}: reinforcement ${Math.round(u * 100)}%, exploration ${Math.round(v * 100)}%`}
                 onKeyDown={onKeyDown}
-                className="absolute size-4 -translate-x-1/2 translate-y-1/2 cursor-grab rounded-full bg-zinc-900 shadow outline-none ring-4 ring-white/90 focus-visible:ring-zinc-400 dark:bg-white dark:ring-zinc-900/90"
+                className="absolute size-4 -translate-x-1/2 translate-y-1/2 cursor-grab rounded-full bg-zinc-900 shadow-sm ring-4 ring-white/90 outline-hidden focus-visible:ring-zinc-400 dark:bg-white dark:ring-zinc-900/90"
                 style={{ left: `${u * 100}%`, bottom: `${v * 100}%` }}
               />
             </div>
@@ -481,11 +481,11 @@ export default function PhaseMap() {
         </div>
 
         <div>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 whitespace-nowrap text-xs">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-xs whitespace-nowrap">
             <span className="font-medium text-zinc-700 dark:text-zinc-300">
               Agents still on the wrong cause
             </span>
-            <span className="font-mono tabular-nums text-zinc-500">
+            <span className="font-mono text-zinc-500 tabular-nums">
               {end.toFixed(1)} of {N} at round {ROUNDS}
             </span>
           </div>
@@ -496,7 +496,7 @@ export default function PhaseMap() {
               <span>0</span>
             </div>
             <div
-              className="relative aspect-[2/1] sm:aspect-[5/3]"
+              className="relative aspect-2/1 sm:aspect-5/3"
               aria-hidden="true"
             >
               <svg
@@ -543,7 +543,7 @@ export default function PhaseMap() {
                 <span className="flex items-center gap-1.5">
                   <span
                     className={clsx(
-                      'h-2.5 w-4 rounded-sm opacity-25',
+                      'h-2.5 w-4 rounded-xs opacity-25',
                       tone.solid,
                     )}
                   />

@@ -61,8 +61,8 @@ export default function TableOfContents({
         <div className="grid gap-x-8 gap-y-5 text-sm sm:grid-cols-2">
           {groups.map((group, groupIndex) => (
             <section key={groupIndex}>
-              <h3 className="mb-1 flex items-baseline gap-2 px-3 text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-                <span className="tabular-nums text-zinc-400 dark:text-zinc-500">
+              <h3 className="mb-1 flex items-baseline gap-2 px-3 text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
+                <span className="text-zinc-400 tabular-nums dark:text-zinc-500">
                   {String(groupIndex + 1).padStart(2, '0')}
                 </span>
                 {group.title}

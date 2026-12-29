@@ -101,7 +101,7 @@ export default function KeptEdit() {
       <p
         lang="fr"
         className={clsx(
-          'mt-2 whitespace-pre-line border-y border-zinc-100 py-3 text-sm leading-6 dark:border-zinc-800',
+          'mt-2 border-y border-zinc-100 py-3 text-sm leading-6 whitespace-pre-line dark:border-zinc-800',
           tone.ink,
         )}
       >
@@ -109,7 +109,7 @@ export default function KeptEdit() {
           <span
             key={k}
             className={clsx(
-              piece.mark && 'rounded-sm bg-amber-500/15 dark:bg-amber-300/20',
+              piece.mark && 'rounded-xs bg-amber-500/15 dark:bg-amber-300/20',
             )}
           >
             {piece.text}
