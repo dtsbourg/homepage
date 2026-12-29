@@ -1,5 +1,9 @@
-import * as cheerio from 'cheerio'
 import { Feed } from 'feed'
+import { fromHtml } from 'hast-util-from-html'
+import { select } from 'hast-util-select'
+import { toHtml } from 'hast-util-to-html'
+import { visit } from 'unist-util-visit'
+
 import { getAllArticles } from '@/lib/articles'
 import { siteUrl } from '@/lib/site'
 
@@ -13,22 +17,27 @@ async function getArticleHtml(url: string) {
     throw new Error(`${response.status} fetching ${url}`)
   }
 
-  const $ = cheerio.load(await response.text())
-  const content = $('article [data-mdx-content]').first()
+  const content = select(
+    'article [data-mdx-content]',
+    fromHtml(await response.text()),
+  )
+
+  if (!content) {
+    throw new Error(`No article content in ${url}`)
+  }
 
   // Feed readers resolve relative URLs inconsistently, so make them absolute.
-  content.find('[src], [href], [srcset]').each((_, el) => {
-    const node = $(el)
+  visit(content, 'element', ({ properties }) => {
     for (const attr of ['src', 'href']) {
-      const value = node.attr(attr)
-      if (value?.startsWith('/')) {
-        node.attr(attr, new URL(value, siteUrl).toString())
+      const value = properties[attr]
+      if (typeof value === 'string' && value.startsWith('/')) {
+        properties[attr] = new URL(value, siteUrl).toString()
       }
     }
-    node.removeAttr('srcset')
+    delete properties.srcSet
   })
 
-  return content.html()
+  return toHtml(content.children)
 }
 
 export async function GET(req: Request) {

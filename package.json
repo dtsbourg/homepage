@@ -19,17 +19,16 @@
     "@mdx-js/react": "^3.0.0",
     "@next/mdx": "^16.5.3",
     "@tailwindcss/typography": "^0.5.4",
-    "@types/node": "^20.10.8",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "@vercel/analytics": "^1.5.0",
-    "@vercel/speed-insights": "^1.2.0",
-    "autoprefixer": "^10.4.12",
-    "cheerio": "^1.0.0-rc.12",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "clsx": "^2.1.0",
     "fast-glob": "^3.2.11",
-    "feed": "^4.2.2",
-    "lucide-react": "1.91.0",
+    "feed": "^6.0.0",
+    "hast-util-from-html": "^2.0.3",
+    "hast-util-select": "^7.0.0",
+    "hast-util-to-html": "^9.0.5",
+    "katex": "^0.19.4",
+    "lucide-react": "1.96.0",
     "next": "^16.5.3",
     "next-themes": "^0.4.6",
     "react": "^19.3.1",
@@ -40,14 +39,27 @@
     "remark-math": "^6.0.0",
     "tailwindcss": "^3.4.1",
     "thinking-orbs": "^0.3.1",
-    "typescript": "^5.3.3"
+    "unist-util-visit": "^5.0.0"
   },
   "devDependencies": {
+    "@types/hast": "^3.0.4",
+    "@types/mdx": "^2.0.13",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.12",
     "eslint": "^9.0.0",
     "eslint-config-next": "^16.5.3",
-    "glob": "^13.0.0",
     "prettier": "^3.3.2",
-    "prettier-plugin-tailwindcss": "^0.6.5",
-    "sharp": "^0.35.5"
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "sharp": "^0.35.5",
+    "typescript": "~6.0.3"
+  },
+  "overrides": {
+    "katex": "$katex",
+    "prismjs": "^1.30.0",
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.6"
+    }
   }
 }
