@@ -5,7 +5,13 @@ import { Card } from '@/components/Card'
 import { SimpleLayout } from '@/components/SimpleLayout'
 import { type ArticleWithSlug, getAllArticles } from '@/lib/articles'
 import { formatDate } from '@/lib/formatDate'
-import { alternates, isLocale, type Locale, locales } from '@/lib/site'
+import {
+  alternates,
+  isLocale,
+  type Locale,
+  locales,
+  siteOpenGraph,
+} from '@/lib/site'
 
 function ChevronRightIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -44,7 +50,7 @@ function Article({
           className="md:hidden"
           decorate
         >
-          {formatDate(article.date)}
+          {formatDate(article.date, locale)}
         </Card.Eyebrow>
         <Card.Description>{article.description}</Card.Description>
         <div className="relative z-10 mt-4 flex items-center gap-3 text-sm font-medium">
@@ -91,7 +97,7 @@ function Article({
         dateTime={article.date}
         className="mt-1 hidden md:block"
       >
-        {formatDate(article.date)}
+        {formatDate(article.date, locale)}
       </Card.Eyebrow>
     </article>
   )
@@ -116,9 +122,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: 'Articles',
     description: intros[locale],
+    openGraph: siteOpenGraph(locale),
     alternates: alternates(`/${locale}/articles`, {
       'en-US': '/en/articles',
       'fr-FR': '/fr/articles',
+      'x-default': '/en/articles',
     }),
   }
 }

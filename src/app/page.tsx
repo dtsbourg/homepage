@@ -84,19 +84,11 @@ interface Role {
   company: string
   title: string
   logo: ImageProps['src']
-  start: string | { label: string; dateTime: string }
-  end: string | { label: string; dateTime: string }
+  start: string
+  end: string
 }
 
 function Role({ role }: { role: Role }) {
-  let startLabel =
-    typeof role.start === 'string' ? role.start : role.start.label
-  let startDate =
-    typeof role.start === 'string' ? role.start : role.start.dateTime
-
-  let endLabel = typeof role.end === 'string' ? role.end : role.end.label
-  let endDate = typeof role.end === 'string' ? role.end : role.end.dateTime
-
   return (
     <li className="flex gap-4">
       <div className="relative mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-full shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/5 dark:border dark:border-zinc-200/50 dark:bg-white dark:ring-0">
@@ -117,15 +109,12 @@ function Role({ role }: { role: Role }) {
           {role.title}
         </dd>
         <dt className="sr-only">Date</dt>
-        <dd
-          className="ml-auto text-xs text-zinc-400 dark:text-zinc-500"
-          aria-label={`${startLabel} until ${endLabel}`}
-        >
-          <time dateTime={startDate}>{startLabel}</time>{' '}
-          {endLabel && (
+        <dd className="ml-auto text-xs text-zinc-400 dark:text-zinc-500">
+          <span>{role.start}</span>{' '}
+          {role.end && (
             <>
-              <span aria-hidden="true">—</span>{' '}
-              <time dateTime={endDate}>{endLabel}</time>
+              <span aria-hidden="true">—</span>
+              <span className="sr-only">until</span> <span>{role.end}</span>
             </>
           )}
         </dd>

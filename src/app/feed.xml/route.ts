@@ -11,7 +11,7 @@ import { siteUrl } from '@/lib/site'
 // widgets), so the feed reuses the rendered page HTML instead of rendering
 // the MDX itself.
 async function getArticleHtml(url: string) {
-  const response = await fetch(url)
+  const response = await fetch(url, { signal: AbortSignal.timeout(10_000) })
 
   if (!response.ok) {
     throw new Error(`${response.status} fetching ${url}`)
@@ -60,6 +60,9 @@ export async function GET(req: Request) {
     },
   })
 
+  // In production, never let the request's Host header pick what gets fetched
+  // and cached. Previews and local runs read their own pages.
+  const origin = process.env.VERCEL_ENV === 'production' ? siteUrl : req.url
   const articles = await getAllArticles('en')
 
   const items = await Promise.all(
@@ -68,7 +71,7 @@ export async function GET(req: Request) {
       let content: string | null = null
 
       try {
-        content = await getArticleHtml(String(new URL(path, req.url)))
+        content = await getArticleHtml(String(new URL(path, origin)))
       } catch (error) {
         console.error(`Feed: falling back to description for ${path}`, error)
       }

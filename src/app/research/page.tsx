@@ -71,7 +71,7 @@ export default function Speaking() {
             description="For many individuals, decisions taken by a computer are preferable to ones made by humans because they are often considered to be more objective. At the same time, individuals feel uncomfortable with autonomous vehicles roaming the roads. This clash can be explained by the fact that decisions made by computers, and more specifically by AI-enabled systems, can be virtually impossible to understand from the outside."
             authors="D. Bourgeois, S. Vergnolle"
             event="PLSC 2022"
-            ctas={[{ title: 'Preprint', href: '#' }]}
+            ctas={[]}
           />
           <Publication
             title="Learning Representations of Source Code from Structure and Context"
@@ -79,7 +79,6 @@ export default function Speaking() {
             authors="D. Bourgeois"
             event="MSc. Thesis"
             ctas={[
-              { title: 'PDF', href: '#1' },
               { title: 'Code', href: 'https://github.com/dtsbourg/BiFocalE' },
               {
                 title: 'Slides',
@@ -168,16 +167,7 @@ export default function Speaking() {
             description="The VErtex LOcator (VELO) is the closest subdetector to the collision point. We reconstruct collision tracks and the residuals of each hit with respect to the initial estimated straight line. Using recurrent networks, we estimate the position and uncertainty of a VELO track's closest to beam state. The resolution of this prediction as well as its ability to estimate the uncertainty is shown to be superior to existing methods."
             authors="C. Hasse, J. Albrecht, B. Couturier, D. Bourgeois, V. Coco, N. Nolte, S. Ponce"
             event=" JHEP 2018"
-            ctas={[
-              {
-                title: "Poster (CHEP'18)",
-                href: 'https://dtsbourg.me/Poster_268-compressed.pdf',
-              },
-              {
-                title: 'Preprint',
-                href: '#',
-              },
-            ]}
+            ctas={[]}
           />
         </ResearchSection>
         <ResearchSection title="Patents">

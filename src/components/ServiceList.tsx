@@ -11,7 +11,24 @@ export interface Service {
 export function ServiceList({ services }: { services: Service[] }) {
   let [active, setActive] = useState(0)
   let id = useId()
-  let current = services[active]
+
+  function onKeyDown(event: React.KeyboardEvent<HTMLUListElement>) {
+    let last = services.length - 1
+    let next = {
+      ArrowDown: active === last ? 0 : active + 1,
+      ArrowUp: active === 0 ? last : active - 1,
+      Home: 0,
+      End: last,
+    }[event.key]
+
+    if (next === undefined) {
+      return
+    }
+
+    event.preventDefault()
+    // Focusing a tab also selects it
+    document.getElementById(`${id}-tab-${next}`)?.focus()
+  }
 
   return (
     <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
@@ -45,14 +62,21 @@ export function ServiceList({ services }: { services: Service[] }) {
           <span className="h-2.5 w-2.5 rounded-full bg-darkLavender dark:bg-lavender" />
           What I can help with
         </p>
-        <ul role="tablist" aria-label="Services" className="mt-8 -ml-2">
+        <ul
+          role="tablist"
+          aria-label="Services"
+          aria-orientation="vertical"
+          onKeyDown={onKeyDown}
+          className="mt-8 -ml-2"
+        >
           {services.map((service, index) => (
-            <li key={service.name}>
+            <li key={service.name} role="presentation">
               <button
                 type="button"
                 role="tab"
                 id={`${id}-tab-${index}`}
                 aria-selected={index === active}
+                tabIndex={index === active ? 0 : -1}
                 aria-controls={`${id}-panel-${index}`}
                 onMouseEnter={() => setActive(index)}
                 onFocus={() => setActive(index)}

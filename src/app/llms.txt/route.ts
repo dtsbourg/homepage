@@ -28,6 +28,7 @@ export async function GET(): Promise<Response> {
 ## Pages
 
 - [About](${siteUrl}/about): Biography and background
+- [Projects](${siteUrl}/projects): Side projects
 - [Research](${siteUrl}/research): Research work and publications
 - [Services](${siteUrl}/services): AI strategy, engineering and advisory work
 - [Articles (English)](${siteUrl}/en/articles): All articles in English

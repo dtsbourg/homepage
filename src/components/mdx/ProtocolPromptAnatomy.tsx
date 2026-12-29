@@ -443,7 +443,7 @@ export default function ProtocolPromptAnatomy() {
                 onFocus={() => setActiveName(cell.name)}
                 aria-label={`${cell.name}, ${cell.words} words, ${((cell.words / total) * 100).toFixed(1)} percent`}
                 aria-pressed={isActive}
-                className="absolute p-[2px] focus:outline-hidden"
+                className="absolute rounded-md p-[2px] focus:outline-hidden focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-darkLavender dark:focus-visible:ring-lavender"
                 style={{
                   left: `${(cell.x / W) * 100}%`,
                   top: `${(cell.y / H) * 100}%`,

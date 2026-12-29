@@ -117,6 +117,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ? {
             'en-US': `/en/articles/${article.slug}`,
             'fr-FR': `/fr/articles/${article.slug}`,
+            'x-default': `/en/articles/${article.slug}`,
           }
         : undefined,
     ),

@@ -97,7 +97,8 @@ Card.Cta = function CardTitle<T extends React.ElementType = 'p'>({
 }) {
   return (
     <div
-      aria-hidden="true"
+      // Without a link this only repeats the card title's link visually
+      aria-hidden={href ? undefined : true}
       className="relative z-10 mt-4 flex items-center text-sm font-medium text-darkLavender dark:text-lavender"
     >
       {href ? (

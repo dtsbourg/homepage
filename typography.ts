@@ -72,6 +72,8 @@ export default function typographyStyles({ theme }: PluginUtils) {
         // Base
         color: 'var(--tw-prose-body)',
         lineHeight: theme('lineHeight.7'),
+        // Long URLs would otherwise widen the page on phones
+        overflowWrap: 'break-word',
         '> *': {
           marginTop: theme('spacing.10'),
           marginBottom: theme('spacing.10'),

@@ -18,10 +18,15 @@ export default function WeightsRuntime() {
 
     Promise.all([
       import('./runtime'),
-      fetch('/articles/installed-not-trained/data.json').then((r) => r.json()),
-    ]).then(([runtime, data]) => {
-      if (!cancelled) cleanup = runtime.mount(root, data, SKELETONS)
-    })
+      fetch('/articles/installed-not-trained/data.json').then((r) => {
+        if (!r.ok) throw new Error(`${r.status} fetching figure data`)
+        return r.json()
+      }),
+    ])
+      .then(([runtime, data]) => {
+        if (!cancelled) cleanup = runtime.mount(root, data, SKELETONS)
+      })
+      .catch((error) => console.error('Figures could not load', error))
 
     return () => {
       cancelled = true

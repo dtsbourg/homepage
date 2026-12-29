@@ -5,7 +5,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Providers } from '@/app/providers'
 import { Layout } from '@/components/Layout'
 import { getTranslatedSlugs } from '@/lib/articles'
-import { siteUrl } from '@/lib/site'
+import { siteOpenGraph, siteUrl } from '@/lib/site'
 
 import '@/styles/tailwind.css'
 import '@/styles/prism.css'
@@ -31,28 +31,11 @@ export const metadata: Metadata = {
   authors: [{ name: 'Dylan Bourgeois', url: siteUrl }],
   creator: 'Dylan Bourgeois',
   publisher: 'Dylan Bourgeois',
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: siteUrl,
-    title: 'Dylan Bourgeois | Crafting Artificially Intelligent Minds',
-    description:
-      'Dylan Bourgeois is an AI researcher, engineer and entrepreneur based in New York City. Explore his thoughts on artificial intelligence, robotics, and their impact on society.',
-    siteName: 'Dylan Bourgeois',
-    images: [
-      {
-        url: `${siteUrl}/og/site.png`,
-        width: 1200,
-        height: 630,
-        alt: 'Dylan Bourgeois',
-      },
-    ],
-  },
+  // No title, description or url here: Next fills those in from each page, and
+  // anything set here would be inherited by every page instead.
+  openGraph: siteOpenGraph('en'),
   twitter: {
     card: 'summary_large_image',
-    title: 'Dylan Bourgeois | Crafting Artificially Intelligent Minds',
-    description:
-      'Dylan Bourgeois is an AI researcher, engineer and entrepreneur based in New York City. Explore his thoughts on artificial intelligence, robotics, and their impact on society.',
     images: [`${siteUrl}/og/site.png`],
     creator: '@dtsbourg',
   },

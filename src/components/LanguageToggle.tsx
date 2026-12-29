@@ -98,7 +98,7 @@ export function LanguageToggle({
           <LanguageLabel>{label}</LanguageLabel>
         </button>
       )}
-      <div className="pointer-events-none absolute top-full left-1/2 z-50 mt-2 w-max -translate-x-1/2 rounded-lg bg-white/95 px-3 py-2 text-sm font-medium text-zinc-800 opacity-0 shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm transition-opacity duration-150 group-hover/tooltip:opacity-100 dark:bg-zinc-800/95 dark:text-zinc-200 dark:ring-white/10">
+      <div className="pointer-events-none absolute top-full right-0 z-50 mt-2 w-max rounded-lg bg-white/95 px-3 py-2 text-sm font-medium text-zinc-800 opacity-0 shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm transition-opacity duration-150 group-hover/tooltip:opacity-100 lg:right-auto lg:left-1/2 lg:-translate-x-1/2 dark:bg-zinc-800/95 dark:text-zinc-200 dark:ring-white/10">
         {tooltip}
       </div>
     </div>

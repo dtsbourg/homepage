@@ -18,12 +18,9 @@ export function Illustration() {
       <Image
         src={illustrationImage}
         alt="Dylan Bourgeois working at his desk."
-        width={1200}
-        height={800}
         className="rounded-2xl"
         priority={true}
         unoptimized={true}
-        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
       />
       {/* Sits in the scanner beam, at 162,336 of the SVG's 1312x467 viewBox. */}
       <div className="pointer-events-none absolute top-[71.95%] left-[12.35%] -translate-x-1/2 -translate-y-1/2">
