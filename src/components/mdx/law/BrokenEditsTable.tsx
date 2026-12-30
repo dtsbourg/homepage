@@ -2,7 +2,9 @@
 
 import { useState } from 'react'
 import clsx from 'clsx'
+import { type Locale } from '@/lib/site'
 import { brokenEdits, type Place } from './brokenEdits'
+import { brokenEditRulesFr } from './brokenEdits.fr'
 import { Frame, PageButton, tone } from './shared'
 
 const PAGE = 7
@@ -46,7 +48,53 @@ function ArticleLink({ id, children }: { id: string; children: string }) {
   )
 }
 
-export default function BrokenEditsTable() {
+const text = {
+  en: {
+    title: 'Every edit in the count.',
+    caption:
+      'Open one to see the words it looks for. The year is when those words left the national text.',
+    some: (shown: number, total: number) => `${shown} of ${total} edits`,
+    every: (total: number) => `${total} edits, by where they apply`,
+    filter: 'Filter by territory',
+    never: 'Never in force',
+    find: 'Find',
+    remove: 'Delete',
+    replace: 'Replace',
+    edits: 'edits',
+    rule: (rule: string) => rule,
+    all: 'Show all',
+    of: 'of',
+    previous: 'Previous page',
+    next: 'Next page',
+  },
+  fr: {
+    title: 'Toutes les modifications comptées.',
+    caption:
+      'Ouvrez-en une pour voir les mots qu’elle cherche. L’année est celle où ces mots ont quitté le texte national.',
+    some: (shown: number, total: number) =>
+      `${shown} modifications sur ${total}`,
+    every: (total: number) =>
+      `${total} modifications, par territoire d’application`,
+    filter: 'Filtrer par territoire',
+    never: 'Jamais en vigueur',
+    find: 'Chercher',
+    remove: 'Supprimer',
+    replace: 'Remplacer',
+    edits: 'modifie',
+    rule: (rule: string) => brokenEditRulesFr[rule] ?? rule,
+    all: 'Tout afficher',
+    of: 'sur',
+    previous: 'Page précédente',
+    next: 'Page suivante',
+  },
+}
+
+export default function BrokenEditsTable({
+  locale = 'en',
+}: {
+  locale?: Locale
+}) {
+  let t = text[locale]
   let [filter, setFilter] = useState<Place | null>(null)
   let [page, setPage] = useState(0)
   let [open, setOpen] = useState<string | null>(null)
@@ -67,15 +115,12 @@ export default function BrokenEditsTable() {
   }
 
   return (
-    <Frame
-      title="Every edit in the count."
-      caption="Open one to see the words it looks for. The year is when those words left the national text."
-    >
+    <Frame title={t.title} caption={t.caption}>
       <div className="flex items-baseline justify-between gap-4">
         <p className={clsx('text-sm font-semibold', tone.ink)}>
           {filter
-            ? `${shown.length} of ${brokenEdits.length} edits`
-            : `${brokenEdits.length} edits, by where they apply`}
+            ? t.some(shown.length, brokenEdits.length)
+            : t.every(brokenEdits.length)}
         </p>
         {filter && (
           <button
@@ -83,7 +128,7 @@ export default function BrokenEditsTable() {
             onClick={() => choose(null)}
             className="text-xs font-medium text-turquoise hover:underline dark:text-aqua"
           >
-            Show all
+            {t.all}
           </button>
         )}
       </div>
@@ -107,7 +152,7 @@ export default function BrokenEditsTable() {
       <div
         className="mt-3 flex flex-wrap gap-1"
         role="group"
-        aria-label="Filter by territory"
+        aria-label={t.filter}
       >
         {order.map((p) => (
           <button
@@ -156,7 +201,7 @@ export default function BrokenEditsTable() {
                       tone.ink,
                     )}
                   >
-                    {edit.rule}
+                    {t.rule(edit.rule)}
                   </span>
                   <span className={clsx('mt-0.5 block text-xs', tone.faint)}>
                     {edit.place}
@@ -168,7 +213,7 @@ export default function BrokenEditsTable() {
                     tone.soft,
                   )}
                 >
-                  {edit.gone ?? 'Never in force'}
+                  {edit.gone ?? t.never}
                 </span>
                 <span
                   className={clsx(
@@ -183,16 +228,16 @@ export default function BrokenEditsTable() {
               </button>
               {expanded && (
                 <div className="pb-4 sm:px-5">
-                  <dl className="grid grid-cols-[4.5rem_1fr] gap-y-2 rounded-lg bg-zinc-50 px-4 py-3 text-sm leading-6 dark:bg-zinc-800/50">
+                  <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-lg bg-zinc-50 px-4 py-3 text-sm leading-6 dark:bg-zinc-800/50">
                     <dt className={tone.faint}>
-                      {edit.put ? 'Find' : 'Delete'}
+                      {edit.put ? t.find : t.remove}
                     </dt>
                     <dd lang="fr" className={tone.ink}>
                       {edit.find}
                     </dd>
                     {edit.put && (
                       <>
-                        <dt className={tone.faint}>Replace</dt>
+                        <dt className={tone.faint}>{t.replace}</dt>
                         <dd lang="fr" className={tone.soft}>
                           {edit.put}
                         </dd>
@@ -200,7 +245,8 @@ export default function BrokenEditsTable() {
                     )}
                   </dl>
                   <p className={clsx('mt-2 px-4 text-xs', tone.faint)}>
-                    <ArticleLink id={edit.id}>{edit.article}</ArticleLink> edits{' '}
+                    <ArticleLink id={edit.id}>{edit.article}</ArticleLink>{' '}
+                    {t.edits}{' '}
                     <ArticleLink id={edit.targetId}>{edit.target}</ArticleLink>,{' '}
                     {edit.code}
                   </p>
@@ -213,20 +259,20 @@ export default function BrokenEditsTable() {
 
       <div className="mt-4 flex items-center justify-between gap-4">
         <p className={clsx('text-xs tabular-nums', tone.faint)}>
-          {page * PAGE + 1}–{Math.min(shown.length, page * PAGE + PAGE)} of{' '}
+          {page * PAGE + 1}–{Math.min(shown.length, page * PAGE + PAGE)} {t.of}{' '}
           {shown.length}
         </p>
         {pages > 1 && (
           <div className="flex items-center gap-3">
             <PageButton
-              label="Previous page"
+              label={t.previous}
               disabled={page === 0}
               onClick={() => turn(page - 1)}
             >
               ‹
             </PageButton>
             <PageButton
-              label="Next page"
+              label={t.next}
               disabled={page >= pages - 1}
               onClick={() => turn(page + 1)}
             >

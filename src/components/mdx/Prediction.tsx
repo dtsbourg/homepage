@@ -1,4 +1,5 @@
 import { ReactNode } from 'react'
+import { type Locale } from '@/lib/site'
 import { Verdict, VerdictIcon, verdicts } from './verdict'
 
 interface PredictionProps {
@@ -9,6 +10,25 @@ interface PredictionProps {
   outcome?: Verdict
   // A few words qualifying the verdict, shown next to it.
   note?: string
+  // Only graded cards are translated.
+  locale?: Locale
+}
+
+const text = {
+  en: {
+    predicted: 'What I predicted',
+    said: 'I said',
+    percent: (n: number) => `${n}%`,
+    unscored: 'Not scored',
+    cost: 'Brier cost',
+  },
+  fr: {
+    predicted: 'Ma prédiction',
+    said: 'J’annonçais',
+    percent: (n: number) => `${n} %`,
+    unscored: 'Non notée',
+    cost: 'Coût de Brier',
+  },
 }
 
 function getConfidenceColor(confidence: number) {
@@ -48,8 +68,10 @@ function GradedPrediction({
   confidence,
   outcome,
   note,
+  locale = 'en',
   children,
 }: PredictionProps & { outcome: Verdict }) {
+  const t = text[locale]
   const v = verdicts[outcome]
   const cost = v.score === null ? null : Math.pow(confidence / 100 - v.score, 2)
 
@@ -62,7 +84,7 @@ function GradedPrediction({
         <VerdictIcon verdict={outcome} className="h-10 w-10" />
         <div className="min-w-0">
           <div className={`text-2xl leading-tight font-semibold ${v.text}`}>
-            {v.label}
+            {v.label[locale]}
           </div>
           {note && (
             <div className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
@@ -75,7 +97,7 @@ function GradedPrediction({
       {/* What was predicted */}
       <div className="px-5 py-4">
         <div className="mb-1.5 text-xs font-semibold tracking-wider text-zinc-400 uppercase dark:text-zinc-500">
-          What I predicted
+          {t.predicted}
         </div>
         <div className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 [&>p]:m-0">
           {children}
@@ -98,19 +120,22 @@ function GradedPrediction({
         </div>
         <div className="mt-2.5 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
           <span>
-            I said{' '}
+            {t.said}{' '}
             <span className="font-semibold text-zinc-800 dark:text-zinc-200">
-              {confidence}%
+              {t.percent(confidence)}
             </span>
           </span>
           <span>
             {cost === null ? (
-              'Not scored'
+              t.unscored
             ) : (
               <>
-                Brier cost{' '}
+                {t.cost}{' '}
                 <span className="font-semibold text-zinc-800 tabular-nums dark:text-zinc-200">
-                  {cost.toFixed(2)}
+                  {cost.toLocaleString(locale === 'fr' ? 'fr-FR' : 'en-US', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
+                  })}
                 </span>
               </>
             )}
@@ -126,10 +151,16 @@ export default function Prediction({
   children,
   outcome,
   note,
+  locale,
 }: PredictionProps) {
   if (outcome) {
     return (
-      <GradedPrediction confidence={confidence} outcome={outcome} note={note}>
+      <GradedPrediction
+        confidence={confidence}
+        outcome={outcome}
+        note={note}
+        locale={locale}
+      >
         {children}
       </GradedPrediction>
     )

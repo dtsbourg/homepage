@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import clsx from 'clsx'
+import { type Locale } from '@/lib/site'
 import { Chip, Frame, Handle, tone, useScrub } from './shared'
 
 // Communautés d'agglomération between 44,000 and 56,000 inhabitants.
@@ -47,7 +48,35 @@ const shortcuts: [string, number][] = [
 ]
 
 const at = (n: number) => ((n - MIN) / (MAX - MIN)) * 100
-const format = (n: number) => n.toLocaleString('en-US')
+const format = (n: number, locale: Locale) =>
+  n.toLocaleString(locale === 'fr' ? 'fr-FR' : 'en-US')
+
+const text = {
+  en: {
+    title: 'The hole.',
+    caption:
+      'Drag to change the population. Each dot is a real communauté d’agglomération, with its legal population on 1 January 2026. The rates set the president’s pay, as a percentage of a civil-service reference salary.',
+    community: 'Community',
+    population: 'Population',
+    tables: ['Until 19 May 2026', 'Since 20 May 2026'],
+    rate: (rate: number) => `${rate}%`,
+    noRate: 'No rate',
+    value: (size: string, place: string, rate?: string) =>
+      `${size} inhabitants${place}. Rate since May 2026: ${rate ?? 'none'}`,
+  },
+  fr: {
+    title: 'Le trou.',
+    caption:
+      'Faites glisser pour changer la population. Chaque point est une vraie communauté d’agglomération, avec sa population légale au 1er janvier 2026. Les taux fixent l’indemnité du président, en pourcentage d’un traitement de référence de la fonction publique.',
+    community: 'Communauté',
+    population: 'Population',
+    tables: ['Jusqu’au 19 mai 2026', 'Depuis le 20 mai 2026'],
+    rate: (rate: number) => `${rate} %`,
+    noRate: 'Aucun taux',
+    value: (size: string, place: string, rate?: string) =>
+      `${size} habitants${place}. Taux depuis mai 2026 : ${rate ?? 'aucun'}`,
+  },
+}
 
 // Dots closer than SPACING stack upwards instead of overlapping.
 const SPACING = 440
@@ -66,19 +95,17 @@ const LEVELS = Math.max(...dots.map((d) => d.level)) + 1
 type Row = { from: number; to: number; label: string; rate: number }
 
 // The president's table, as printed, on this stretch of the axis.
-const tables: { title: string; rows: Row[] }[] = [
+const tables: { rows: Row[] }[] = [
   {
-    title: 'Until 19 May 2026',
     rows: [
-      { from: 20000, to: 49999, label: 'De 20 000 à 49 999', rate: 90 },
-      { from: 50000, to: 99999, label: 'De 50 000 à 99 999', rate: 110 },
+      { from: 20000, to: 49999, label: 'De 20 000 à 49 999', rate: 90 },
+      { from: 50000, to: 99999, label: 'De 50 000 à 99 999', rate: 110 },
     ],
   },
   {
-    title: 'Since 20 May 2026',
     rows: [
-      { from: 20000, to: 49000, label: 'De 20 000 à 49 000', rate: 90 },
-      { from: 50000, to: 99999, label: 'De 50 000 à 99 999', rate: 110 },
+      { from: 20000, to: 49000, label: 'De 20 000 à 49 000', rate: 90 },
+      { from: 50000, to: 99999, label: 'De 50 000 à 99 999', rate: 110 },
     ],
   },
 ]
@@ -87,7 +114,8 @@ function rateAt(rows: Row[], n: number) {
   return rows.find((row) => n >= row.from && n <= row.to)?.rate
 }
 
-export default function LawHole() {
+export default function LawHole({ locale = 'en' }: { locale?: Locale }) {
+  let t = text[locale]
   let [population, setPopulation] = useState(GRAND_VILLENEUVOIS)
   let nearest = dots.reduce((a, b) =>
     Math.abs(b.size - population) < Math.abs(a.size - population) ? b : a,
@@ -111,18 +139,12 @@ export default function LawHole() {
   let rates = tables.map((table) => rateAt(table.rows, population))
 
   return (
-    <Frame
-      title="The hole."
-      caption={
-        <>
-          Drag to change the population. Each dot is a real communauté
-          d’agglomération, with its legal population on 1 January 2026. The
-          rates set the president’s pay, as a percentage of a civil-service
-          reference salary.
-        </>
-      }
-    >
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Community">
+    <Frame title={t.title} caption={t.caption}>
+      <div
+        className="flex flex-wrap gap-2"
+        role="group"
+        aria-label={t.community}
+      >
         {shortcuts.map(([name, size]) => (
           <Chip
             key={name}
@@ -137,7 +159,7 @@ export default function LawHole() {
       <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-[1.4fr_1fr_1fr]">
         <div className="col-span-2 sm:col-span-1">
           <p className={clsx('truncate text-xs', tone.faint)}>
-            {place ? place.name : 'Population'}
+            {place ? place.name : t.population}
           </p>
           <p
             className={clsx(
@@ -145,12 +167,12 @@ export default function LawHole() {
               tone.ink,
             )}
           >
-            {format(population)}
+            {format(population, locale)}
           </p>
         </div>
         {tables.map((table, i) => (
-          <div key={table.title}>
-            <p className={clsx('text-xs', tone.faint)}>{table.title}</p>
+          <div key={i}>
+            <p className={clsx('text-xs', tone.faint)}>{t.tables[i]}</p>
             <p
               className={clsx(
                 'flex items-center gap-2 text-2xl font-semibold tracking-tight tabular-nums',
@@ -163,7 +185,7 @@ export default function LawHole() {
                   rates[i] ? tone.solid : tone.holeSolid,
                 )}
               />
-              {rates[i] ? `${rates[i]}%` : 'No rate'}
+              {rates[i] ? t.rate(rates[i]) : t.noRate}
             </p>
           </div>
         ))}
@@ -175,8 +197,8 @@ export default function LawHole() {
         className="relative mt-8 cursor-ew-resize touch-pan-y pb-6 select-none"
       >
         {tables.map((table, i) => (
-          <div key={table.title} className={i ? 'mt-4' : ''}>
-            <p className={clsx('text-xs', tone.faint)}>{table.title}</p>
+          <div key={i} className={i ? 'mt-4' : ''}>
+            <p className={clsx('text-xs', tone.faint)}>{t.tables[i]}</p>
             <div className="relative mt-1 h-11 overflow-hidden rounded-md">
               {table.rows.map((row) => {
                 let left = Math.max(0, at(row.from))
@@ -196,7 +218,7 @@ export default function LawHole() {
                         tone.ink,
                       )}
                     >
-                      {row.rate}%
+                      {t.rate(row.rate)}
                     </span>
                     <span
                       className={clsx(
@@ -251,8 +273,12 @@ export default function LawHole() {
         <Handle
           {...scrub.handle}
           left={at(population)}
-          label="Population"
-          valueText={`${format(population)} inhabitants${place ? `, ${place.name}` : ''}. Rate since May 2026: ${rates[1] ? `${rates[1]}%` : 'none'}`}
+          label={t.population}
+          valueText={t.value(
+            format(population, locale),
+            place ? `, ${place.name}` : '',
+            rates[1] ? t.rate(rates[1]) : undefined,
+          )}
         />
       </div>
 
@@ -269,7 +295,7 @@ export default function LawHole() {
             className="absolute top-2 -translate-x-1/2"
             style={{ left: `${at(tick)}%` }}
           >
-            {format(tick)}
+            {format(tick, locale)}
           </span>
         ))}
       </div>

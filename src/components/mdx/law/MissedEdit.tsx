@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import clsx from 'clsx'
+import { type Locale } from '@/lib/site'
 import { Chip, Frame, tone } from './shared'
 
 // Edits written into one article, set against the sentence they edit.
@@ -115,11 +116,18 @@ export function Line({ parts, find }: { parts: Part[]; find?: string }) {
   )
 }
 
+const ui = {
+  en: { find: 'Find', remove: 'Delete', replace: 'Replace' },
+  fr: { find: 'Chercher', remove: 'Supprimer', replace: 'Remplacer' },
+}
+
 function Instruction({
+  locale,
   where,
   find,
   put,
 }: {
+  locale: Locale
   where: string
   find: string
   put?: string
@@ -127,14 +135,16 @@ function Instruction({
   return (
     <div className="rounded-lg bg-zinc-50 p-4 dark:bg-zinc-800/50">
       <p className={clsx('text-xs', tone.faint)}>{where}</p>
-      <dl className="mt-3 grid grid-cols-[4.5rem_1fr] gap-y-2 text-sm">
-        <dt className={tone.faint}>{put ? 'Find' : 'Delete'}</dt>
+      <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+        <dt className={tone.faint}>
+          {put ? ui[locale].find : ui[locale].remove}
+        </dt>
         <dd lang="fr" className={clsx('font-medium', tone.ink)}>
           <span className="bg-turquoise/20 dark:bg-aqua/25">{find}</span>
         </dd>
         {put && (
           <>
-            <dt className={tone.faint}>Replace</dt>
+            <dt className={tone.faint}>{ui[locale].replace}</dt>
             <dd lang="fr" className={tone.soft}>
               {put}
             </dd>
@@ -161,11 +171,11 @@ function Status({ found, children }: { found: boolean; children: string }) {
   )
 }
 
-const overTime = [
+const overTimeEn = [
   {
     name: 'Income support',
-    where: 'For Guyane, article R. 522-1, since April 2019',
-    target: 'National text, article D. 262-95',
+    where: 'For Guyane, article R. 522-1, since April 2019',
+    target: 'National text, article D. 262-95',
     find: 'le président du conseil général transmet',
     put: 'le président de l’assemblée de Guyane et le directeur de la caisse des allocations familiales…',
     before: {
@@ -181,26 +191,71 @@ const overTime = [
   },
   {
     name: 'Asylum interviews',
-    where: 'For Guyane, article R. 591-7',
-    target: 'National text, article R. 531-11',
-    find: 'dans les conditions prévues à l’article R. 531-17',
+    where: 'For Guyane, article R. 591-7',
+    target: 'National text, article R. 531-11',
+    find: 'dans les conditions prévues à l’article R. 531-17',
     put: 'par remise en mains propres de la convocation…',
     before: {
       label: 'Until 7 June 2026',
-      text: '… convoque le demandeur d’asile à un entretien personnel en application de l’article L. 531-12, dans les conditions prévues à l’article R. 531-17.',
+      text: '… convoque le demandeur d’asile à un entretien personnel en application de l’article L. 531-12, dans les conditions prévues à l’article R. 531-17.',
     },
     after: {
       label: 'Since 8 June 2026',
-      text: '… convoque le demandeur d’asile à un entretien personnel conformément à l’article 13 du règlement (UE) 2024/1348 du 14 mai 2024, et selon les modalités prévues à la première phrase de l’article L. 531-12 et à l’article R. 531-17.',
+      text: '… convoque le demandeur d’asile à un entretien personnel conformément à l’article 13 du règlement (UE) 2024/1348 du 14 mai 2024, et selon les modalités prévues à la première phrase de l’article L. 531-12 et à l’article R. 531-17.',
     },
     status:
       'The rewrite of 8 June 2026 took the words away. The edit still looks for them.',
   },
 ]
 
-function OverTime() {
+// Only the words around the quotes change; the quotes are the law's own.
+const overTimeFr = [
+  {
+    ...overTimeEn[0],
+    name: 'RSA',
+    where: 'Pour la Guyane, article R. 522-1, depuis avril 2019',
+    target: 'Texte national, article D. 262-95',
+    before: {
+      ...overTimeEn[0].before,
+      label: 'Jusqu’au 20 octobre 2013',
+    },
+    after: { ...overTimeEn[0].after, label: 'Depuis le 21 octobre 2013' },
+    status:
+      'Un mot a changé en 2013. La modification a été écrite six ans plus tard, pour l’ancien mot.',
+  },
+  {
+    ...overTimeEn[1],
+    name: 'Entretiens d’asile',
+    where: 'Pour la Guyane, article R. 591-7',
+    target: 'Texte national, article R. 531-11',
+    before: { ...overTimeEn[1].before, label: 'Jusqu’au 7 juin 2026' },
+    after: { ...overTimeEn[1].after, label: 'Depuis le 8 juin 2026' },
+    status:
+      'La réécriture du 8 juin 2026 a emporté les mots. La modification les cherche toujours.',
+  },
+]
+
+const overTimeText = {
+  en: {
+    title: 'An edit that misses.',
+    caption:
+      'Under the instruction, the national article before and after it changed. Struck words left; shaded words came in.',
+    example: 'Example',
+    items: overTimeEn,
+  },
+  fr: {
+    title: 'Une modification qui tombe à côté.',
+    caption:
+      'Sous l’instruction, l’article national avant et après son changement. Les mots barrés ont disparu ; les mots surlignés ont été ajoutés.',
+    example: 'Exemple',
+    items: overTimeFr,
+  },
+}
+
+function OverTime({ locale }: { locale: Locale }) {
+  let t = overTimeText[locale]
   let [index, setIndex] = useState(0)
-  let item = overTime[index]
+  let item = t.items[index]
   let [before, after] = diff(item.before.text, item.after.text)
   let rows = [
     { mark: '−', label: item.before.label, parts: before, find: item.find },
@@ -208,16 +263,13 @@ function OverTime() {
   ]
 
   return (
-    <Frame
-      title="An edit that misses."
-      caption="Under the instruction, the national article before and after it changed. Struck words left; shaded words came in."
-    >
+    <Frame title={t.title} caption={t.caption}>
       <div
         className="mb-6 flex flex-wrap gap-2"
         role="group"
-        aria-label="Example"
+        aria-label={t.example}
       >
-        {overTime.map((entry, i) => (
+        {t.items.map((entry, i) => (
           <Chip
             key={entry.name}
             pressed={i === index}
@@ -228,7 +280,12 @@ function OverTime() {
         ))}
       </div>
 
-      <Instruction where={item.where} find={item.find} put={item.put} />
+      <Instruction
+        locale={locale}
+        where={item.where}
+        find={item.find}
+        put={item.put}
+      />
 
       <p className={clsx('mt-6 text-xs', tone.faint)}>{item.target}</p>
       <div className="mt-2 divide-y divide-zinc-100 border-y border-zinc-100 dark:divide-zinc-800 dark:border-zinc-800">
@@ -264,9 +321,9 @@ function OverTime() {
 }
 
 const prints =
-  'ou lorsque ses empreintes relevées en application de l’article R. 521-7 sont inexploitables'
+  'ou lorsque ses empreintes relevées en application de l’article R. 521-7 sont inexploitables'
 
-const territories = [
+const territoriesEn = [
   {
     found: false,
     places: ['Saint-Pierre-et-Miquelon'],
@@ -288,16 +345,50 @@ const territories = [
   },
 ]
 
-function ByTerritory() {
+const territoriesFr = [
+  {
+    ...territoriesEn[0],
+    version: 'Reçoit la réécriture du 8 juin 2026',
+    status: 'Introuvables. Rien à supprimer.',
+  },
+  {
+    ...territoriesEn[1],
+    places: [
+      'Saint-Barthélemy',
+      'Wallis-et-Futuna',
+      'Polynésie française',
+      'Nouvelle-Calédonie',
+    ],
+    version: 'Conservent la version de décembre 2020',
+    status: 'Trouvés. La modification s’applique.',
+  },
+]
+
+const byTerritoryText = {
+  en: {
+    title: 'One edit, five territories.',
+    caption:
+      'The same instruction appears in five articles, one per territory. Each is set against the version of article R. 521-9 that applies there.',
+    where: 'Articles R. 591-14 to R. 596-3',
+    territories: territoriesEn,
+  },
+  fr: {
+    title: 'Une modification, cinq territoires.',
+    caption:
+      'La même instruction figure dans cinq articles, un par territoire. Chacun est placé face à la version de l’article R. 521-9 qui s’y applique.',
+    where: 'Articles R. 591-14 à R. 596-3',
+    territories: territoriesFr,
+  },
+}
+
+function ByTerritory({ locale }: { locale: Locale }) {
+  let t = byTerritoryText[locale]
   return (
-    <Frame
-      title="One edit, five territories."
-      caption="The same instruction appears in five articles, one per territory. Each is set against the version of article R. 521-9 that applies there."
-    >
-      <Instruction where="Articles R. 591-14 to R. 596-3" find={prints} />
+    <Frame title={t.title} caption={t.caption}>
+      <Instruction locale={locale} where={t.where} find={prints} />
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        {territories.map((column) => (
+        {t.territories.map((column) => (
           <div
             key={column.version}
             className="flex flex-col rounded-lg border border-zinc-200 p-4 dark:border-zinc-700/60"
@@ -334,8 +425,14 @@ function ByTerritory() {
 
 export default function MissedEdit({
   across = 'time',
+  locale = 'en',
 }: {
   across?: 'time' | 'territory'
+  locale?: Locale
 }) {
-  return across === 'time' ? <OverTime /> : <ByTerritory />
+  return across === 'time' ? (
+    <OverTime locale={locale} />
+  ) : (
+    <ByTerritory locale={locale} />
+  )
 }

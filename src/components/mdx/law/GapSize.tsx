@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import clsx from 'clsx'
+import { type Locale } from '@/lib/site'
 import { Chip, Frame, tone } from './shared'
 
 // Three gaps that look identical to a solver, on paper and in practice.
@@ -96,7 +97,7 @@ const rules: Rule[] = [
   {
     key: 'contract',
     name: 'Six-month contract',
-    article: 'Code de la santé publique, R. 6152-942',
+    article: 'Code de la santé publique, R. 6152-942',
     paper: contract,
     practice: {
       ...contract,
@@ -132,6 +133,142 @@ const rules: Rule[] = [
       'Each rate applies only to its own slice of revenue, so the tax due runs straight through ten million.',
   },
 ]
+
+const contractFr: View = {
+  headline: 'Tous les contrats de six mois',
+  detail:
+    'Un mois de préavis en dessous de six mois, deux mois au-dessus. À six mois pile, l’article ne dit rien.',
+  min: 3,
+  max: 9,
+  ticks: [
+    [4, '4 mois'],
+    [6, '6 mois'],
+    [8, '8 mois'],
+  ],
+  segments: [
+    {
+      from: 3,
+      to: 6,
+      label: '1 mois de préavis',
+      note: 'inférieure à six mois',
+    },
+    {
+      from: 6,
+      to: 9,
+      label: '2 mois de préavis',
+      note: 'supérieure à six mois',
+    },
+  ],
+  hole: [6, 6],
+}
+
+const rulesFr: Rule[] = [
+  {
+    key: 'night',
+    name: 'Travail de nuit à 16 ans',
+    article: 'Code du travail, L. 3163-1',
+    paper: {
+      headline: 'Tous les jeunes de 16 ans',
+      detail:
+        'Si l’on compte l’âge en années entières, 16 ans n’est ni « plus de seize ans » ni « moins de seize ans ».',
+      min: 14.6,
+      max: 18,
+      ticks: [
+        [15.3, '15'],
+        [16.5, '16'],
+        [17.5, '17'],
+      ],
+      segments: [
+        { from: 14.6, to: 16, label: '20 h – 6 h', note: 'moins de seize ans' },
+        { from: 17, to: 18, label: '22 h – 6 h', note: 'plus de seize ans' },
+      ],
+      hole: [16, 17],
+    },
+    practice: {
+      headline: 'Un jour, celui des 16 ans',
+      detail:
+        'Si l’on compte l’âge en jours, le trou se referme le lendemain matin. La fiche officielle lit la règle ainsi : « De 16 à moins de 18 ans ».',
+      min: 14.6,
+      max: 18,
+      ticks: [
+        [16, '16e anniversaire'],
+        [17, '17e'],
+      ],
+      segments: [
+        { from: 14.6, to: 16, label: '20 h – 6 h', note: 'moins de seize ans' },
+        { from: 16, to: 18, label: '22 h – 6 h', note: 'plus de seize ans' },
+      ],
+      hole: [16, 16],
+    },
+  },
+  {
+    key: 'contract',
+    name: 'Contrat de six mois',
+    article: 'Code de la santé publique, R. 6152-942',
+    paper: contractFr,
+    practice: {
+      ...contractFr,
+      headline: 'Toujours tous les contrats de six mois',
+      detail:
+        'On signe vraiment des contrats de six mois. L’article juste avant celui-ci prévoit ce cas : six mois ou moins.',
+    },
+  },
+  {
+    key: 'tv',
+    name: 'Taxe sur la télévision à 10 M€',
+    article: 'Code des impositions sur les biens et services, L. 453-20',
+    paper: {
+      headline: 'Des recettes de 10 M€ exactement',
+      detail:
+        'Le barème donne un taux en dessous de dix millions d’euros, un taux au-dessus, et aucun pour dix millions.',
+      min: 8,
+      max: 12,
+      ticks: [
+        [9, '9 M€'],
+        [10, '10 M€'],
+        [11, '11 M€'],
+      ],
+      segments: [
+        { from: 8, to: 10, label: '0 %', note: 'inférieure à 10' },
+        { from: 10, to: 12, label: '0,5 %', note: 'supérieure à 10' },
+      ],
+      hole: [10, 10],
+    },
+    practice: 'tax',
+    practiceHeadline: 'Personne',
+    practiceDetail:
+      'Chaque taux ne s’applique qu’à sa propre tranche : l’impôt dû passe par dix millions sans rupture.',
+  },
+]
+
+const text = {
+  en: {
+    title: 'Who can stand in the gap?',
+    caption:
+      'Three gaps found the same way and proved with the same one-line proof.',
+    rule: 'Rule',
+    reading: 'Reading',
+    practice: 'In practice',
+    paper: 'On paper',
+    taxDue: 'Tax due',
+    top: '€10,000',
+    ticks: ['€9M', '€10M', '€11M'],
+    rules,
+  },
+  fr: {
+    title: 'Qui peut tomber dans le trou ?',
+    caption:
+      'Trois trous repérés de la même façon, et établis par la même preuve d’une ligne.',
+    rule: 'Règle',
+    reading: 'Lecture',
+    practice: 'En pratique',
+    paper: 'Sur le papier',
+    taxDue: 'Impôt dû',
+    top: '10 000 €',
+    ticks: ['9 M€', '10 M€', '11 M€'],
+    rules: rulesFr,
+  },
+}
 
 function Strip({ view }: { view: View }) {
   let at = (n: number) => ((n - view.min) / (view.max - view.min)) * 100
@@ -202,7 +339,7 @@ function Strip({ view }: { view: View }) {
 }
 
 // Tax due between €8M and €12M: 0% on the slice up to €10M, 0.5% above it.
-function TaxDue() {
+function TaxDue({ t }: { t: (typeof text)['en'] }) {
   return (
     <div className="flex h-full flex-col justify-center">
       <div
@@ -211,8 +348,8 @@ function TaxDue() {
           tone.faint,
         )}
       >
-        <span>Tax due</span>
-        <span>€10,000</span>
+        <span>{t.taxDue}</span>
+        <span>{t.top}</span>
       </div>
       <div className="relative h-16">
         <svg
@@ -249,15 +386,11 @@ function TaxDue() {
           tone.faint,
         )}
       >
-        {[
-          [25, '€9M'],
-          [50, '€10M'],
-          [75, '€11M'],
-        ].map(([left, label]) => (
+        {t.ticks.map((label, i) => (
           <span
             key={label}
             className="absolute -translate-x-1/2"
-            style={{ left: `${left}%` }}
+            style={{ left: `${(i + 1) * 25}%` }}
           >
             {label}
           </span>
@@ -267,22 +400,20 @@ function TaxDue() {
   )
 }
 
-export default function GapSize() {
+export default function GapSize({ locale = 'en' }: { locale?: Locale }) {
+  let t = text[locale]
   let [key, setKey] = useState('night')
   let [practice, setPractice] = useState(false)
-  let rule = rules.find((r) => r.key === key)!
+  let rule = t.rules.find((r) => r.key === key)!
   let view = practice ? rule.practice : rule.paper
   let headline = view === 'tax' ? rule.practiceHeadline : view.headline
   let detail = view === 'tax' ? rule.practiceDetail : view.detail
 
   return (
-    <Frame
-      title="Who can stand in the gap?"
-      caption="Three gaps found the same way and proved with the same one-line proof."
-    >
+    <Frame title={t.title} caption={t.caption}>
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Rule">
-          {rules.map((r) => (
+        <div className="flex flex-wrap gap-2" role="group" aria-label={t.rule}>
+          {t.rules.map((r) => (
             <Chip
               key={r.key}
               pressed={r.key === key}
@@ -295,7 +426,7 @@ export default function GapSize() {
         <div
           className="flex rounded-full bg-zinc-100 p-0.5 dark:bg-zinc-800"
           role="group"
-          aria-label="Reading"
+          aria-label={t.reading}
         >
           {[false, true].map((value) => (
             <button
@@ -310,14 +441,14 @@ export default function GapSize() {
                   : 'text-zinc-600 dark:text-zinc-400',
               )}
             >
-              {value ? 'In practice' : 'On paper'}
+              {value ? t.practice : t.paper}
             </button>
           ))}
         </div>
       </div>
 
       <div className="mt-8 h-32">
-        {view === 'tax' ? <TaxDue /> : <Strip view={view} />}
+        {view === 'tax' ? <TaxDue t={t} /> : <Strip view={view} />}
       </div>
 
       <div className="mt-6 min-h-34 sm:min-h-26" aria-live="polite">

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import clsx from 'clsx'
+import { type Locale } from '@/lib/site'
 import { Frame, Handle, tone, useScrub } from './shared'
 
 // Ages in months, by birth month counted from September 1961.
@@ -62,46 +63,75 @@ function lateArea() {
   return d
 }
 
-const span = (months: number) => {
+const span = (months: number, locale: Locale) => {
   let years = Math.floor(months / 12)
   let rest = months % 12
   let parts = []
+  if (locale === 'fr') {
+    if (years) parts.push(`${years} an${years > 1 ? 's' : ''}`)
+    if (rest) parts.push(`${rest} mois`)
+    return parts.join(' et ')
+  }
   if (years) parts.push(`${years} year${years > 1 ? 's' : ''}`)
   if (rest) parts.push(`${rest} month${rest > 1 ? 's' : ''}`)
   return parts.join(' ')
 }
 
-const versusLegal = (age: number, legalAge: number) =>
+const text = {
+  en: {
+    title: 'Two early starts, one that does nothing.',
+    caption:
+      'Drag to change the month of birth. In the shaded years, the age for a start before 21 is never below the legal age. Ages are for people with the full number of quarters, read from the Code de la sécurité sociale as it stands since 1 September 2026.',
+    born: 'Born in',
+    legalAge: 'Legal age',
+    series: ['Legal age', 'Started before 21', 'Started before 20'],
+    same: 'Same as the legal age',
+    reached: 'reached in',
+    noGain: 'No earlier than the legal age',
+    month: 'Month of birth',
+  },
+  fr: {
+    title: 'Deux départs anticipés, dont un sans effet.',
+    caption:
+      'Faites glisser pour changer le mois de naissance. Dans les années colorées, l’âge prévu pour un début avant 21 ans n’est jamais inférieur à l’âge légal. Les âges valent pour une carrière complète en trimestres, selon le Code de la sécurité sociale en vigueur depuis le 1er septembre 2026.',
+    born: 'Naissance en',
+    legalAge: 'Âge légal',
+    series: ['Âge légal', 'Début avant 21 ans', 'Début avant 20 ans'],
+    same: 'Identique à l’âge légal',
+    reached: 'atteint en',
+    noGain: 'Pas plus tôt que l’âge légal',
+    month: 'Mois de naissance',
+  },
+}
+
+const versusLegal = (age: number, legalAge: number, locale: Locale) =>
   age === legalAge
-    ? 'Same as the legal age'
+    ? text[locale].same
     : age > legalAge
-      ? `Legal age + ${span(age - legalAge)}`
-      : `Legal age − ${span(legalAge - age)}`
+      ? `${text[locale].legalAge} + ${span(age - legalAge, locale)}`
+      : `${text[locale].legalAge} − ${span(legalAge - age, locale)}`
 
 const series = [
   {
-    name: 'Legal age',
     age: legal,
     stroke: 'stroke-zinc-900 dark:stroke-zinc-100',
     swatch: 'bg-zinc-900 dark:bg-zinc-100',
   },
   {
-    name: 'Started before 21',
     age: before21,
     stroke: 'stroke-amber-600 dark:stroke-amber-300',
     swatch: tone.holeSolid,
   },
   {
-    name: 'Started before 20',
     age: before20,
     stroke: 'stroke-turquoise dark:stroke-aqua',
     swatch: tone.solid,
   },
 ]
 
-const monthName = (b: number) =>
+const monthName = (b: number, locale: Locale) =>
   new Date(Date.UTC(Math.floor(b / 12), b % 12, 1)).toLocaleDateString(
-    'en-GB',
+    locale === 'fr' ? 'fr-FR' : 'en-GB',
     {
       month: 'long',
       year: 'numeric',
@@ -109,12 +139,15 @@ const monthName = (b: number) =>
     },
   )
 
-const ageText = (age: number) => {
+const ageText = (age: number, locale: Locale) => {
   let rest = age % 12
-  return `${Math.floor(age / 12)} y${rest ? ` ${rest} m` : ''}`
+  return locale === 'fr'
+    ? `${Math.floor(age / 12)} ans${rest ? ` ${rest} mois` : ''}`
+    : `${Math.floor(age / 12)} y${rest ? ` ${rest} m` : ''}`
 }
 
-export default function EarlyStart() {
+export default function EarlyStart({ locale = 'en' }: { locale?: Locale }) {
+  let t = text[locale]
   let [birth, setBirth] = useState(m(1964, 3))
   let scrub = useScrub({
     min: FIRST,
@@ -125,20 +158,17 @@ export default function EarlyStart() {
   })
 
   return (
-    <Frame
-      title="Two early starts, one that does nothing."
-      caption="Drag to change the month of birth. In the shaded years, the age for a start before 21 is never below the legal age. Ages are for people with the full number of quarters, read from the Code de la sécurité sociale as it stands since 1 September 2026."
-    >
-      <p className={clsx('text-xs', tone.faint)}>Born in</p>
+    <Frame title={t.title} caption={t.caption}>
+      <p className={clsx('text-xs', tone.faint)}>{t.born}</p>
       <p className={clsx('text-2xl font-semibold tracking-tight', tone.ink)}>
-        {monthName(birth)}
+        {monthName(birth, locale)}
       </p>
       <div className="mt-5 grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-3">
-        {series.map((line) => (
-          <div key={line.name}>
+        {series.map((line, i) => (
+          <div key={i}>
             <p className={clsx('flex items-center gap-2 text-xs', tone.faint)}>
               <span className={clsx('h-0.5 w-4 rounded-full', line.swatch)} />
-              {line.name}
+              {t.series[i]}
             </p>
             <p
               className={clsx(
@@ -146,10 +176,10 @@ export default function EarlyStart() {
                 tone.ink,
               )}
             >
-              {ageText(line.age(birth))}
+              {ageText(line.age(birth), locale)}
             </p>
             <p className={clsx('text-xs', tone.faint)}>
-              reached in {monthName(birth + line.age(birth))}
+              {t.reached} {monthName(birth + line.age(birth), locale)}
             </p>
             {line.age !== legal && (
               <p
@@ -160,7 +190,7 @@ export default function EarlyStart() {
                     : tone.soft,
                 )}
               >
-                {versusLegal(line.age(birth), legal(birth))}
+                {versusLegal(line.age(birth), legal(birth), locale)}
               </p>
             )}
           </div>
@@ -215,9 +245,9 @@ export default function EarlyStart() {
                 vectorEffect="non-scaling-stroke"
               />
             ))}
-            {series.map((line) => (
+            {series.map((line, i) => (
               <path
-                key={line.name}
+                key={i}
                 d={path(line.age)}
                 fill="none"
                 className={line.stroke}
@@ -231,13 +261,13 @@ export default function EarlyStart() {
             className="pointer-events-none absolute top-1 left-1 text-[11px] leading-tight font-semibold text-amber-700 dark:text-amber-300"
             style={{ maxWidth: `${x(NO_GAIN_END) - 2}%` }}
           >
-            No earlier than the legal age
+            {t.noGain}
           </p>
           <Handle
             {...scrub.handle}
             left={x(birth + 0.5)}
-            label="Month of birth"
-            valueText={monthName(birth)}
+            label={t.month}
+            valueText={monthName(birth, locale)}
           />
         </div>
       </div>

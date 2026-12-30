@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 import clsx from 'clsx'
+import { type Locale } from '@/lib/site'
+import { findingsFr } from './findings.fr'
 import { PageButton, tone } from './shared'
 
 // The 22 single-article findings of fr-law-formal that survived reading,
@@ -9,36 +11,28 @@ import { PageButton, tone } from './shared'
 
 type Width = 'wide' | 'overlap' | 'value' | 'day' | 'none'
 
-const widths: Record<
-  Width,
-  { label: string; dot: string; bar: string; dim: string }
-> = {
+const widths: Record<Width, { dot: string; bar: string; dim: string }> = {
   wide: {
-    label: '999 values',
     dot: 'bg-amber-600 dark:bg-amber-300',
     bar: 'bg-amber-600 dark:bg-amber-300',
     dim: 'bg-amber-600/25 dark:bg-amber-300/25',
   },
   overlap: {
-    label: 'Two answers',
     dot: 'bg-darkLavender dark:bg-lavender',
     bar: 'bg-darkLavender dark:bg-lavender',
     dim: 'bg-darkLavender/25 dark:bg-lavender/25',
   },
   value: {
-    label: 'One value',
     dot: 'bg-turquoise dark:bg-aqua',
     bar: 'bg-turquoise dark:bg-aqua',
     dim: 'bg-turquoise/25 dark:bg-aqua/25',
   },
   day: {
-    label: 'One day',
     dot: 'bg-zinc-400 dark:bg-zinc-500',
     bar: 'bg-zinc-400 dark:bg-zinc-500',
     dim: 'bg-zinc-400/30 dark:bg-zinc-500/30',
   },
   none: {
-    label: 'No effect',
     dot: 'ring-1 ring-inset ring-zinc-400 dark:ring-zinc-500',
     bar: 'bg-zinc-200 dark:bg-zinc-700',
     dim: 'bg-zinc-200/50 dark:bg-zinc-700/40',
@@ -68,7 +62,7 @@ const findings: Finding[] = [
     rule: 'President’s pay, communautés d’agglomération',
     boundary: '49,001 to 49,999 inhabitants',
     width: 'wide',
-    text: 'De 20 000 à 49 000 : 90 · De 50 000 à 99 999 : 110 · Plus de 100 000 : 145',
+    text: 'De 20 000 à 49 000 : 90 · De 50 000 à 99 999 : 110 · Plus de 100 000 : 145',
   },
   {
     code: 'Code général des collectivités territoriales',
@@ -78,7 +72,7 @@ const findings: Finding[] = [
     rule: 'President’s pay, communautés urbaines',
     boundary: '49,001 to 49,999 inhabitants',
     width: 'wide',
-    text: 'De 20 000 à 49 000 : 90 · De 50 000 à 99 999 : 110 · Plus de 100 000 : 145',
+    text: 'De 20 000 à 49 000 : 90 · De 50 000 à 99 999 : 110 · Plus de 100 000 : 145',
   },
   {
     code: 'Code de commerce',
@@ -88,7 +82,7 @@ const findings: Finding[] = [
     rule: 'Fee for checking a claim in insolvency',
     boundary: 'A claim of exactly €150',
     width: 'overlap',
-    text: 'De 40 à 150 : 28,22 € · Supérieur ou égal à 150 : 47,03 €',
+    text: 'De 40 à 150 : 28,22 € · Supérieur ou égal à 150 : 47,03 €',
   },
   {
     code: 'Code de la santé publique',
@@ -118,7 +112,7 @@ const findings: Finding[] = [
     rule: 'Collecting contributions to the FPIC equalisation fund',
     boundary: 'A contribution of €10,000',
     width: 'value',
-    text: '1° Si le montant de la contribution individuelle est inférieur à 10 000 euros, le prélèvement est réalisé en une fois … 2° Si le montant de la contribution est supérieur à 10 000 euros, les prélèvements sont réalisés mensuellement.',
+    text: '1° Si le montant de la contribution individuelle est inférieur à 10 000 euros, le prélèvement est réalisé en une fois … 2° Si le montant de la contribution est supérieur à 10 000 euros, les prélèvements sont réalisés mensuellement.',
   },
   {
     code: 'Code général des collectivités territoriales',
@@ -128,7 +122,7 @@ const findings: Finding[] = [
     rule: 'Paying out the FPIC equalisation fund',
     boundary: 'A payment of €10,000',
     width: 'value',
-    text: '1° Si le montant de l’attribution est inférieur à 10 000 euros, le versement est réalisé en une fois … 2° Si le montant de l’attribution est supérieur à 10 000 euros, les versements sont réalisés mensuellement.',
+    text: '1° Si le montant de l’attribution est inférieur à 10 000 euros, le versement est réalisé en une fois … 2° Si le montant de l’attribution est supérieur à 10 000 euros, les versements sont réalisés mensuellement.',
   },
   {
     code: 'Code général de la fonction publique',
@@ -138,7 +132,7 @@ const findings: Finding[] = [
     rule: 'Equal-pay index for public employers, indicator 6',
     boundary: 'A result of 10 points',
     width: 'value',
-    text: 'Inférieur à 10 : 0 points · Supérieur à 10 : 1 point · Supérieur à 20 : 2 points …',
+    text: 'Inférieur à 10 : 0 points · Supérieur à 10 : 1 point · Supérieur à 20 : 2 points …',
   },
   {
     code: 'Code des transports',
@@ -158,7 +152,7 @@ const findings: Finding[] = [
     rule: 'Seats on the regional public-action conference',
     boundary: 'A grouping of 30,000 inhabitants',
     width: 'value',
-    text: '3° Les présidents des établissements publics de coopération intercommunale à fiscalité propre de plus de 30 000 habitants … 4° Un représentant élu des établissements … de moins de 30 000 habitants …',
+    text: '3° Les présidents des établissements publics de coopération intercommunale à fiscalité propre de plus de 30 000 habitants … 4° Un représentant élu des établissements … de moins de 30 000 habitants …',
   },
   {
     code: 'Code général des collectivités territoriales',
@@ -176,9 +170,9 @@ const findings: Finding[] = [
     id: 'LEGIARTI000046423477',
     since: '2022',
     rule: 'Applications for large retail permits',
-    boundary: 'A store of 300 m²',
+    boundary: 'A store of 300 m²',
     width: 'value',
-    text: '… chacun des magasins de plus de 300 mètres carrés de surface de vente ; – l’estimation du nombre de magasins de moins de 300 mètres carrés …',
+    text: '… chacun des magasins de plus de 300 mètres carrés de surface de vente ; – l’estimation du nombre de magasins de moins de 300 mètres carrés …',
   },
   {
     code: 'Code du travail',
@@ -208,7 +202,7 @@ const findings: Finding[] = [
     rule: 'Parental leave after an adoption',
     boundary: 'A child arriving on its 3rd birthday',
     width: 'day',
-    text: 'a) Trois ans … de l’enfant âgé de moins de trois ans ; b) Un an … de l’enfant âgé de plus de trois ans …',
+    text: 'a) Trois ans … de l’enfant âgé de moins de trois ans ; b) Un an … de l’enfant âgé de plus de trois ans …',
   },
   {
     code: 'Code monétaire et financier',
@@ -218,7 +212,7 @@ const findings: Finding[] = [
     rule: 'Valuing shares by how long they have been listed',
     boundary: 'One and two years after listing',
     width: 'day',
-    text: '… depuis moins d’un an ; … depuis plus d’un an, mais moins de deux ans ; … depuis plus de deux ans, mais moins de trois ans.',
+    text: '… depuis moins d’un an ; … depuis plus d’un an, mais moins de deux ans ; … depuis plus de deux ans, mais moins de trois ans.',
   },
   {
     code: 'Code de la construction et de l’habitation',
@@ -238,7 +232,7 @@ const findings: Finding[] = [
     rule: 'Ban on appliances containing PCBs',
     boundary: 'Made on 1 January 1976 or 1981',
     width: 'day',
-    text: '… fabriqué avant le 1er janvier 1976 ; … fabriqué après le 1er janvier 1976 et avant le 1er janvier 1981 ; … fabriqué après le 1er janvier 1981.',
+    text: '… fabriqué avant le 1er janvier 1976 ; … fabriqué après le 1er janvier 1976 et avant le 1er janvier 1981 ; … fabriqué après le 1er janvier 1981.',
   },
   {
     code: 'Code général des collectivités territoriales',
@@ -246,7 +240,7 @@ const findings: Finding[] = [
     id: 'LEGIARTI000048850000',
     since: '2023',
     rule: 'Guaranteed grant for newly merged communes',
-    boundary: 'Created on 2 January 2023',
+    boundary: 'Creation order issued on 2 January 2023',
     width: 'day',
     text: '… dont l’arrêté de création a été pris avant le 2 janvier 2023 … dont l’arrêté de création a été pris après le 2 janvier 2023 …',
   },
@@ -278,7 +272,7 @@ const findings: Finding[] = [
     rule: 'Tax on television services',
     boundary: 'Revenue of exactly €10M',
     width: 'none',
-    text: 'Inférieure à 10 : 0 % · Supérieure à 10 et inférieure ou égale à 250 : 0,5 % …',
+    text: 'Inférieure à 10 : 0 % · Supérieure à 10 et inférieure ou égale à 250 : 0,5 % …',
   },
 ]
 
@@ -314,7 +308,54 @@ function Glyph({ width }: { width: Width }) {
   )
 }
 
-export default function FindingsTable() {
+const text = {
+  en: {
+    widths: {
+      wide: '999 values',
+      overlap: 'Two answers',
+      value: 'One value',
+      day: 'One day',
+      none: 'No effect',
+    },
+    some: (shown: number, total: number) => `${shown} of ${total} findings`,
+    every: (total: number) =>
+      `${total} findings, by how much room the gap leaves`,
+    filter: 'Filter by gap',
+    since: 'current wording since',
+    title: 'Every finding left after reading.',
+    caption:
+      'Open one to read the article’s own words. “One day” means the gap closes once time is counted in days, as with a birthday or a date.',
+    all: 'Show all',
+    of: 'of',
+    previous: 'Previous page',
+    next: 'Next page',
+  },
+  fr: {
+    widths: {
+      wide: '999 valeurs',
+      overlap: 'Deux réponses',
+      value: 'Une valeur',
+      day: 'Un jour',
+      none: 'Sans effet',
+    },
+    some: (shown: number, total: number) => `${shown} anomalies sur ${total}`,
+    every: (total: number) =>
+      `${total} anomalies, selon la place que laisse le trou`,
+    filter: 'Filtrer par trou',
+    since: 'rédaction en vigueur depuis',
+    title: 'Toutes les anomalies retenues après lecture.',
+    caption:
+      'Ouvrez-en une pour lire les mots mêmes de l’article. « Un jour » veut dire que le trou se referme dès qu’on compte le temps en jours, comme pour un anniversaire ou une date.',
+    all: 'Tout afficher',
+    of: 'sur',
+    previous: 'Page précédente',
+    next: 'Page suivante',
+  },
+}
+
+export default function FindingsTable({ locale = 'en' }: { locale?: Locale }) {
+  let t = text[locale]
+  let words = (f: Finding) => (locale === 'fr' ? findingsFr[f.id] : f)
   let [filter, setFilter] = useState<Width | null>(null)
   let [page, setPage] = useState(0)
   let [open, setOpen] = useState<string | null>(null)
@@ -339,13 +380,9 @@ export default function FindingsTable() {
     <figure className="not-prose my-10 rounded-2xl border border-zinc-200 p-5 sm:p-8 lg:-mx-12 dark:border-zinc-700/60">
       <div className="flex items-baseline justify-between gap-4">
         <p className={clsx('text-sm font-semibold', tone.ink)}>
-          {filter ? (
-            <>
-              {shown.length} of {findings.length} findings
-            </>
-          ) : (
-            <>{findings.length} findings, by how much room the gap leaves</>
-          )}
+          {filter
+            ? t.some(shown.length, findings.length)
+            : t.every(findings.length)}
         </p>
         {filter && (
           <button
@@ -353,7 +390,7 @@ export default function FindingsTable() {
             onClick={() => choose(null)}
             className="text-xs font-medium text-turquoise hover:underline dark:text-aqua"
           >
-            Show all
+            {t.all}
           </button>
         )}
       </div>
@@ -377,7 +414,7 @@ export default function FindingsTable() {
       <div
         className="mt-3 flex flex-wrap gap-x-1 gap-y-1"
         role="group"
-        aria-label="Filter by gap"
+        aria-label={t.filter}
       >
         {order.map((w) => (
           <button
@@ -395,7 +432,7 @@ export default function FindingsTable() {
             )}
           >
             <span className={clsx('size-2 rounded-full', widths[w].dot)} />
-            {widths[w].label}
+            {t.widths[w]}
             <span className="text-zinc-400 tabular-nums dark:text-zinc-500">
               {count(w)}
             </span>
@@ -424,7 +461,7 @@ export default function FindingsTable() {
                       tone.ink,
                     )}
                   >
-                    {f.rule}
+                    {words(f).rule}
                   </span>
                   <span
                     className={clsx(
@@ -432,7 +469,7 @@ export default function FindingsTable() {
                       tone.soft,
                     )}
                   >
-                    {f.boundary}
+                    {words(f).boundary}
                   </span>
                   <span className={clsx('mt-0.5 block text-xs', tone.faint)}>
                     {f.article}, {f.code}
@@ -444,7 +481,7 @@ export default function FindingsTable() {
                     tone.soft,
                   )}
                 >
-                  {f.boundary}
+                  {words(f).boundary}
                 </span>
                 <span
                   className={clsx(
@@ -469,7 +506,7 @@ export default function FindingsTable() {
                     {f.text}
                   </blockquote>
                   <p className={clsx('mt-2 px-4 text-xs', tone.faint)}>
-                    {widths[f.width].label} · current wording since {f.since} ·{' '}
+                    {t.widths[f.width]} · {t.since} {f.since} ·{' '}
                     <a
                       href={`https://www.legifrance.gouv.fr/codes/article_lc/${f.id}`}
                       target="_blank"
@@ -488,7 +525,7 @@ export default function FindingsTable() {
 
       <div className="mt-4 flex items-center justify-between gap-4">
         <p className={clsx('text-xs tabular-nums', tone.faint)}>
-          {page * PAGE + 1}–{Math.min(shown.length, page * PAGE + PAGE)} of{' '}
+          {page * PAGE + 1}–{Math.min(shown.length, page * PAGE + PAGE)} {t.of}{' '}
           {shown.length}
         </p>
         {pages > 1 && (
@@ -507,14 +544,14 @@ export default function FindingsTable() {
               ))}
             </div>
             <PageButton
-              label="Previous page"
+              label={t.previous}
               disabled={page === 0}
               onClick={() => turn(page - 1)}
             >
               ‹
             </PageButton>
             <PageButton
-              label="Next page"
+              label={t.next}
               disabled={page >= pages - 1}
               onClick={() => turn(page + 1)}
             >
@@ -526,10 +563,9 @@ export default function FindingsTable() {
 
       <figcaption className="mt-6 border-t border-zinc-200 pt-5 text-sm text-zinc-600 dark:border-zinc-700/60 dark:text-zinc-400">
         <span className="font-semibold text-zinc-900 dark:text-zinc-100">
-          Every finding left after reading.
+          {t.title}
         </span>{' '}
-        Open one to read the article’s own words. “One day” means the gap closes
-        once time is counted in days, as with a birthday or a date.
+        {t.caption}
       </figcaption>
     </figure>
   )

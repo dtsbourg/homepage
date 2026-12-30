@@ -1,0 +1,329 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import BrokenEditsTable from '@/components/mdx/law/BrokenEditsTable'
+import EarlyStart from '@/components/mdx/law/EarlyStart'
+import Ladder from '@/components/mdx/law/Ladder'
+import MissedEdit from '@/components/mdx/law/MissedEdit'
+
+export const article = {
+  author: 'Dylan Bourgeois',
+  date: '2026-12-11',
+  title: '[2/3] Gravir les échelons : où la vérification automatique du droit français est utile',
+  description:
+    'On peut vérifier le droit français à cinq niveaux, du texte lui-même aux règles sur lesquelles on peut démontrer quelque chose. Les niveaux du bas trouvent des défauts par dizaines, sans aucune preuve. Plus haut, les preuves confirment surtout, et c’est là leur utilité.',
+  slug: 'find-and-replace',
+  searchTitle: 'Vérification automatique du droit français [2/3]',
+  searchDescription:
+    'Vérifier le droit français à cinq niveaux : ceux du bas trouvent des dizaines de défauts sans preuve ; plus haut, les preuves confirment.',
+  lang: 'fr',
+  keywords: [
+    'droit et code',
+    'vérification formelle',
+    'Lean 4',
+    'droit français',
+    'légistique',
+    'outre-mer',
+    'âge de la retraite',
+    'tests de non-régression',
+  ],
+}
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+En avril 2019, un article du Code de l’action sociale et des familles a été modifié pour donner à la
+Guyane sa propre version d’une règle sur le RSA. Chaque année, quelqu’un doit transmettre à l’État
+les chiffres sur ses bénéficiaires. En Guyane, cette tâche devait être partagée avec la caisse
+d’allocations familiales. L’article indiquait donc : dans le texte national, chercher les mots « le
+président du conseil général transmet » et les remplacer.
+
+Ces mots n’y étaient pas. Les conseils généraux étaient en train de devenir des conseils
+départementaux, et cette phrase avait déjà été mise à jour, en octobre 2013. La modification n’avait
+rien à modifier dès le jour où elle a été écrite. L’année suivante, elle a été recopiée dans les
+règles de La Réunion. Les deux articles ont été réécrits plusieurs fois depuis, la dernière en juin
+2025, et tous deux réclament toujours les mêmes mots absents.
+
+Personne n’a de doute sur l’intention. Mais l’instruction est assez précise pour qu’une machine
+l’exécute, et une machine s’arrête à la première étape. C’est donc une chose qu’une machine peut
+vérifier.
+
+[Le premier article](/fr/articles/checked-not-compiled) de cette série empruntait une carte de ces
+contrôles à Michael Bommarito, qui travaille sur le droit et l’IA et a écrit
+[un essai](https://michaelbommarito.com/blog/compiling-the-law/) sur ce que compiler la loi voudrait
+dire. Il classe le travail en cinq niveaux, du texte lui-même au jugement d’un tribunal.
+
+<Ladder locale="fr" />
+
+Cet article restait au niveau 2, celui des nombres, et se terminait par une liste de pistes sur les
+autres. Celui-ci les suit, et en tire trois constats.
+
+1. **Les niveaux du bas trouvent le plus de défauts, et n’ont pas besoin de preuves.** Un programme
+   qui compare des mots a trouvé 61 modifications qui n’ont plus rien à modifier et environ 1 900
+   renvois à des articles abrogés.
+2. **Le lieu où un texte s’applique fait partie du texte.** La même modification est cassée à
+   Saint-Pierre-et-Miquelon et correcte en Nouvelle-Calédonie. La première version du contrôle
+   l’ignorait et signalait 874 échecs.
+3. **Les preuves confirment surtout, et c’est là leur utilité.** Pour la retraite et les allocations
+   familiales, elles montrent qu’une propriété vaut pour tout le monde, et on les relance à chaque
+   changement du texte.
+
+## Niveau 0 : est-ce bien le texte signé ?
+
+Tout part ici de l’archive ouverte des codes publiée par la DILA, le texte qu’affiche Légifrance.
+C’est un texte consolidé : des rédacteurs appliquent chaque modification à l’article qu’elle vise et
+publient le résultat. Le niveau 0 demande si cette copie correspond à ce qui a été signé.
+
+La question s’est posée dans les règles sur la retraite. Pour ceux qui ont commencé à travailler
+avant 20 ans, [le décret](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054059621)
+donne l’âge en ces termes : « A soixante-deux pour les assurés ». Il manque le mot « ans ». Pour
+savoir si c’est le décret lui-même qui l’a oublié, ou seulement la copie, il faut le texte publié au
+_Journal officiel_. L’archive relie chaque article à ce texte mais ne le contient pas : pour
+l’instant, ce niveau se vérifie à la main.
+
+Quelques lignes plus bas, le même article adapte cet âge pour les personnes nées de septembre 1963 à
+1970, en remplaçant les mots « soixante-deux ans ». Ces mots ne figurent pas dans son propre premier
+alinéa. C’est exactement le genre de défaut que cherche le niveau suivant.
+
+## Niveau 1 : chaque modification trouve-t-elle ses mots ?
+
+Les codes sont d’abord écrits pour l’Hexagone. Beaucoup de règles doivent ensuite être adaptées pour
+Mayotte, la Martinique ou la Polynésie française, où un service porte un autre nom, où un délai doit
+être plus long. Plutôt que de répéter tout l’article en changeant deux mots, les rédacteurs écrivent
+le changement : « à l’article R. 531-11, les mots X sont remplacés par les mots Y ». Les codes
+contiennent environ six mille de ces instructions.
+
+Les programmeurs y reconnaîtront un patch. Il nomme un fichier, cite l’ancien texte et donne le
+nouveau. Ils savent aussi comment un patch échoue : quelqu’un modifie le fichier, l’ancien texte
+disparaît, et le patch ne s’applique plus. Leurs outils le signalent aussitôt. Dans la loi publiée,
+rien ne le signale. L’instruction reste en vigueur et ressemble à toutes les autres.
+
+<MissedEdit locale="fr" />
+
+Le droit d’asile offre un cas récent. Quand le gouvernement active une procédure accélérée en
+Guyane, la convocation à l’entretien doit être remise en mains propres au moment du dépôt de la
+demande. La règle le prévoit en remplaçant quelques mots de l’article national. Le 8 juin 2026, cet
+article a été réécrit pour suivre un nouveau règlement européen, et les mots ont disparu. Le patch
+est resté tel quel, tout comme ses jumeaux pour la Guadeloupe et la Martinique. Un autre, pour
+Saint-Pierre-et-Miquelon, s’est cassé le même jour dans l’article sur les empreintes digitales.
+
+Le contrôle a trouvé au moins 61 modifications de ce type, dans des territoires où un changement
+national s’applique de plein droit. Chacune a été lue à la main, et les voici toutes.
+
+<BrokenEditsTable locale="fr" />
+
+Plus de la moitié, 33, ne s’appliquent qu’à Mayotte. Elles touchent à la vie ordinaire : les aides
+au logement, la rémunération des travailleurs handicapés, la domiciliation des personnes sans abri.
+Dans trois cas, les mots viennent d’une version du texte national qui n’est jamais entrée en
+vigueur.
+
+### Quelle version s’applique ?
+
+L’article sur les empreintes digitales indique quoi faire quand une demande d’asile est incomplète.
+Cinq territoires ont la même instruction : en supprimer quelques mots. Dans l’un d’eux, les mots ont
+disparu. Dans les quatre autres, ils sont toujours là.
+
+<MissedEdit across="territory" locale="fr" />
+
+La France n’a pas une seule version actuelle de sa loi. À Saint-Pierre-et-Miquelon, comme en
+Guadeloupe ou à Mayotte, une modification nationale s’applique de plein droit dans la plupart des
+matières. En Nouvelle-Calédonie, en Polynésie française et à Wallis-et-Futuna, elle ne s’applique en
+général que si elle le dit. Le Conseil d’État a confirmé dans
+[une décision de 1990](https://www.legifrance.gouv.fr/ceta/id/CETATEXT000007751890/), à propos de la
+commune de Lifou, en Nouvelle-Calédonie, que cela vaut aussi pour chaque modification ultérieure.
+Quand le nouveau texte ne dit rien, l’ancienne rédaction y reste en vigueur. Certaines règles
+varient même selon la matière : Saint-Barthélemy reçoit automatiquement la plupart des modifications
+nationales, mais pas celles sur
+[l’immigration et l’asile](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006393819).
+
+Les codes contiennent donc de longs tableaux qui indiquent, pour chaque territoire, quelle version
+de quel article s’applique. Ils jouent le rôle du fichier dans lequel un projet logiciel fixe la
+version de chaque bibliothèque dont il dépend.
+
+La première version de ce contrôle les ignorait et signalait 874 échecs. La lecture à la main n’a
+pas suffi à la corriger : par deux fois, des modifications ont été confirmées comme cassées alors
+que le tableau du territoire montrait qu’elles étaient correctes. Les 61 ci-dessus écartent tous les
+cas où la réponse dépend d’un tel tableau.
+
+### Où mènent les renvois ?
+
+Une modification a besoin de ses mots exacts. Un renvoi a seulement besoin que l’article qu’il nomme
+existe, et cela échoue bien plus souvent. Environ 1 900 renvois des codes en vigueur mènent à un
+article abrogé, sans successeur enregistré. Sur 50 tirés au hasard et lus à la main, 49 étaient bien
+des renvois morts, et le dernier venait d’une erreur de l’archive et non de la loi.
+
+Certains n’intéressent que les spécialistes. D’autres touchent de près à la vie publique. Un
+candidat qui collecte des fonds pour sa campagne peut désigner un mandataire, qui ouvre un compte
+bancaire à cet effet. Si une banque refuse, le
+[Code électoral](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000028112242) lui impose de
+remettre une attestation de refus dans les conditions prévues par un article du Code monétaire et
+financier. Cet article a été abrogé en juin 2022.
+
+C’est de l’usure ordinaire. 171 de ces renvois se sont cassés pour la seule année 2026. Chaque
+réforme abroge ce qu’elle entendait abroger, et les articles qui y renvoyaient sont ailleurs,
+souvent dans un autre code.
+
+Rien à ce niveau n’a exigé de solveur ni de preuve. Il a fallu l’archive, un programme qui compare
+des mots, et quelqu’un pour lire ce qu’il renvoyait.
+
+## Niveau 2 : les nombres sont-ils complets ?
+
+C’était le terrain du premier article. Un solveur transformait chaque barème et chaque seuil en
+intervalles et cherchait une valeur qu’aucune règle ne couvre. Il en est resté 22 après lecture,
+dont un barème qui oubliait les communautés de 49 001 à 49 999 habitants. Il a aussi comparé 67 278
+paires formées d’une loi et du décret qui l’applique, sans trouver de contradiction.
+
+Un nouveau contrôle montre où ce niveau devient difficile. Beaucoup de lois laissent un décret fixer
+un montant dans certaines limites, et le décret doit y rester. Sur 12 964 paires formées d’un décret
+et de la loi sur laquelle il s’appuie, le programme a su lire un nombre des deux côtés dans 42 cas,
+et les comparer dans 4. Sa seule alerte portait sur une contribution de 450 € du
+[Code monétaire et financier](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051240561),
+confrontée à un minimum de 1 000 €. Ce minimum concerne une autre contribution du même long article.
+Les bonnes limites vont de 400 à 1 500 €, et 450 € s’y trouve bien.
+
+Le solveur n’a jamais été le problème. La lecture, si : des nombres écrits en toutes lettres, et une
+douzaine de contributions avec leurs limites serrées dans un seul long article. Bommarito arrive à
+la même conclusion à partir du droit américain, où le goulet d’étranglement est le passage du texte
+aux règles.
+
+## Niveau 3 : qu’est-ce qui vaut pour tout le monde ?
+
+À ce niveau, les règles deviennent des programmes, et une preuve peut dire quelque chose de chaque
+personne à qui elles s’appliquent. Le premier article prévenait que ces preuves ne valent que ce que
+vaut la lecture qui les précède. Ici, chaque nombre du modèle est donc enregistré avec la phrase
+dont il vient, elle-même comparée à l’article en vigueur. Si l’une de ces phrases change, le
+programme qui écrit les preuves s’arrête. C’est ainsi que le mot « ans » manquant est apparu.
+
+Le droit français fixe un âge légal de départ à la retraite, puis l’abaisse pour ceux qui ont
+commencé à travailler jeunes. La réforme de 2023 a relevé l’âge légal vers 64 ans et ajouté une
+catégorie pour ceux qui ont commencé avant 21 ans : ils peuvent partir à 63 ans. Fin 2025, le
+Parlement a suspendu la hausse, et l’âge légal est redescendu pour plusieurs années de naissance.
+Les 63 ans, eux, n’ont pas bougé.
+
+<EarlyStart locale="fr" />
+
+Pour une personne née en mars 1964, l’âge ordinaire est désormais de 62 ans et 9 mois. L’âge
+« abaissé » pour un début avant 21 ans est de 63 ans. Est-ce un mois de malchance, ou tout le monde
+est-il concerné ? Voici l’énoncé en Lean, l’assistant de preuve du premier article, avec les
+naissances comptées en mois :
+
+```
+theorem longCareer21_never_lower (b : Int)
+    (h₁ : 23540 ≤ b) (h₂ : b ≤ 23591) :
+    legalAge b ≤ longCareer21 b
+```
+
+Il dit que pour chaque mois de naissance de septembre 1961 à décembre 1965, l’âge spécial n’est
+jamais inférieur à l’âge ordinaire. Un second théorème dit qu’à partir de janvier 1966, l’âge
+spécial est toujours le plus bas des deux. La catégorie n’apporte rien pendant quatre années de
+naissances, puis se remet à fonctionner. Elle ne coûte rien à ces personnes, puisque l’âge ordinaire
+leur reste ouvert.
+
+On pourrait poser une seconde question au guichet. Parmi ceux qui ont commencé avant 20 ans, l’âge
+est de 60 ans et 9 mois pour une personne née en novembre 1965, et de 60 ans et 8 mois pour une
+personne née en décembre. Peut-on partir plus tôt en étant né plus tard ? L’âge baisse, mais pas la
+date : toutes deux l’atteignent en août 2026. La preuve compare chaque paire de mois de naissance à
+partir de septembre 1961, et la date ne recule jamais.
+
+Les allocations familiales posent la question que pose toute prestation sous condition de
+ressources. [L’allocation](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000030680318) est
+divisée par deux au-delà d’un premier
+[plafond](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044809227) de revenus, puis
+encore par deux au-delà d’un second. À elle seule, cette règle laisserait une famille un euro
+au-dessus du plafond plus pauvre qu’une famille un euro en dessous. Un supplément, le complément
+dégressif, compense la différence. La preuve montre qu’il fonctionne : quel que soit le revenu,
+gagner plus ne fait jamais baisser la somme du revenu et de l’allocation, comptée comme la règle la
+compte, sur les revenus d’il y a deux ans. Cela reste vrai tant que l’écart entre les deux plafonds
+dépasse ce qu’une famille perd au premier, ce que les chiffres du décret garantissent pour toute
+famille jusqu’à quinze enfants. Juste au-dessus de chaque plafond, il existe une bande où chaque
+euro gagné en plus est repris en entier.
+
+Ces résultats sont typiques de ce niveau. Les preuves confirment que les règles font ce qu’elles
+annoncent, et font apparaître une catégorie qui a cessé de fonctionner sans léser personne. Ce n’est
+pas une déception. C’est une garantie sur chaque mois de naissance et chaque revenu, qu’aucune liste
+d’exemples ne donne, et elle est vérifiée à nouveau chaque fois qu’une de ses phrases bouge.
+
+## Niveau 4 : qu’est-ce que cela veut dire ?
+
+Ce que deviennent les 61 modifications en pratique est l’affaire des juristes et des juges, qui
+cherchent l’intention derrière un texte. Cette intention est en général limpide. C’est le texte qui
+ne dit plus comment la réaliser. Aucun programme ne peut dire ce qu’un tribunal en fera. Il peut
+dire où regarder.
+
+## Que lancer avant le prochain changement ?
+
+La plupart des défauts du niveau 1 ont été créés par un changement fait ailleurs. Quatre articles
+citaient des mots qui ont disparu le 8 juin 2026, et les deux articles réécrits n’en portent aucune
+trace.
+
+Cette liste peut se calculer. Avant la signature d’un texte, un programme peut prendre chaque
+article qu’il modifie et renvoyer deux choses : les modifications qui, ailleurs, citent ses anciens
+mots, et les renvois qui, ailleurs, pointent vers lui. Il n’a besoin d’aucun modèle du sens de la
+loi, seulement de l’archive publique des codes et des tableaux qui disent quelle version s’applique
+où. Pour ces deux articles, il aurait renvoyé les quatre modifications, chacune avec les mots sur le
+point de disparaître.
+
+Les preuves viennent après, pour les quelques règles où la question porte sur tout le monde :
+personne ne perd à gagner plus, personne n’attend plus longtemps pour avoir commencé plus jeune. Ces
+phrases sont courtes, on y tient, et elles méritent d’être vérifiées à nouveau chaque fois que la
+loi bouge. Les méthodes formelles prennent tout leur sens en haut de l’échelle. La plupart des
+défauts sont en bas, là où un programme soigneux et un lecteur attentif suffisent.
+
+## Essayer soi-même
+
+Tout ce qui précède est libre, sous licence MIT, sur
+[github.com/dtsbourg/fr-law-formal](https://github.com/dtsbourg/fr-law-formal), à côté de l’audit du
+premier article. Le point de départ est la même archive publique, et les nouveautés tiennent en
+quatre scripts et deux fichiers Lean :
+
+- **Les renvois.**
+  [`graph_checks.py`](https://github.com/dtsbourg/fr-law-formal/blob/main/src/graph_checks.py)
+  recense les citations qui aboutissent à un article abrogé.
+- **Les modifications.**
+  [`patch_checks.py`](https://github.com/dtsbourg/fr-law-formal/blob/main/src/patch_checks.py)
+  trouve chaque clause de remplacement et l’essaie sur le texte actuel.
+  [`patch_history.py`](https://github.com/dtsbourg/fr-law-formal/blob/main/src/patch_history.py)
+  essaie celles qui échouent sur chaque version passée, et sur la version que conserve chaque
+  territoire.
+- **Les preuves.**
+  [`check_retraite.py`](https://github.com/dtsbourg/fr-law-formal/blob/main/src/check_retraite.py)
+  lit les règles de retraite avec la phrase derrière chaque nombre et écrit
+  [`Retraite.lean`](https://github.com/dtsbourg/fr-law-formal/blob/main/lean/FrLaw/Retraite.lean).
+  Les allocations familiales sont dans
+  [`AllocationsFamiliales.lean`](https://github.com/dtsbourg/fr-law-formal/blob/main/lean/FrLaw/AllocationsFamiliales.lean).
+- **Les notes.**
+  [`EXPLORATION.md`](https://github.com/dtsbourg/fr-law-formal/blob/main/EXPLORATION.md) consigne la
+  méthode, chaque correction faite en chemin, et les questions encore ouvertes.
+
+Commencez par le contrôle des modifications. Lancez-le sur un projet de décret avant sa signature,
+et il renvoie les modifications qui, ailleurs, sont sur le point de perdre leurs mots.
+
+## Sources
+
+- DILA, [archive ouverte LEGI](https://echanges.dila.gouv.fr/OPENDATA/LEGI/) des codes français, 8
+  novembre 2026. Le code de ces contrôles est sur
+  [github.com/dtsbourg/fr-law-formal](https://github.com/dtsbourg/fr-law-formal).
+- Michael Bommarito,
+  [What it would mean to compile the law](https://michaelbommarito.com/blog/compiling-the-law/), 7
+  décembre 2026.
+- Code de l’entrée et du séjour des étrangers et du droit d’asile,
+  [art. R. 591-7](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053221102),
+  [art. R. 531-11](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054214844),
+  [art. R. 591-14](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053221064),
+  [art. R. 521-9](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054215307) et, pour les
+  versions conservées outre-mer,
+  [art. R. 596-3](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043250761).
+- Code de l’action sociale et des familles,
+  [art. R. 522-1](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051679759),
+  [art. R. 522-2](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051679844) et
+  [art. D. 262-95](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000050941360).
+- Code de la sécurité sociale,
+  [art. L. 161-17-2](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053280889),
+  [art. D. 351-1-1](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054059621),
+  [art. D. 521-1](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000030680318) et
+  [art. D. 521-3](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044809227).
+- Code monétaire et financier,
+  [art. L. 621-5-3](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000050372858) et
+  [art. D. 621-29](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051240561).
+- Conseil d’État, Assemblée,
+  [9 février 1990, n° 107400](https://www.legifrance.gouv.fr/ceta/id/CETATEXT000007751890/).
+- Sénat,
+  [Règles légistiques](https://www.senat.fr/fileadmin/Seance/Documents/Guides_pratiques/Regles_legistiques_conventions_redaction_loi.pdf),
+  le guide de rédaction qui explique où la loi nationale s’applique outre-mer.

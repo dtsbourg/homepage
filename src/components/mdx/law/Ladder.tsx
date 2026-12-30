@@ -1,8 +1,9 @@
 import clsx from 'clsx'
+import { type Locale } from '@/lib/site'
 import { Frame, tone } from './shared'
 
 // Bommarito's five levels, with what this series found at each.
-const levels = [
+const levelsEn = [
   {
     level: 0,
     name: 'The source',
@@ -40,14 +41,66 @@ const levels = [
   },
 ]
 
-export default function Ladder() {
+const levelsFr = [
+  {
+    level: 0,
+    name: 'La source',
+    question: 'Est-ce bien le texte signé ?',
+    method: 'Comparer avec le Journal officiel',
+    found: 'Pas encore automatisé',
+  },
+  {
+    level: 1,
+    name: 'La structure',
+    question:
+      'Chaque modification trouve-t-elle ses mots, chaque renvoi son article ?',
+    method: 'Un programme qui compare des mots',
+    found: '61 modifications cassées, environ 1 900 renvois morts',
+  },
+  {
+    level: 2,
+    name: 'Les nombres',
+    question: 'Chaque valeur a-t-elle exactement une règle ?',
+    method: 'Un solveur',
+    found: '22 trous, dans le premier article',
+  },
+  {
+    level: 3,
+    name: 'Les règles exécutables',
+    question: 'Une propriété vaut-elle pour tout le monde ?',
+    method: 'Des preuves en Lean',
+    found: 'Deux règles prouvées ; une catégorie sans effet',
+  },
+  {
+    level: 4,
+    name: 'Le jugement',
+    question: 'Que veut dire le texte dans ce cas précis ?',
+    method: 'Les tribunaux',
+    found: 'Hors de portée',
+  },
+]
+
+const text = {
+  en: {
+    title: 'Five levels.',
+    caption:
+      'From Michael Bommarito’s essay, with what this series found at each.',
+    levels: levelsEn,
+  },
+  fr: {
+    title: 'Cinq niveaux.',
+    caption:
+      'D’après l’essai de Michael Bommarito, avec ce que cette série a trouvé à chacun.',
+    levels: levelsFr,
+  },
+}
+
+export default function Ladder({ locale = 'en' }: { locale?: Locale }) {
+  let t = text[locale]
   return (
-    <Frame
-      title="Five levels."
-      caption="From Michael Bommarito’s essay, with what this series found at each."
-    >
+    <Frame title={t.title} caption={t.caption}>
       <ol className="divide-y divide-zinc-100 dark:divide-zinc-800">
-        {levels.map((row) => (
+        {t.levels.map((row) => (
           <li
             key={row.level}
             className={clsx(

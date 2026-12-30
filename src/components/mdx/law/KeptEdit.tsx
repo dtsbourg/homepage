@@ -1,6 +1,7 @@
 'use client'
 
 import clsx from 'clsx'
+import { type Locale } from '@/lib/site'
 import { Line, type Part } from './MissedEdit'
 import { Frame, tone } from './shared'
 
@@ -9,24 +10,22 @@ import { Frame, tone } from './shared'
 // Wording from the LEGI archive of 8 November 2026.
 
 const find =
-  'les deux premiers alinéas de l’article L. 512-2 du code de la sécurité sociale'
+  'les deux premiers alinéas de l’article L. 512-2 du code de la sécurité sociale'
 
 const put = {
   before: {
-    label: 'Since December 2021',
     parts: [
       { kind: 'same', text: 'l’article ' },
       {
         kind: 'gone',
-        text: '4 de l’ordonnance n° 2002-149 du 7 février 2002 relative à l’extension et la généralisation des prestations familiales et à la protection sociale dans la collectivité départementale de Mayotte',
+        text: '4 de l’ordonnance n° 2002-149 du 7 février 2002 relative à l’extension et la généralisation des prestations familiales et à la protection sociale dans la collectivité départementale de Mayotte',
       },
     ] as Part[],
   },
   after: {
-    label: 'From 1 January 2028',
     parts: [
       { kind: 'same', text: 'l’article ' },
-      { kind: 'new', text: 'L. 755-35 du code de la sécurité sociale' },
+      { kind: 'new', text: 'L. 755-35 du code de la sécurité sociale' },
     ] as Part[],
   },
 }
@@ -37,38 +36,65 @@ const target = [
   },
   { text: 'au premier alinéa', mark: true },
   {
-    text: ' de l’article L. 512-2 du code de la sécurité sociale.\n3° Les personnes de nationalité étrangère remplissant les conditions prévues ',
+    text: ' de l’article L. 512-2 du code de la sécurité sociale.\n3° Les personnes de nationalité étrangère remplissant les conditions prévues ',
   },
   { text: 'au deuxième alinéa', mark: true },
-  { text: ' du même article L. 512-2, à l’exception…' },
+  { text: ' du même article L. 512-2, à l’exception…' },
 ]
 
-export default function KeptEdit() {
+const text = {
+  en: {
+    title: 'A rewrite that keeps the bug.',
+    caption:
+      'Article L. 861-5 adapts the housing aid rules for Mayotte. Its 1° in two versions, then the national article it edits. Struck words leave in 2028; shaded words arrive.',
+    where: 'For Mayotte, article L. 861-5, 1°, editing L. 822-2',
+    find: 'Find',
+    unchanged: 'Unchanged in the 2028 version',
+    replace: 'Replace',
+    before: 'Since December 2021',
+    after: 'From 1 January 2028',
+    target: 'National text, article L. 822-2, I, since 1 July 2026',
+    status:
+      'The words to find left on 1 July 2026. The 2028 version changes what goes in, and still looks for them.',
+  },
+  fr: {
+    title: 'Une réécriture qui garde le bug.',
+    caption:
+      'L’article L. 861-5 adapte à Mayotte les règles d’aide au logement. Voici son 1° en deux versions, puis l’article national qu’il modifie. Les mots barrés disparaissent en 2028 ; les mots surlignés arrivent.',
+    where: 'Pour Mayotte, article L. 861-5, 1°, modifiant L. 822-2',
+    find: 'Chercher',
+    unchanged: 'Inchangé dans la version de 2028',
+    replace: 'Remplacer',
+    before: 'Depuis décembre 2021',
+    after: 'À partir du 1er janvier 2028',
+    target: 'Texte national, article L. 822-2, I, depuis le 1er juillet 2026',
+    status:
+      'Les mots à chercher ont disparu le 1er juillet 2026. La version de 2028 change ce qu’on insère, et les cherche toujours.',
+  },
+}
+
+export default function KeptEdit({ locale = 'en' }: { locale?: Locale }) {
+  let t = text[locale]
   let rows = [
-    { mark: '−', label: put.before.label, parts: put.before.parts },
-    { mark: '+', label: put.after.label, parts: put.after.parts },
+    { mark: '−', label: t.before, parts: put.before.parts },
+    { mark: '+', label: t.after, parts: put.after.parts },
   ]
 
   return (
-    <Frame
-      title="A rewrite that keeps the bug."
-      caption="Article L. 861-5 adapts the housing aid rules for Mayotte. Its 1° in two versions, then the national article it edits. Struck words leave in 2028; shaded words arrive."
-    >
+    <Frame title={t.title} caption={t.caption}>
       <div className="rounded-lg bg-zinc-50 p-4 dark:bg-zinc-800/50">
-        <p className={clsx('text-xs', tone.faint)}>
-          For Mayotte, article L. 861-5, 1°, editing L. 822-2
-        </p>
-        <dl className="mt-3 grid grid-cols-[4.5rem_1fr] gap-y-2 text-sm">
-          <dt className={tone.faint}>Find</dt>
+        <p className={clsx('text-xs', tone.faint)}>{t.where}</p>
+        <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+          <dt className={tone.faint}>{t.find}</dt>
           <dd lang="fr" className={clsx('font-medium', tone.ink)}>
             <span className="bg-turquoise/20 dark:bg-aqua/25">{find}</span>
             <span
               className={clsx('mt-1 block text-xs font-normal', tone.faint)}
             >
-              Unchanged in the 2028 version
+              {t.unchanged}
             </span>
           </dd>
-          <dt className={tone.faint}>Replace</dt>
+          <dt className={tone.faint}>{t.replace}</dt>
           <dd className="divide-y divide-zinc-200 dark:divide-zinc-700/60">
             {rows.map((row) => (
               <div
@@ -95,9 +121,7 @@ export default function KeptEdit() {
         </dl>
       </div>
 
-      <p className={clsx('mt-6 text-xs', tone.faint)}>
-        National text, article L. 822-2, I, since 1 July 2026
-      </p>
+      <p className={clsx('mt-6 text-xs', tone.faint)}>{t.target}</p>
       <p
         lang="fr"
         className={clsx(
@@ -129,8 +153,7 @@ export default function KeptEdit() {
             tone.holeSolid,
           )}
         />
-        The words to find left on 1 July 2026. The 2028 version changes what
-        goes in, and still looks for them.
+        {t.status}
       </p>
     </Frame>
   )

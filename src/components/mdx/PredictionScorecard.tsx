@@ -1,3 +1,4 @@
+import { type Locale } from '@/lib/site'
 import { Verdict, VerdictIcon, verdicts } from './verdict'
 
 interface ScorecardItem {
@@ -13,8 +14,10 @@ const order: Verdict[] = ['true', 'partial', 'false', 'unresolvable']
 
 export default function PredictionScorecard({
   items,
+  locale = 'en',
 }: {
   items: ScorecardItem[]
+  locale?: Locale
 }) {
   return (
     <div className="not-prose my-8 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-700/50">
@@ -31,7 +34,7 @@ export default function PredictionScorecard({
                 {count}
               </div>
               <div className="mt-2 text-sm font-medium text-zinc-600 dark:text-zinc-400">
-                {v.label}
+                {v.label[locale]}
               </div>
             </div>
           )
@@ -44,7 +47,7 @@ export default function PredictionScorecard({
           <a
             key={item.n}
             href={`#${item.anchor}`}
-            title={`${item.n}. ${item.title}: ${verdicts[item.verdict].label}`}
+            title={`${item.n}. ${item.title}${locale === 'fr' ? ' :' : ':'} ${verdicts[item.verdict].label[locale]}`}
             className={`flex h-7 flex-1 items-center justify-center rounded-sm text-xs font-semibold text-white tabular-nums transition-opacity hover:opacity-80 dark:text-zinc-900 ${verdicts[item.verdict].solid}`}
           >
             {item.n}
@@ -77,12 +80,14 @@ export default function PredictionScorecard({
                   )}
                 </span>
                 <span className="hidden shrink-0 text-xs text-zinc-400 tabular-nums sm:block dark:text-zinc-500">
-                  said {item.confidence}%
+                  {locale === 'fr'
+                    ? `annoncé à ${item.confidence} %`
+                    : `said ${item.confidence}%`}
                 </span>
                 <span
                   className={`w-28 shrink-0 rounded-full px-2.5 py-1 text-center text-xs font-semibold ${v.soft} ${v.text}`}
                 >
-                  {v.label}
+                  {v.label[locale]}
                 </span>
               </a>
             </li>

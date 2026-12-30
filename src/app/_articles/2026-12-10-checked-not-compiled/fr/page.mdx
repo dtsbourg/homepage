@@ -1,0 +1,371 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import FindingsTable from '@/components/mdx/law/FindingsTable'
+import GapSize from '@/components/mdx/law/GapSize'
+import GreenBuild from '@/components/mdx/law/GreenBuild'
+import LawHole from '@/components/mdx/law/LawHole'
+
+export const article = {
+  author: 'Dylan Bourgeois',
+  date: '2026-12-10',
+  title: '[1/3] Vérifié, mais pas compilé : le droit français face à un assistant de preuve',
+  description:
+    'Une coquille dans un décret de 2026 a laissé une agglomération sans taux d’indemnité. Un petit programme l’a trouvée en quelques secondes, alors que les preuves en Lean garantissaient moins qu’il n’y paraissait. Ce que les méthodes formelles peuvent, ou non, pour le droit.',
+  slug: 'checked-not-compiled',
+  searchTitle: 'Vérifier le droit français avec Lean [1/3]',
+  searchDescription:
+    'Une coquille dans un décret de 2026 a laissé une agglomération sans taux d’indemnité. Ce que les méthodes formelles peuvent, ou non, pour le droit.',
+  lang: 'fr',
+  keywords: [
+    'droit et code',
+    'vérification formelle',
+    'Lean 4',
+    'Z3',
+    'droit français',
+    'légistique',
+    'Légifrance',
+    'tests de non-régression',
+  ],
+}
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+En France, les communes se regroupent pour gérer ensemble les bus, l’eau ou les déchets. Le
+président d’un groupement de taille moyenne, une communauté d’agglomération, perçoit une indemnité
+fixée en pourcentage d’un traitement de référence de la fonction publique, et ce pourcentage dépend
+du nombre d’habitants. Pendant près de vingt-deux ans, la première ligne du barème a indiqué « De
+20 000 à 49 999 ».
+
+En mai 2026, [un décret](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054110796) a réécrit le
+tableau, et cette ligne indique désormais « De 20 000 à 49 000 ». La suivante commence toujours à
+50 000. Quelqu’un a tapé trois zéros là où il fallait trois neuf, et un trou s’est ouvert dans la
+loi entre 49 001 et 49 999 habitants.
+
+La France compte 230 communautés d’agglomération. Une seule tombe dans ce trou : le Grand
+Villeneuvois, dans le Sud-Ouest, population officielle 49 595.
+
+<LawHole locale="fr" />
+
+L’erreur est facile à comprendre, et facile à réparer. Le même décret donne la bonne ligne dans son
+tableau pour les groupements plus petits : l’intention ne fait aucun doute. Le jour de sa
+publication,
+[Maire-info](https://www.maire-info.com/statut-elu/indemnites-presidents-vice-presidents-depci-allocation-fin-mandat-decret-enfin-publie-article-30795),
+le quotidien des maires, indiquait que les montants n’avaient pas changé. En novembre, l’archive
+officielle portait toujours 49 000.
+
+J’ai trouvé cette ligne avec un programme qui lit les codes français et cherche les nombres qui
+tombent entre deux règles. Cette année, plusieurs équipes se sont mises à vérifier le droit avec les
+outils qui servent aux mathématiciens et aux ingénieurs à contrôler des preuves et des logiciels. À
+lire leurs résultats, on pourrait croire que les lois se compilent désormais. Est-ce le cas ? Après
+avoir essayé sur le droit français, voici quatre constats.
+
+1. **On peut déjà vérifier le droit comme du code.** Le contrôle qui a trouvé cette ligne parcourt
+   les tableaux des codes français en trois secondes.
+2. **La preuve est la partie facile.** Le risque se loge dans le passage de la phrase à la formule,
+   et aucun vérificateur de preuves ne regarde cette étape.
+3. **Un trou n’est un bug que si quelqu’un peut tomber dedans.** La plupart de ceux qu’une machine
+   trouve font un seul jour ou un seul euro de large.
+4. **Le droit a besoin de tests de non-régression.** Le moment le plus utile pour lancer un contrôle
+   est celui où un texte change, avant sa signature.
+
+## Que veut dire compiler une loi ?
+
+La plupart de ces projets reposent sur Lean, un langage de programmation dans lequel on peut aussi
+écrire des démonstrations mathématiques. On énonce un théorème, on donne l’argument, et Lean ne
+l’accepte que si chaque étape découle de la précédente. Si le projet compile, ses théorèmes sont
+vrais.
+
+Lexifina l’a appliqué aux États-Unis. [Son dépôt](https://github.com/lexifina/lean-us-law) contient
+le droit fédéral en vigueur, écrit en Lean, ainsi qu’une liste de 65 233 défauts, dont 26 188
+prouvés. Environ la moitié sont des renvois qui ne mènent nulle part, par exemple un article qui en
+cite un autre, abrogé. [Un deuxième projet](https://github.com/dg996/dvns-law), du collectif italien
+Dove Vanno I Nostri Soldi (« où va notre argent »), a fait de même pour l’Italie. Il recense 1 658
+erreurs, chacune avec son théorème, et là encore, la plupart sont des renvois à des dispositions
+abrogées.
+
+Au début du mois, Michael Bommarito a publié
+[un essai](https://michaelbommarito.com/blog/compiling-the-law/) qui demande ce que ces projets ont
+réellement vérifié. Il classe le travail en cinq niveaux, et c’est la carte la plus claire du
+sujet :
+
+- **Le niveau 0** est la source. Est-ce bien le texte adopté, ou la copie qu’en a faite un éditeur ?
+- **Le niveau 1** est la structure. Chaque article cité existe-t-il, et est-il encore en vigueur ?
+- **Le niveau 2**, ce sont les nombres : montants, dates, âges, et les mots qui les comparent.
+- **Le niveau 3**, ce sont les règles qu’on peut exécuter. On donne au programme la situation d’une
+  personne, il renvoie ce que la loi en dit.
+- **Le niveau 4** est le jugement : ce que furent les faits, et ce qu’un tribunal en fait. Aucun
+  compilateur ne va jusque-là.
+
+Les preuves américaines se situent au niveau 1. Ce travail ressemble à celui d’un éditeur de liens
+lors de la construction d’un programme : il vérifie que chaque nom désigne quelque chose qui existe.
+
+La France a une longue histoire au niveau 3. L’administration fiscale calcule l’impôt sur le revenu
+avec des règles écrites dans son propre langage de programmation, conçu en 1990, pour lequel des
+chercheurs ont construit [un compilateur moderne](https://arxiv.org/abs/2011.07966). Deux d’entre
+eux ont ensuite cocréé [Catala](https://arxiv.org/abs/2103.03198), un langage pour écrire la loi
+sous forme de programmes. En le testant sur de vrais textes, ses auteurs ont trouvé un bug dans une
+implémentation officielle.
+
+Le niveau 2 est moins fréquenté, et c’est là que se trouvaient les 999 habitants manquants.
+
+## Comment trouve-t-on un trou ?
+
+L’État publie ses codes en données ouvertes, dans un format régulier, avec toutes leurs versions
+passées. [L’audit](https://github.com/dtsbourg/fr-law-formal) lit 165 362 articles de cette archive.
+
+Les tableaux sont le cas commode. Chaque ligne devient une condition sur un nombre. « De 20 000 à
+49 000 » se traduit par $20000 \le x \le 49000$, la ligne suivante par $50000 \le x \le 99999$, et
+ainsi de suite. On pose alors une question : existe-t-il entre deux lignes un nombre qui ne remplit
+aucune de ces conditions ? Un programme appelé solveur, ici Z3, de Microsoft, est fait exactement
+pour cela. Il fournit un tel nombre, ou établit qu’il n’y en a pas. Pour le décret de mai 2026, il
+répond 49 001.
+
+Ce nombre s’appelle un témoin, et c’est lui qui rend ce genre de contrôle agréable à utiliser. Pas
+besoin de faire confiance au programme : on prend son nombre, on ouvre l’article, et on vérifie
+soi-même.
+
+Les phrases sont plus difficiles.
+[Un article](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000027298318) du Code de
+l’environnement interdit les appareils contenant des PCB, ces huiles toxiques longtemps utilisées
+dans les transformateurs. L’interdiction s’applique à partir du 1er janvier 2017 si l’appareil a été
+fabriqué avant le 1er janvier 1976. Une première version de l’audit y voyait une date à la fois
+postérieure à 2017 et antérieure à 1976, et signalait une contradiction. Un lecteur humain sait que
+la première date porte sur l’interdiction et la seconde sur la machine. Pour retrouver cette
+distinction, l’audit utilise CamemBERT, un modèle de langue entraîné sur du français : il détermine
+à quel mot chaque nombre se rattache, et ne compare que les nombres qui décrivent la même chose.
+
+Il se trouve que l’article avait bien un trou. Ses trois cas couvrent les appareils fabriqués
+« avant le 1er janvier 1976 », « après le 1er janvier 1976 et avant le 1er janvier 1981 », et
+« après le 1er janvier 1981 ». Un appareil fabriqué l’un de ces deux jours de l’An ne relève d’aucun
+des trois.
+
+Certains contrôles n’ont rien trouvé, et cela aussi vaut la peine d’être su. Le droit français
+sépare les lois, votées par le Parlement, des décrets qui les appliquent, et un décret ne peut pas
+contredire sa loi. L’audit a comparé 67 278 paires. Dans celles qui ressemblaient le plus à une
+contradiction, une lecture complète a montré que les deux articles visaient des personnes ou des
+règles différentes.
+
+## Quelqu’un peut-il tomber dedans ?
+
+Après lecture, il est resté 22 anomalies. Pour le solveur, elles sont presque interchangeables : une
+règle en dessous d’un certain nombre, une règle au-dessus, et rien pour le nombre lui-même. Pour les
+personnes concernées, elles sont très différentes.
+
+<GapSize locale="fr" />
+
+Prenons le travail de nuit. Le Code du travail définit la nuit pour les jeunes travailleurs « de
+plus de seize ans » et « de moins de seize ans ». Si l’âge est un nombre entier, tous les jeunes de
+16 ans de France ont été oubliés. Si on le compte en jours, on ne les oublie qu’un seul jour. La
+[fiche officielle](https://www.service-public.fr/particuliers/vosdroits/F1688) règle la question
+sans bruit, en écrivant « De 16 à moins de 18 ans ».
+
+La taxe sur la télévision est plus nette encore. Son barème ferme toutes les bornes sauf une : il y
+a un taux en dessous de dix millions d’euros de recettes, un taux au-dessus, et aucun pour dix
+millions. Mais chaque taux ne s’applique qu’à sa propre tranche, si bien que le point manquant ne
+change l’impôt de personne.
+
+Les contrats hospitaliers sont le cas inverse. Certains praticiens recrutés à titre temporaire
+doivent un mois de préavis pour un contrat de moins de six mois, et deux mois pour un contrat de
+plus de six mois. Six mois pile est une durée parfaitement ordinaire, et l’article n’en dit rien.
+Ses auteurs savaient pourtant l’écrire : l’article juste avant, sur la période d’essai, prévoit le
+cas d’un contrat de six mois ou moins.
+
+Quelques autres laissent de la place à quelqu’un. Quand une entreprise est en procédure collective,
+la vérification d’une créance d’exactement 150 € donne droit à deux émoluments différents, parce
+qu’elle tombe dans deux lignes du
+[même tableau](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041684942). Depuis 2013,
+[une règle](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000027375982) de péréquation
+entre communes riches et pauvres précise quand prélever les contributions inférieures à 10 000 € et
+celles supérieures à 10 000 €. Elle a oublié 10 000 €.
+
+Voici les 22, classées selon la place que laisse le trou.
+
+<FindingsTable locale="fr" />
+
+Un solveur ne peut pas dire lesquelles comptent. Il ne sait pas qu’on signe des contrats de six
+mois, ni que personne n’a seize ans pile bien longtemps. Il faut que quelqu’un lise l’article et se
+demande qui pourrait se trouver là.
+
+## Qu’ajoute la preuve ?
+
+Chacune des 22 anomalies a son théorème en Lean, et le projet compile sans erreur. On dirait
+l’élément le plus solide de l’audit. C’est le plus faible. Voici le théorème derrière le contrat de
+six mois :
+
+```
+theorem csp_R6152_942_gap_6mois :
+    ∃ m : Int, m = 6 ∧ ¬ ((m < 6) ∨ (m > 6))
+```
+
+Autrement dit : il existe un nombre, six, qui n’est ni inférieur à six ni supérieur à six. C’est
+vrai, et cela n’a rien à voir avec les hôpitaux. C’est tout aussi vrai de n’importe quel autre
+nombre, et Lean accepte aussi volontiers la version générale :
+
+```
+theorem gap_any (n : Int) :
+    ∃ x, x = n ∧ ¬ (x < n ∨ x > n)
+```
+
+Quatorze des 22 théorèmes ont cette forme. Ce qui rend l’anomalie réelle, c’est l’affirmation que
+l’article dit « inférieure à six » et « supérieure à six », et Lean ne voit jamais l’article. Il
+voit ce que le programme a noté après l’avoir lu. La première version de l’audit lisait « égale ou
+supérieure à » comme un simple « supérieure à ». Elle a ainsi inventé un trou à 90 000 € dans le
+Code de la commande publique, et sa preuve serait passée sans la moindre objection.
+
+Plus les modèles grandissent, plus le problème s’aggrave. Le projet contient aussi dix petits
+programmes de niveau 3, qui calculent une réponse à partir de la situation d’une personne. L’un
+d’eux calcule l’indemnité légale de licenciement. Il est accompagné de théorèmes, par exemple que
+l’indemnité augmente avec chaque année d’ancienneté. Tout compilait.
+
+<GreenBuild locale="fr" />
+
+Le Code du travail ouvre le droit à l’indemnité après huit mois, à raison d’un quart de mois de
+salaire par année. Le modèle comptait les années complètes, si bien qu’un salarié licencié après
+huit mois n’obtenait rien. Or
+[un autre article](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035644687) prévoit
+qu’une année incomplète compte à proportion de ses mois complets. Ce salarié a droit à un sixième de
+mois de salaire. Aucun théorème n’a échoué, parce qu’aucun théorème ne connaissait cet article. Il a
+fallu que quelqu’un lise le Code à côté du modèle pour s’en apercevoir. Le modèle porte maintenant
+la mention « simplification », et la compilation est aussi verte qu’avant.
+
+Bommarito a une phrase pour cela : une compilation au vert vérifie la cohérence interne, sans tester
+la fidélité à la loi. La fidélité se teste de l’extérieur, avec des cas dont la réponse vient
+d’ailleurs que du modèle. C’est ce qu’ont fait les chercheurs qui ont reconstruit le compilateur de
+l’impôt français : ils l’ont confronté à la batterie de tests privée de l’administration fiscale.
+
+Les preuves ont bel et bien leur utilité, une fois la traduction correcte. Elles peuvent montrer
+qu’une règle donne une réponse pour toute personne possible, ce qu’aucune liste d’exemples ne sait
+faire. Mais elles viennent en second. La lecture vient d’abord.
+
+## À quoi ressembleraient des tests pour la loi ?
+
+Les équipes logicielles ont rencontré une version de ce problème il y a longtemps. La plupart des
+bugs arrivent avec une modification, quand quelqu’un change une ligne qui fonctionnait. Avant
+d’accepter un changement, on relance donc les anciens contrôles et on regarde ce qui diffère. C’est
+un test de non-régression, et il pose une question plus facile que « ce programme est-il
+correct ? ». Il demande : « cette modification a-t-elle cassé quelque chose qui marchait hier ? »
+
+Le barème des indemnités est un cas d’école. Il fonctionnait le 19 mai, il était cassé le 20. Un
+test de non-régression l’aurait-il vu ?
+
+L’archive conserve chaque version de chaque article : on peut donc poser la question à l’histoire.
+J’ai lancé le contrôle des tableaux sur les 9 737 versions connues d’articles contenant un tableau,
+et examiné chacune des 6 566 fois où une version en a remplacé une autre. Le contrôle a déclenché
+une nouvelle alerte sur deux d’entre elles. Toutes deux viennent du décret de mai 2026 : le barème
+des communautés d’agglomération et son jumeau des communautés urbaines, où la même ligne a été mal
+saisie. Aucune fausse alerte, et une fois les tableaux extraits, toute l’histoire a pris onze
+secondes.
+
+Ce résultat est plus étroit qu’il n’en a l’air. Le programme n’a su lire les tranches des deux côtés
+du changement que dans 372 de ces remplacements. Il ne dit rien des tableaux nés avec un défaut. Et
+il a manqué un second trou dans le même décret : une ligne s’arrête à 99 999, la suivante commence à
+« plus de 100 000 », et une communauté d’exactement 100 000 habitants n’a pas de taux pour son
+président. Un contrôle plus strict l’attrape, avec quinze fausses alertes venues de tableaux qu’il
+lit mal.
+
+Le compromis reste avantageux. Ceux qui rédigent les décrets pourraient lancer le contrôle étroit
+sur chaque projet et n’en entendre presque jamais parler. Quand il se manifesterait, ce serait par
+une question accompagnée d’un nombre : que se passe-t-il à 49 001 ? Y répondre prend une minute.
+Après publication, il faut un nouveau décret ou un rectificatif au _Journal officiel_.
+
+Rien de tout cela n’exige un modèle formel du droit français. Il faut l’ancien texte, le nouveau, un
+programme qui sait lire un tableau, et un moment dans la procédure où quelqu’un regarde le résultat.
+L’assistant de preuve peut attendre les cas où un témoin ne suffit pas.
+
+## Et ensuite ?
+
+Cet audit était un premier passage. Il a touché tous les échelons de Bommarito sauf le dernier, et
+chacun appelle une suite évidente.
+
+**Contrôler chaque Journal officiel à sa parution.** La DILA publie le _Journal officiel_ du jour en
+données ouvertes, dans le même format que les codes. Une tâche quotidienne qui compare chaque
+tableau modifié à sa version précédente et signale les nouveaux trous tient en un petit programme.
+Le plus difficile est de savoir où envoyer son rapport. Il est surtout utile à ceux qui rédigent les
+textes, avant leur signature.
+
+**Construire l’éditeur de liens.** Dans les projets américain et italien, la plupart des défauts
+étaient des renvois cassés : 33 989 sur 65 233 dans le premier et, dans le second, 1 424 sur 1 658
+citaient des dispositions abrogées. Les articles français se citent sans cesse, et l’archive
+enregistre ceux qui ont été abrogés. Il en va de même des noms périmés : la conférence du tableau
+ci-dessus a toujours un « président du conseil général », alors que les conseils généraux sont
+devenus conseils départementaux en 2015. C’est le niveau 1, celui où les deux autres pays ont trouvé
+le plus de défauts.
+
+**Remonter chaque article à sa source.** La coquille était-elle dans le décret lui-même, ou
+seulement dans le code consolidé ? Il a fallu trancher à la main, grâce au blog d’un cabinet
+d’avocats. L’archive relie chaque article au texte du _Journal officiel_ dont il est issu. Comparer
+les deux automatiquement répond à la question du niveau 0, et attraperait les erreurs de
+consolidation, un autre travail fait par d’autres personnes.
+
+**Apprendre d’autres formats aux contrôles.** Le contrôle des tableaux n’a su lire les deux côtés
+que de 372 modifications sur 6 566. Les quinze fausses alertes du contrôle strict forment la liste
+de ce qu’il doit apprendre : les lignes qui donnent une seule valeur, celles rédigées « comprise
+entre … et … », les âges en années et en mois. Les seuils écrits dans des phrases sont un chantier
+plus vaste.
+
+**Emprunter des réponses aux modèles existants.** Le modèle de l’indemnité a échoué parce qu’il
+n’avait rien d’extérieur à quoi se confronter. La France dispose déjà de deux grandes sources de
+réponses. [OpenFisca-France](https://github.com/openfisca/openfisca-france), un modèle libre du
+système socio-fiscal, compte environ quatre mille fichiers de paramètres, dont chacun enregistre une
+valeur par date avec un lien vers le texte d’où elle vient. On peut comparer chaque paramètre à
+l’article qu’il cite, et un désaccord met en cause l’un des deux. Les programmes
+[Catala](https://catala-lang.org), eux, côtoient la loi qu’ils encodent, paragraphe par paragraphe :
+ils peuvent fournir la référence qui manque à un modèle écrit à la main.
+
+**Faire dépendre les preuves du texte.** Aujourd’hui, un théorème continue de compiler quand
+l’article dont il est tiré change. Si chaque théorème était engendré à partir du texte analysé et
+attaché à la version lue, un amendement casserait la compilation. Le test de non-régression
+entrerait ainsi dans l’assistant de preuve, qui mériterait enfin sa place. Les théorèmes eux-mêmes
+pourraient alors énoncer quelque chose qui vaille d’être prouvé, comme « chaque population a
+exactement un taux », au lieu de répéter un trou.
+
+Le niveau 4 reste hors de portée, et c’est très bien ainsi. Ce sont les tribunaux qui décident du
+sens d’une loi. Un contrôle peut seulement leur dire, comme à ceux qui l’écrivent, où le texte
+laisse la question ouverte.
+
+Quant au Grand Villeneuvois, il n’aura peut-être pas besoin d’un nouveau décret. L’an dernier, sa
+population officielle était de
+[49 185 habitants](https://www.collectivites-locales.gouv.fr/files/files/Etudes-et-statistiques/Liste%20et%20composition%20des%20EPCI%20%C3%A0%20fiscalit%C3%A9%20propre/2025/listeCAjanvier2025.pdf),
+et cette année de 49 595. S’il grandit encore d’autant, il en aura 50 005, et la loi aura de nouveau
+un taux pour son président.
+
+## Essayer soi-même
+
+L’audit est libre, sous licence MIT, sur
+[github.com/dtsbourg/fr-law-formal](https://github.com/dtsbourg/fr-law-formal). Il part de l’archive
+publique que chacun peut télécharger sur
+[le serveur de données ouvertes de la DILA](https://echanges.dila.gouv.fr/OPENDATA/LEGI/), et
+comporte quatre parties :
+
+- **L’index.**
+  [`ingest_legi.py`](https://github.com/dtsbourg/fr-law-formal/blob/main/src/ingest_legi.py) verse
+  l’archive dans une base SQLite, une ligne par article, avec les identifiants qui ramènent à
+  Légifrance.
+- **Les contrôles.** Un script par type de texte : listes numérotées, tableaux
+  ([`table_parser.py`](https://github.com/dtsbourg/fr-law-formal/blob/main/src/table_parser.py),
+  celui qui a trouvé le barème), phrases avec CamemBERT, et paires loi–décret.
+- **Les preuves.** Un projet Lean avec un théorème par anomalie et les dix petits modèles de niveau
+  3, dont celui de l’indemnité de licenciement. `cd lean && lake build` vérifie le tout en quelques
+  secondes.
+- **Le rapport.** [`REPORT.md`](https://github.com/dtsbourg/fr-law-formal/blob/main/REPORT.md)
+  recense chaque anomalie avec un lien vers l’article sur Légifrance, pour que chacun puisse la
+  vérifier en le lisant.
+
+Commencez par les contrôles. Lancez celui des tableaux sur un projet de texte avant sa publication,
+ou adaptez ses motifs français aux codes d’un autre pays, et voyez ce qu’il trouve.
+
+## Sources
+
+- [Décret n° 2026-380 du 15 mai 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054110796),
+  et le barème qu’il a réécrit,
+  [Code général des collectivités territoriales, art. R. 5216-1](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054112145).
+- Direction générale des collectivités locales,
+  [Liste des communautés d’agglomération au 1er janvier 2026](https://www.collectivites-locales.gouv.fr/files/files/Etudes-et-statistiques/DESL/2026/EPCI/listeCAjanvier2026.pdf).
+- DILA, archive ouverte LEGI des codes français, 8 novembre 2026.
+- Michael Bommarito,
+  [What it would mean to compile the law](https://michaelbommarito.com/blog/compiling-the-law/), 2026.
+- Lexifina, [lean-us-law](https://github.com/lexifina/lean-us-law), 2026.
+- Dove Vanno I Nostri Soldi, [dvns-law](https://github.com/dg996/dvns-law), 2026.
+- Merigoux, Monat et Protzenko,
+  [A modern compiler for the French tax code](https://arxiv.org/abs/2011.07966), 2021.
+- Merigoux, Chataing et Protzenko,
+  [Catala: a programming language for the law](https://arxiv.org/abs/2103.03198), 2021.

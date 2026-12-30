@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import clsx from 'clsx'
+import { type Locale } from '@/lib/site'
 import { Frame, Handle, tone, useScrub } from './shared'
 
 // Statutory severance for the first three years of a job, in months of salary.
@@ -18,12 +19,41 @@ const model = (months: number) =>
 
 const x = (months: number) => (months / MAX_MONTHS) * 100
 const y = (pay: number) => 100 - (pay / MAX_PAY) * 100
-const euros = (n: number) => `€${n.toLocaleString('en-US')}`
+const euros = (n: number, locale: Locale) =>
+  locale === 'fr'
+    ? `${n.toLocaleString('fr-FR')} €`
+    : `€${n.toLocaleString('en-US')}`
+
+const text = {
+  en: {
+    title: 'Green build, wrong law.',
+    caption: (salary: string) =>
+      `Drag to change how long the employee has been in the job. Severance is computed on a salary of ${salary} a month, from the Code du travail and from a Lean model that compiled without an error.`,
+    time: 'Time in the job',
+    months: (n: number) => `${n} ${n === 1 ? 'month' : 'months'}`,
+    model: 'Lean model',
+    label: 'Months in the job',
+    value: (time: string, due: string, computed: string) =>
+      `${time}: ${due} by law, ${computed} in the Lean model`,
+  },
+  fr: {
+    title: 'Tout compile, mais pas la bonne loi.',
+    caption: (salary: string) =>
+      `Faites glisser pour changer l’ancienneté du salarié. L’indemnité de licenciement est calculée sur un salaire de ${salary} par mois, d’après le Code du travail et d’après un modèle Lean qui a compilé sans erreur.`,
+    time: 'Ancienneté',
+    months: (n: number) => `${n} mois`,
+    model: 'Modèle Lean',
+    label: 'Ancienneté en mois',
+    value: (time: string, due: string, computed: string) =>
+      `${time} : ${due} selon la loi, ${computed} dans le modèle Lean`,
+  },
+}
 
 const lawPath = `M0 100H${x(8)}V${y(law(8))}L${x(36)} ${y(law(36))}`
 const modelPath = `M0 100H${x(12)}V${y(600)}H${x(24)}V${y(1200)}H${x(36)}V${y(1800)}`
 
-export default function GreenBuild() {
+export default function GreenBuild({ locale = 'en' }: { locale?: Locale }) {
+  let t = text[locale]
   let [months, setMonths] = useState(8)
   let scrub = useScrub({
     min: 0,
@@ -36,26 +66,23 @@ export default function GreenBuild() {
   let computed = model(months)
 
   return (
-    <Frame
-      title="Green build, wrong law."
-      caption={`Drag to change how long the employee has been in the job. Severance is computed on a salary of ${euros(SALARY)} a month, from the Code du travail and from a Lean model that compiled without an error.`}
-    >
+    <Frame title={t.title} caption={t.caption(euros(SALARY, locale))}>
       <div className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
         <div className="col-span-2 sm:col-span-1">
-          <p className={clsx('text-xs', tone.faint)}>Time in the job</p>
+          <p className={clsx('text-xs', tone.faint)}>{t.time}</p>
           <p
             className={clsx(
               'text-2xl font-semibold tracking-tight tabular-nums',
               tone.ink,
             )}
           >
-            {months} {months === 1 ? 'month' : 'months'}
+            {t.months(months)}
           </p>
         </div>
         {(
           [
             ['Code du travail', due, tone.solid],
-            ['Lean model', computed, tone.holeSolid],
+            [t.model, computed, tone.holeSolid],
           ] as const
         ).map(([label, value, swatch]) => (
           <div key={label}>
@@ -69,7 +96,7 @@ export default function GreenBuild() {
                 tone.ink,
               )}
             >
-              {euros(value)}
+              {euros(value, locale)}
             </p>
           </div>
         ))}
@@ -83,10 +110,9 @@ export default function GreenBuild() {
           )}
           aria-hidden="true"
         >
-          <span>€1,800</span>
-          <span>€1,200</span>
-          <span>€600</span>
-          <span>€0</span>
+          {[1800, 1200, 600, 0].map((pay) => (
+            <span key={pay}>{euros(pay, locale)}</span>
+          ))}
         </div>
         <div
           {...scrub.plot}
@@ -138,8 +164,12 @@ export default function GreenBuild() {
           <Handle
             {...scrub.handle}
             left={x(months)}
-            label="Months in the job"
-            valueText={`${months} months: ${euros(due)} by law, ${euros(computed)} in the Lean model`}
+            label={t.label}
+            valueText={t.value(
+              t.months(months),
+              euros(due, locale),
+              euros(computed, locale),
+            )}
           />
         </div>
         <div />
@@ -159,7 +189,7 @@ export default function GreenBuild() {
               {m}
             </span>
           ))}
-          <span className="absolute right-0">36 months</span>
+          <span className="absolute right-0">{t.months(36)}</span>
         </div>
       </div>
 

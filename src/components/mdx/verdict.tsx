@@ -1,9 +1,10 @@
 import { ReactNode } from 'react'
+import { type Locale } from '@/lib/site'
 
 export type Verdict = 'true' | 'partial' | 'false' | 'unresolvable'
 
 interface VerdictStyle {
-  label: string
+  label: Record<Locale, string>
   // Outcome used for scoring: 1, 0.5, 0, or null when it cannot be scored.
   score: number | null
   text: string
@@ -23,7 +24,7 @@ const stroke = {
 
 export const verdicts: Record<Verdict, VerdictStyle> = {
   true: {
-    label: 'True',
+    label: { en: 'True', fr: 'Vrai' },
     score: 1,
     text: 'text-emerald-700 dark:text-emerald-300',
     solid: 'bg-emerald-500 dark:bg-emerald-400',
@@ -32,7 +33,7 @@ export const verdicts: Record<Verdict, VerdictStyle> = {
     icon: <polyline points="5,12.5 10,17.5 19,7" {...stroke} />,
   },
   partial: {
-    label: 'Partial',
+    label: { en: 'Partial', fr: 'Partiel' },
     score: 0.5,
     text: 'text-amber-700 dark:text-amber-300',
     solid: 'bg-amber-500 dark:bg-amber-400',
@@ -41,7 +42,7 @@ export const verdicts: Record<Verdict, VerdictStyle> = {
     icon: <line x1="6" y1="12" x2="18" y2="12" {...stroke} />,
   },
   false: {
-    label: 'False',
+    label: { en: 'False', fr: 'Faux' },
     score: 0,
     text: 'text-rose-700 dark:text-rose-300',
     solid: 'bg-rose-500 dark:bg-rose-400',
@@ -55,7 +56,7 @@ export const verdicts: Record<Verdict, VerdictStyle> = {
     ),
   },
   unresolvable: {
-    label: 'Unresolvable',
+    label: { en: 'Unresolvable', fr: 'Invérifiable' },
     score: null,
     text: 'text-zinc-600 dark:text-zinc-300',
     solid: 'bg-zinc-400 dark:bg-zinc-500',

@@ -1,0 +1,734 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import Prediction from '@/components/mdx/Prediction'
+import PredictionScorecard, { StatRow } from '@/components/mdx/PredictionScorecard'
+import Callout from '@/components/mdx/Callout'
+
+export const article = {
+  author: 'Dylan Bourgeois',
+  date: '2026-12-29',
+  title: 'IA incarnée : je note mes 12 prédictions pour 2026',
+  description:
+    'Il y a un an, j’ai écrit douze prédictions réfutables sur l’IA incarnée et la robotique. Cinq se sont réalisées, deux à moitié, trois étaient fausses et deux ne peuvent pas être notées. Voici les preuves, et ce qu’elles disent de ma calibration.',
+  slug: 'predictions-embodied-ai-review',
+  searchDescription:
+    'Douze prédictions sur l’IA incarnée notées un an après : cinq vraies, deux à moitié, trois fausses et deux invérifiables, preuves à l’appui.',
+  lang: 'fr',
+  keywords: [
+    'IA incarnée',
+    'robotique',
+    'prédictions',
+    'VLA',
+    'robots humanoïdes',
+    'modèles du monde',
+    'calibration',
+  ],
+}
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+Il y a un an, j’ai écrit
+[douze prédictions sur l’IA incarnée et la robotique en 2026](/en/articles/predictions-embodied-ai)
+(en anglais), chacune avec un niveau de confiance et un paragraphe sur les raisons pour lesquelles
+je pouvais me tromper. Je terminais sur une promesse : « Je reviendrai sur ces prédictions en
+janvier 2027. Certaines paraîtront visionnaires, d’autres naïves. »
+
+J’ai deux jours d’avance, mais l’année ne va pas produire un miracle à 100 milliards de paramètres
+ni un avis d’infraction de l’inspection du travail américaine d’ici jeudi. Voyons donc lesquelles
+paraissent naïves.
+
+En bref : cinq se sont réalisées, deux à moitié, trois étaient fausses, et deux ne peuvent pas être
+notées du tout. Cela fait 6 sur les 10 que j’ai pu trancher, pour une confiance moyenne annoncée de
+80 %. J’étais trop sûr de moi, et d’une façon bien précise qui mérite qu’on s’y arrête.
+
+## Comment j’ai noté
+
+Noter ses propres prédictions relève un peu du conflit d’intérêts. `FOBAWTPALSL`, la peur d’être un
+techno-pessimiste frileux et d’avoir l’air bête plus tard, a une cousine moins connue : la peur
+d’avoir eu tort en public. Elle a le don de transformer chaque critère ambigu en victoire.
+
+Je n’ai donc pas noté moi-même. J’ai confié l’article à deux modèles de deux laboratoires
+différents, GPT-6.3 Astra et Gemini 4 Neon, avec la même consigne : lire la formulation d’origine,
+chercher ce qui s’est réellement passé en 2026, séparer les preuves pour et contre, et rendre un
+verdict. Ils ont travaillé indépendamment, sans voir le rapport de l’autre. Un troisième modèle,
+Claude, a coordonné les deux, ouvert leurs sources principales pour vérifier que les pages disent
+bien ce que les rapports affirment, et tranché les désaccords. J’ai ensuite fait vérifier cet
+article par les évaluateurs, ce qui a fait basculer un verdict à mon désavantage.
+
+Ils ont été souvent en désaccord. Les deux évaluateurs n’ont donné le même verdict que sur cinq
+prédictions sur douze. C’est devenu la partie la plus utile de l’exercice : presque chaque désaccord
+remontait à un mot de ma propre prédiction qui pouvait se lire de deux façons.
+
+<Callout type="info" title="Ce que veut dire un verdict">
+  **Vrai** et **faux** se jugent sur la formulation stricte de la prédiction d’origine, pas sur son
+  esprit. **Partiel** veut dire que certains critères annoncés sont remplis et qu’au moins un ne
+  l’est pas. **Invérifiable** veut dire que les informations publiques ne permettent pas de
+  trancher. Quand une source n’a pas pu être ouverte et vérifiée, je le dis. Les prédictions et les
+  citations sont traduites de l’anglais.
+</Callout>
+
+## Le bilan
+
+<PredictionScorecard
+  locale="fr"
+  items={[
+    {
+      n: 1,
+      title:
+        'Un VLA de plus de 100 milliards de paramètres, à l’état de l’art, avec des gains d’échelle',
+      anchor: '1-vla-scaling',
+      confidence: 85,
+      verdict: 'partial',
+    },
+    {
+      n: 2,
+      title: 'Les VLA tactiles battent la vision seule de 15 points',
+      anchor: '2-tactile-vlas',
+      confidence: 70,
+      verdict: 'true',
+    },
+    {
+      n: 3,
+      title: 'Un robot commercial livré avec un VLA entièrement embarqué',
+      anchor: '3-on-board-vlas',
+      confidence: 85,
+      verdict: 'partial',
+    },
+    {
+      n: 4,
+      title: 'Des poids ouverts à moins de 5 % sur cinq benchmarks',
+      anchor: '4-open-weight-parity',
+      confidence: 60,
+      verdict: 'unresolvable',
+      note: 'Plutôt faux',
+    },
+    {
+      n: 5,
+      title: 'Dix robots mobiles pour un humanoïde',
+      anchor: '5-mobile-robots-vs-humanoids',
+      confidence: 95,
+      verdict: 'true',
+    },
+    {
+      n: 6,
+      title: 'Les longs enchaînements de tâches restent non résolus',
+      anchor: '6-long-horizon-chaining',
+      confidence: 85,
+      verdict: 'true',
+    },
+    {
+      n: 7,
+      title: 'Une heure de vidéo cohérente par un modèle du monde',
+      anchor: '7-one-hour-world-models',
+      confidence: 70,
+      verdict: 'false',
+    },
+    {
+      n: 8,
+      title: 'Le capital-risque double dans la robotique de défense',
+      anchor: '8-defense-robotics-investment',
+      confidence: 80,
+      verdict: 'true',
+    },
+    {
+      n: 9,
+      title: 'Cinq opérateurs citent VDA 5050 dans leurs appels d’offres',
+      anchor: '9-fleet-orchestration',
+      confidence: 70,
+      verdict: 'false',
+    },
+    {
+      n: 10,
+      title: 'Un incident avec un humanoïde déclenche une réglementation',
+      anchor: '10-humanoid-safety-regulation',
+      confidence: 80,
+      verdict: 'false',
+      note: 'De peu',
+    },
+    {
+      n: 11,
+      title: 'Trois grands laboratoires publient sur le même benchmark',
+      anchor: '11-standardized-benchmarking',
+      confidence: 80,
+      verdict: 'true',
+      note: 'À la lettre',
+    },
+    {
+      n: 12,
+      title: 'Le Gaussian Splatting dans le top 3 des sujets de recherche',
+      anchor: '12-gaussian-splatting',
+      confidence: 70,
+      verdict: 'unresolvable',
+      note: 'Plutôt faux',
+    },
+  ]}
+/>
+
+Le tableau complet, avec la formulation d’origine et les sources de chaque verdict, est disponible
+[au format CSV](/articles/predictions-embodied-ai-review/scorecard.csv) (en anglais).
+
+<a id="1-vla-scaling"></a>
+
+## 1. Le passage à l’échelle des VLA
+
+<Prediction locale="fr" confidence={85} outcome="partial" note="La taille et les gains d’échelle, oui. L’état de l’art, non démontré.">
+
+D’ici la fin de 2026, au moins un modèle VLA de plus de 100 milliards de paramètres sera publié et
+atteindra l’état de l’art sur des benchmarks de robotique standards, avec des signes que ses
+performances continuent de progresser avec l’échelle.
+
+</Prediction>
+
+Deux critères sur trois remplis, et je n’ai pas pu établir le troisième.
+
+Un VLA (_vision-language-action_) est un modèle qui prend des images et une consigne en entrée, et
+produit les gestes d’un robot. Pendant l’essentiel de l’année, cette prédiction avait l’air ratée.
+Le domaine restait petit : les modèles réellement déployés comptaient quelques milliards de
+paramètres, pour les raisons de latence que je décrivais l’an dernier. Puis, le 16 novembre,
+[ScaleVLA](https://arxiv.org/abs/2611.21607) est arrivé : un modèle de base de 552 milliards de
+paramètres relié à une tête d’action, avec une comparaison systématique de modèles de base allant de
+2 à 552 milliards dans un même protocole d’entraînement. C’est l’expérience d’échelle dont je disais
+que quelqu’un finirait par la mener.
+
+Et l’échelle a aidé. Sur LIBERO-PRO, la variante plus difficile et hors distribution de LIBERO, le
+benchmark standard de manipulation en simulation, le plus grand modèle atteint 45,1 % là où les plus
+petits plafonnent à 31,3 %. Sur un vrai robot, l’insertion d’un chargeur est passée de 4 réussites
+sur 10 avec un modèle de base de 2 milliards à 9 sur 10
+([page du projet](https://galaxygeneralrobotics.github.io/scalevla/)).
+
+Le critère qui manque est « l’état de l’art ». ScaleVLA obtient en moyenne 96,1 % sur le LIBERO
+standard. Une
+[étude de décembre sur les soumissions à ICLR 2027](https://research.nvidia.com/labs/srl/projects/vla-iclr-2027/),
+du Seattle Robotics Lab de NVIDIA, décrit ce benchmark comme saturé, avec « de nombreux modèles à
+98–99 % et plus ». Le plus gros modèle du domaine gagne donc dans son propre article, mais pas au
+classement.
+
+Il y a un second astérisque. Le modèle de base de 552 milliards est un modèle de langue parcimonieux
+à mélange d’experts (_mixture of experts_), et il reste gelé. Ce qu’on entraîne, c’est l’adaptateur,
+les encodeurs d’état et d’action, le transformeur de diffusion et le décodeur d’action. Le nombre de
+paramètres actifs à une étape donnée, et le nombre de ceux qui ont appris quoi que ce soit sur les
+robots, sont donc très inférieurs à 552 milliards. J’avais écrit « plus de 100 milliards de
+paramètres » sans dire lesquels, donc le compte est bon. Mais cela ressemble plus à « un énorme
+modèle de langue peut piloter un robot » qu’à « un modèle de robot est passé à 552 milliards ».
+
+**Là où je me suis trompé**
+
+J’ai glissé trois affirmations dans une phrase et donné 85 % au lot. La taille et les gains
+d’échelle sont arrivés. L’état de l’art, non, du moins pas sur le benchmark que tout le monde
+publie. Et quand tout le monde est à 98 %, il ne reste plus de marge où une loi d’échelle puisse se
+voir.
+
+<a id="2-tactile-vlas"></a>
+
+## 2. Les VLA tactiles
+
+<Prediction locale="fr" confidence={70} outcome="true" note="Évalué par les pairs, deux fois.">
+
+D’ici la fin de 2026, au moins un article évalué par les pairs présentera un VLA doté du toucher qui
+dépasse les approches par vision seule de plus de 15 points de taux de réussite sur des tâches de
+manipulation riches en contacts.
+
+</Prediction>
+
+[OmniVTLA](https://arxiv.org/abs/2508.08706), l’un des quatre preprints que je citais l’an dernier
+en craignant que l’évaluation par les pairs n’y trouve des failles, porte désormais la mention
+« Accepté par IEEE Robotics and Automation Letters ». Son résultat en insertion de chevilles est de
+83,3 % contre 50,0 % pour π0, le modèle auquel il se compare : un écart de 33 points, sur une tâche
+à peu près aussi riche en contacts qu’on puisse en choisir.
+
+Un deuxième article, [TacVLA](https://arxiv.org/abs/2603.12665), a été publié à
+[IROS 2026](https://rasevents.org/uploads/documents/pdfviewer/dc/e0/234299-3006.pdf). Face à un π0.5
+affiné, il passe de 63,75 % à 83,75 % sur du démontage sous contraintes, et de 10 % à 70 % sur la
+saisie d’objets dans une boîte. Cela dépasse le petit groupe de tâches d’insertion et de
+prise-dépose auquel je craignais de voir ces résultats se limiter.
+
+**La réserve**
+
+Les gains sont inégaux. Dans OmniVTLA, le gain en prise-dépose est de 21,9 points avec des pinces et
+de 6,2 avec des mains articulées. Dans TacVLA, deux des quatre tâches de démontage progressent de 10
+points ou moins. Et le modèle de référence de ces articles est un VLA standard, vision et langage,
+ce que j’entendais par « vision seule ». Un lecteur plus strict pourrait demander une étude
+d’ablation : le même modèle, capteur tactile débranché.
+
+Avec le recul, 70 % était trop bas. Plusieurs des preprints que je citais montraient déjà des gains
+de cette taille. Je pariais seulement que l’un d’eux passerait l’évaluation par les pairs dans les
+douze mois.
+
+<a id="3-on-board-vlas"></a>
+
+## 3. Les VLA embarqués
+
+<Prediction locale="fr" confidence={85} outcome="partial" note="Embarqué, oui. Livré commercialement, non démontré.">
+
+D’ici décembre 2026, au moins un robot commercial sera livré avec un modèle VLA tournant entièrement
+à bord (sans que les fonctions de manipulation de base exigent une connexion au cloud), grâce à de
+nouvelles puces embarquées et à une optimisation poussée du modèle.
+
+</Prediction>
+
+Dans mon premier brouillon, celle-ci était « vraie ». La vérification des faits me l’a retirée.
+
+La partie embarquée est solide. En mai, Figure a diffusé en direct ses robots triant des colis
+pendant des jours d’affilée, et son PDG, Brett Adcock, a
+[décrit l’installation sur X](https://x.com/adcock_brett/status/2054615837903048807) comme « notre
+réseau de neurones maison tournant entièrement à bord du F.03 (l’inférence se fait sur
+l’appareil) », les robots étant reliés entre eux « pour maximiser la disponibilité du convoyeur ».
+
+C’est sur la partie commerciale que le compte n’y est pas. Le 30 juin, Figure 03 est
+[arrivé à l’usine BMW de Spartanburg](https://www.figure.ai/news/f-03-at-bmw) avec Helix 02, et le
+billet de Figure lui-même parle de « première démonstration de Figure 03 exécutant un flux
+logistique ». En mai, l’entreprise a annoncé
+[un accord commercial avec Catalyst Brands](https://www.figure.ai/news/figure-signs-agreement-with-catalyst-brands)
+pour un centre de distribution à Reno, mais il s’agit d’un accord, sans nombre d’unités ni date de
+mise en service. Une démonstration et un contrat signé ne font pas « un robot commercial livré ». Et
+personne en dehors de l’entreprise n’a vérifié qu’une unité installée chez un client fonctionne
+câble réseau débranché.
+
+**Là où je me suis trompé**
+
+La moitié technique était trop facile. La
+[première annonce d’Helix](https://www.figure.ai/news/helix), en février 2025, décrivait déjà « le
+premier VLA à tourner entièrement à bord sur des GPU embarqués basse consommation ». C’était dix
+mois avant que j’écrive la prédiction. La moitié commerciale était le vrai pari, et je l’ai formulée
+si vaguement que le communiqué de presse d’un vendeur pouvait presque la trancher. L’affirmation
+intéressante était dans le titre : la concurrence allait s’intensifier sur le calcul dédié à la
+robotique. Je ne lui ai jamais donné de critère. Quant à savoir si les nouvelles puces embarquées y
+ont été pour quelque chose, je ne me suis laissé aucun moyen de le vérifier.
+
+<a id="4-open-weight-parity"></a>
+
+## 4. La parité des poids ouverts
+
+<Prediction locale="fr" confidence={60} outcome="unresolvable" note="Plutôt faux. Personne ne publie sur cinq benchmarks communs.">
+
+D’ici la fin de 2026, au moins un VLA à poids ouverts atteindra, à 5 % près, les performances du
+meilleur modèle propriétaire sur cinq des benchmarks de robotique les plus utilisés.
+
+</Prediction>
+
+L’an dernier, j’écrivais : « Les laboratoires propriétaires pourraient simplement cesser de publier
+des chiffres comparables, ce qui rendrait l’écart impossible à mesurer. » C’est à peu près ce qui
+s’est passé, et les modèles ouverts n’y ont pas échappé.
+
+L’[Embodied Index](https://embodiedindex.ai/models/) rassemble les scores de simulation publiés pour
+1 224 modèles de contrôle de robots. Son constat principal : 85 % d’entre eux n’ont de score que sur
+un seul benchmark. Vingt-trois apparaissent sur trois ou plus. Aucun ne figure à la fois sur LIBERO,
+SimplerEnv, CALVIN et RoboCasa. Je n’ai trouvé aucun ensemble de cinq benchmarks communs sur lequel
+tester la prédiction.
+
+Là où un face-à-face existe, il ne flatte pas le camp ouvert. Le
+[classement PhAIL](https://phail.ai/) fait tourner des modèles sur de vrais bras Franka, et dans son
+tableau des tâches quotidiennes, la première place revient à GPT-6.3 Astra avec 87,6 % de fiabilité,
+devant Cosmos3 Nano, de NVIDIA, à 64,2 %, et GR00T N1.7 à 54,4 %. L’écart est de 23 points. (Oui, le
+modèle en tête de ce tableau est l’un de mes deux évaluateurs. Il n’a pas cité ce classement.
+L’autre évaluateur, si.)
+
+Je n’en ferais pas pour autant un « faux » net. PhAIL n’indique pas quels modèles sont à poids
+ouverts. Ses tableaux de simulation s’inversent selon un réglage : dans la vue que le site appelle
+« thinking is free » (la réflexion est gratuite), les modèles de pointe mènent nettement ; dans la
+vue par défaut, les modèles ouverts sont à égalité ou devant. Et un classement ne fait pas cinq
+benchmarks.
+
+**Là où je me suis trompé**
+
+Je n’ai pas nommé les cinq benchmarks. Je n’ai pas non plus vu venir que les meilleurs « cerveaux de
+robot » de la fin 2026 seraient des modèles généralistes de pointe branchés sur un robot, ce qui
+rend la catégorie du « meilleur VLA propriétaire » plus floue qu’il y a un an. Au moins, avec 60 %,
+c’était ma confiance la plus basse des douze.
+
+<a id="5-mobile-robots-vs-humanoids"></a>
+
+## 5. Robots mobiles contre humanoïdes
+
+<Prediction locale="fr" confidence={95} outcome="true" note="Moins évident qu’il y a un an.">
+
+D’ici la fin de 2026, le nombre de robots mobiles (AMR, AGV, manipulateurs mobiles) déployés
+commercialement et générant des revenus dépassera celui des humanoïdes dans des déploiements
+équivalents d’au moins 10 pour 1.
+
+</Prediction>
+
+Le rapport [World Robotics 2026 de l’IFR](https://ifr.org/worldrobotics/report-2026) compte 117 500
+robots de transport et de logistique vendus en 2025, en hausse de 21 %, contre environ 7 000
+humanoïdes de taille réelle. C’est du 17 pour 1 sur une seule année de ventes, et cela s’ajoute à un
+très grand parc installé : Amazon affirme à lui seul avoir déployé plus d’un million de robots de
+différents types. Des ventes ne sont pas des déploiements, et je ne peux pas donner le ratio exact.
+Je serais surpris qu’il soit descendu ne serait-ce que près de 10.
+
+Je la disais « assez sûre » à l’époque, et elle l’était. Mais elle l’est moins qu’avant.
+[Counterpoint](https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service)
+estime les livraisons d’humanoïdes à plus de 16 000 unités pour le seul troisième trimestre 2026, et
+à plus de 38 000 depuis le début de l’année. Le même cabinet en comptait
+[environ 16 000 installés sur toute l’année 2025](https://counterpointresearch.com/default.htm/insights/Global-Humanoid-Robot-Installations-Reach-16%2C000-Units-in-2025-as-Mass-Production-Picks-Pace).
+Des livraisons ne sont pas des déploiements qui rapportent, et beaucoup de ces unités partent dans
+des laboratoires, des écoles et sur des scènes. Mais plus que doubler en neuf mois n’est pas la
+courbe d’un format sans avenir.
+
+Si je refais cette prédiction pour 2027, je n’écrirai pas 95 % à côté.
+
+<a id="6-long-horizon-chaining"></a>
+
+## 6. Les longs enchaînements de tâches
+
+<Prediction locale="fr" confidence={85} outcome="true" note="La meilleure des douze, selon les deux évaluateurs.">
+
+Aucun système robotique présenté en 2026 n’exécutera de façon fiable (plus de 80 % de réussite du
+premier coup, `pass@1`) des enchaînements d’au moins 10 sous-tâches de manipulation distinctes, dans
+des environnements réellement non structurés, sans : (a) intervention humaine, (b) téléopération de
+certaines sous-tâches, ou (c) sélection flatteuse des démonstrations (sur l’environnement ou sur
+l’achèvement de la tâche).
+
+</Prediction>
+
+L’une des données les plus instructives de l’année vient de Figure, et c’est tout à leur honneur de
+l’avoir publiée. En septembre, ils ont testé
+[Helix 2.5 dans 30 foyers de la baie de San Francisco](https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization)
+que le robot n’avait jamais vus, avec des objets inconnus, sur trois tâches ménagères, en ne
+comptant un essai comme réussi que si la tâche entière était accomplie. Ce n’est pas un enchaînement
+de dix sous-tâches, mais c’est ce qui se rapproche le plus d’un test honnête de la même question.
+Résultat : 56 %. Sans leur pré-entraînement, 9 %.
+
+C’est un vrai progrès et une évaluation honnête, et c’est encore loin de 80 % sur dix sous-tâches
+distinctes. Les démos qui ressemblaient à des contre-exemples ne résistent pas aux critères. Une
+séquence de quatre minutes devant un lave-vaisselle, dans une cuisine connue, est une vidéo, pas un
+taux de réussite. Trier des colis pendant des jours, c’est une seule tâche répétée, l’objection même
+que je faisais à la démo d’une heure en 2025.
+
+Aucun des deux évaluateurs n’a trouvé de système annonçant plus de 80 % dans ces conditions. C’est
+une affirmation sur une absence : une démo privée que personne n’a publiée pourrait exister. Mais
+j’avais écrit « présenté », et rien ne l’a été.
+
+Le calcul des erreurs cumulées de l’an dernier tient toujours : 95 % par étape donnent encore 60 %
+sur dix étapes, et rien en 2026 ne nous en a affranchis.
+
+<a id="7-one-hour-world-models"></a>
+
+## 7. Une heure de modèle du monde
+
+<Prediction locale="fr" confidence={70} outcome="false" note="Une heure de vidéo, oui. Une heure de cohérence, non.">
+
+D’ici la fin de 2026, au moins un modèle du monde publié produira une prédiction vidéo cohérente
+(sans artefact majeur, violation de la physique ni dérive d’identité) pendant 1 heure de simulation
+continue d’un environnement robotique simple (manipulation sur table, navigation dans une seule
+pièce, ou cadre restreint comparable).
+
+</Prediction>
+
+C’est celle que je disais « plus audacieuse que le consensus », et le consensus avait raison.
+
+Le plus frustrant, c’est que l’heure elle-même est arrivée.
+[WBench-Long](https://arxiv.org/abs/2612.05396), publié le 3 décembre, évalue 17 modèles du monde à
+poids ouverts « de la minute à l’heure », et neuf d’entre eux savent générer en continu pendant
+soixante minutes. La durée n’est plus la difficulté, c’est la cohérence. Sur ces neuf modèles, six
+montrent une hausse statistiquement significative de l’erreur de rotation, à commandes identiques, à
+mesure que la génération avance. Le benchmark contrôle aussi les retours : quand on revient dans un
+lieu, est-ce encore le même ? Le modèle le plus solide réussit 82,52 % des retours quand la dernière
+visite date de moins de deux minutes, et 19,39 % quand elle date de plus de dix. Le modèle produit
+bien de la vidéo pendant une heure, mais quittez une pièce dix minutes et il l’a presque toujours
+oubliée.
+
+Un évaluateur a jugé celle-ci partielle, au motif que le cap de la durée était franchi. Je retiens
+la lecture la plus stricte, parce que les mots entre parenthèses de ma propre prédiction, « sans
+artefact majeur, violation de la physique ni dérive d’identité », en étaient tout l’enjeu.
+
+**Là où je me suis trompé**
+
+J’ai prolongé une courbe de durée en supposant que la cohérence suivrait. Ce sont en fait deux
+problèmes distincts. Mon propre paragraphe « pourquoi je pourrais me tromper » disait que la
+cohérence à long terme demanderait peut-être quelque chose que la vidéo purement autorégressive
+n’apporte pas, et c’est le meilleur résumé en une ligne des conclusions du benchmark. J’aurais dû
+écouter ce paragraphe et non celui du dessus.
+
+<a id="8-defense-robotics-investment"></a>
+
+## 8. L’investissement dans la robotique de défense
+
+<Prediction locale="fr" confidence={80} outcome="true" note="En hausse d’environ 128 %, avec un trimestre d’avance.">
+
+En 2026, l’investissement total dans la robotique de défense (capital-risque spécialisé dans la
+défense) augmentera d’au moins 100 % sur un an.
+
+</Prediction>
+
+PitchBook estime le capital-risque investi dans la robotique de défense et de sécurité à 8 milliards
+de dollars pour toute l’année 2025, et à
+[un record de 18,2 milliards à fin septembre 2026](https://finance.yahoo.com/technology/articles/drone-tech-deals-help-push-130035965.html).
+C’est une hausse d’environ 128 %, avec trois mois encore à compter.
+
+Deux réserves, l’une sur les preuves, l’autre sur le résultat.
+
+Sur les preuves : le chiffre de 8 milliards vient de
+[l’article de PitchBook lui-même](https://pitchbook.com/news/articles/drone-deals-fueled-vcs-139-surge-into-defense-robotics).
+Celui des neuf mois vient de son rapport du troisième trimestre, que je n’ai pu lire que dans des
+reprises et dans
+[la presse secondaire](https://penewswire.com/defense-robotics-vc-funding-hits-18-2-billion-as-european-startups-gain-ground/).
+Tous concordent, mais c’est un seul fournisseur de données et une seule définition du secteur.
+
+Sur le résultat : la levée de 5 milliards de dollars d’Anduril, en mai, représente environ 27 % du
+total. Sans cette seule opération, le chiffre des neuf mois tombe à 13,2 milliards, ce qui ne fait
+pas un doublement. La prédiction disait « investissement total », donc elle compte, mais « le
+secteur a doublé » et « une entreprise a levé cinq milliards de dollars » sont deux histoires très
+différentes.
+
+L’un des évaluateurs l’a jugée partielle, faute de trouver autre chose que les chiffres plus larges
+de la technologie de défense, qui partent d’une base 2025 bien plus élevée et ne doublent pas. C’est
+ma faute : je n’ai jamais dit de qui j’utiliserais les chiffres.
+
+<a id="9-fleet-orchestration"></a>
+
+## 9. L’orchestration de flottes
+
+<Prediction locale="fr" confidence={70} outcome="false" note="Pas cinq opérateurs. Zéro.">
+
+D’ici la fin de 2026, au moins 5 grands exploitants d’entrepôts (plus de 10 sites chacun) citeront
+publiquement la conformité à VDA 5050 ou l’orchestration de flottes multi-fournisseurs comme
+exigence explicite dans leurs appels d’offres ou critères d’achat de robots.
+
+</Prediction>
+
+VDA 5050 est une norme de communication qui permet à des robots de marques différentes d’obéir au
+même système de pilotage. Les deux évaluateurs ont cherché longuement, en anglais et en allemand, du
+côté de tous les noms évidents : DHL, GXO, Maersk, Walmart, Amazon, BMW, Volkswagen, Mercedes-Benz,
+Bosch. Aucun n’en a trouvé un seul qui le dise en public. La meilleure preuve est un fabricant de
+robots,
+[Innok Robotics](https://www.innok-robotics.de/en/news/vda-5050-standardisierte-schnittstelle-f%C3%BCr-fts-amr-und-leitsteuerung),
+qui écrit que « la compatibilité VDA 5050 est de plus en plus mentionnée comme critère dans les
+appels d’offres, surtout dans l’industrie automobile ». L’une des recherches a renvoyé ma propre
+prédiction comme source, ce qui n’est pas la façon dont on aime avoir raison.
+
+**Là où je me suis trompé**
+
+Je crois que la tendance est réelle. Les fournisseurs le disent, et la norme continue de mûrir. Mais
+j’ai attaché une tendance réelle à un déclencheur qui ne se déclenche presque jamais : les grands
+exploitants ne publient pas leurs appels d’offres. Mes réserves portaient sur les cycles de vente et
+sur un seuil trop élevé. Le vrai problème était plus simple : je demandais une déclaration publique
+sur un document privé. Si personne ne peut voir une prédiction se réaliser, elle sera notée fausse.
+
+<a id="10-humanoid-safety-regulation"></a>
+
+## 10. La réglementation de la sécurité des humanoïdes
+
+<Prediction locale="fr" confidence={80} outcome="false" note="Raté de peu, et l’erreur la plus chère.">
+
+D’ici la fin de 2026, au moins un incident avec un robot humanoïde (blessure, dégât matériel ou
+quasi-accident très médiatisé) entraînera : (a) une enquête réglementaire officielle, (b) une
+proposition de loi mentionnant expressément les robots humanoïdes, ou (c) un avis d’infraction de
+l’OSHA, l’agence américaine de la sécurité et de la santé au travail, ou son équivalent dans une
+grande juridiction.
+
+</Prediction>
+
+À 80 %, c’est l’erreur la plus chère de la liste.
+
+Ce qui s’en est le plus approché s’est passé à Macao en mars, quand une femme a été emmenée à
+l’hôpital après avoir croisé un robot humanoïde dans la rue. La police a confirmé qu’il n’y avait eu
+« aucun contact physique, aucune blessure et aucune poursuite ». Deux membres de l’Assemblée
+législative, Chao Ka Chon et Kou Ngon Seng, ont ensuite publié une déclaration commune qualifiant
+les règles actuelles d’« insuffisantes » et demandant des lignes directrices par catégorie de robots
+([Macau Daily Times](https://macaudailytimes.com.mo/lawmakers-seek-tighter-safety-rules-after-humanoid-robot-startles-pedestrian.html)).
+
+Un incident, l’attention du public, des élus qui nomment les humanoïdes : c’est la chaîne causale
+que je décrivais, jusqu’à l’avant-dernier maillon. Une déclaration avant l’ordre du jour n’est pas
+une proposition de loi. Le même article rapporte qu’« une législation complète prendra du temps ».
+
+L’ironie joue aussi dans l’autre sens. 2026 a bel et bien produit des règles officielles pour ces
+robots. En juillet, la FCC, le régulateur américain des télécommunications, a
+[ajouté à sa « Covered List » les « dispositifs robotiques avancés » produits à l’étranger](https://www.mayerbrown.com/en/insights/publications/2026/07/fcc-adds-foreign-produced-power-inverters-and-advanced-robotic-devices-to-covered-list),
+avec une définition qui nomme explicitement les « robots humanoïdes ». Et le 29 décembre,
+aujourd’hui, entrent en vigueur
+[des contrôles chinois à l’exportation](https://xkzj.mofcom.gov.cn/tzgg/art/2026/art_bbe816c4da834d04925f6a85efc1e786.html)
+sur les robots à pattes hautes performances, leurs articulations, leurs logiciels et leur
+technologie. Les régulateurs se sont donc bien tournés vers cette catégorie, et ce qui les a fait
+bouger, c’est la sécurité nationale et les chaînes d’approvisionnement, pas un robot tombé sur
+quelqu’un.
+
+**Là où je me suis trompé**
+
+J’ai enchaîné trois événements, un incident, l’attention du public et une réponse officielle, et
+donné 80 % à la chaîne sur douze mois. J’avais même écrit la raison de l’échec : « l’appareil
+réglementaire pourrait simplement être trop lent pour réagir en 2026 ». Chaque maillon paraissait
+probable à lui seul. Les réunir tous les trois dans une même année civile était un autre pari.
+
+<a id="11-standardized-benchmarking"></a>
+
+## 11. Des benchmarks communs
+
+<Prediction locale="fr" confidence={80} outcome="true" note="À la lettre seulement. Un « partiel » se défendrait.">
+
+D’ici la fin de 2026, au moins trois grands laboratoires de robotique (parmi Google DeepMind,
+NVIDIA, Physical Intelligence, Figure, OpenAI, Toyota Research, Boston Dynamics, ou équivalent)
+publieront des résultats sur le même benchmark de manipulation ou de navigation, créant la première
+comparaison concurrentielle sérieuse entre modèles de fondation pour la robotique.
+
+</Prediction>
+
+Vraie à la lettre, et je n’en suis pas fier. Si l’on tient toute la phrase pour contraignante, elle
+est partielle.
+
+Trois laboratoires ont bien publié sur le même benchmark, et ce benchmark est LIBERO.
+[NVIDIA publie les résultats de GR00T sur LIBERO](https://github.com/NVIDIA/Isaac-GR00T/blob/main/examples/LIBERO/README.md),
+série par série. L’[équipe Qwen annonce 97,9 %](https://github.com/qwenlm/qwen-vla) pour Qwen-VLA.
+[Robotics-0, de Xiaomi](https://github.com/XiaomiRobotics/Xiaomi-Robotics-0), annonce 98,7 %. Selon
+l’étude de NVIDIA, 562 des 1 162 soumissions de robotique à ICLR 2027 donnent des résultats sur le
+LIBERO standard.
+
+Mais relisez la seconde moitié de ma phrase : « créant la première comparaison concurrentielle
+sérieuse ». Un benchmark que la moitié du domaine publie et où tout le monde obtient 98 % est une
+formalité. L’Embodied Index a constaté que les scores LIBERO annoncés pour un même modèle, π0, vont
+de 37,4 % à 96,8 % sur 73 publications. Un seul nom de benchmark recouvre donc beaucoup de
+protocoles différents.
+
+Seul NVIDIA figure dans ma liste : le verdict s’appuie donc aussi sur « ou équivalent ». Les deux
+évaluateurs ont fini par plaider pour « partiel », l’un dans sa notation, l’autre en vérifiant cet
+article. Je garde « vrai » parce que la moitié mesurable de la phrase est remplie, et je signale que
+c’est la décision la plus généreuse de ce bilan.
+
+La comparaison que j’espérais est bien apparue, là où je ne l’attendais pas. Des classements tiers
+comme PhAIL placent désormais des modèles d’OpenAI, de Google, d’Anthropic, de NVIDIA et de Physical
+Intelligence sur les mêmes bras Franka, à partir d’un catalogue commun de tâches. Les laboratoires
+n’ont rien eu à coordonner : quelqu’un d’autre a acheté les bras et l’a fait. Je demandais l’an
+dernier qui paierait le matériel et où il serait installé. La réponse est une startup qui facture à
+l’essai.
+
+<a id="12-gaussian-splatting"></a>
+
+## 12. Le Gaussian Splatting
+
+<Prediction locale="fr" confidence={70} outcome="unresolvable" note="Plutôt faux. Il n’existe pas de liste de sujets où le classer.">
+
+D’ici la fin de 2026, le 3D Gaussian Splatting et les représentations dérivées feront partie des 3
+sujets les plus publiés dans les grandes conférences de robotique (ICRA, IROS, CoRL, RSS) pour la
+perception, la cartographie ou la planification.
+
+</Prediction>
+
+Les deux évaluateurs l’ont jugée la prédiction la plus mal conçue des douze, et ils ont raison.
+
+Le Gaussian Splatting représente une scène en 3D par un nuage de petites taches floues plutôt que
+par un maillage. Pour qu’il figure dans « les 3 sujets les plus publiés », il faut une liste de
+sujets, et il n’y en a pas. Face à « NeRF » et « voxels », il est peut-être bien dans le top 3. Face
+à « navigation » et « planification de mouvement », il en est loin.
+
+Les seuls chiffres viennent d’un comptage approximatif de mots-clés qu’un évaluateur a fait sur les
+articles d’arXiv qui se déclarent d’ICRA ou d’IROS 2026 : 13 sur 480 et 17 sur 477, soit environ
+3 %, loin derrière la navigation. Personne n’a reproduit ce comptage, et il ne couvre que les
+articles ayant une version arXiv : je ne le traite donc pas comme un classement. Le seul
+[outil public de suivi des sujets](https://huyicheng.github.io/robotics-topic-trends/) que je
+connaisse n’inclut pas encore IROS 2026 et ne couvre qu’une partie de CoRL.
+
+Le 3DGS est un axe de recherche sain et en croissance en robotique. Il n’est pas devenu « le
+standard de fait » en un an, et la formulation que j’avais choisie n’aurait jamais pu le montrer,
+dans un sens ou dans l’autre.
+
+---
+
+## La calibration
+
+Douze prédictions, dont dix peuvent être notées. En comptant chaque « partiel » pour un demi-point :
+
+<StatRow
+  stats={[
+    { value: '60 %', label: 'Taux de réussite', against: 'J’annonçais 80 % en moyenne' },
+    {
+      value: '0,206',
+      label: 'Score de Brier',
+      against: '0 est parfait. Répondre 50 % partout donne 0,200',
+    },
+    {
+      value: '0,243',
+      label: 'En comptant les invérifiables comme ratées',
+      against: 'Répondre 50 % partout donne 0,208',
+    },
+  ]}
+/>
+
+Le score de Brier est la moyenne des « coûts de Brier » affichés sur chaque carte : le carré de
+l’écart entre ce que j’ai annoncé et ce qui s’est passé.
+
+J’étais donc trop sûr de moi d’environ 20 points, et je n’ai pas fait mieux que quelqu’un qui aurait
+haussé les épaules à chaque question. Le coût le plus lourd est celui de la prédiction 10 : annoncée
+à 80 %, elle coûte 0,64 à elle seule, près d’un tiers du total.
+
+Mes deux évaluateurs ont compté différemment dans leurs propres rapports, ce qui est une leçon de
+notation en soi. L’un donnait un score de Brier de 0,10 et 7 sur 10 à l’exercice ; l’autre 0,22 et
+6,5 sur 10. Ils ont lu le même article et cherché sur le même web. Presque tout l’écart vient de
+quatre prédictions (4, 7, 8 et 10) où ma formulation laissait place à deux lectures honnêtes.
+
+Les ratés ont une forme nette. Les trois prédictions fausses, toutes entre 70 et 80 %, avaient
+besoin qu’une seconde chose se produise une fois la technologie au point :
+
+- Les modèles du monde ont atteint une heure, mais ne sont pas restés cohérents (7).
+- Les acheteurs veulent peut-être l’orchestration, mais ne le disent pas en public (9).
+- Des incidents ont eu lieu, mais les institutions n’ont pas agi dans l’année (10).
+
+Mes deux paris sur quelque chose qui n’arriverait _pas_ vite ont tenu tous les deux : les humanoïdes
+n’ont pas dépassé les robots mobiles, et les longs enchaînements ne sont pas devenus fiables. Dix
+prédictions sont bien trop peu pour y voir une tendance. Mais pour quelqu’un qui ouvrait l’article
+de l’an dernier en citant la peur d’être un techno-pessimiste frileux, il est un peu gênant que les
+paris pessimistes aient été les plus sûrs.
+
+## Ce que je ferais autrement
+
+Quatre règles, toutes apprises à mes dépens.
+
+**Une seule affirmation par prédiction.** Les prédictions 1 et 7 associaient chacune un exploit et
+une exigence de qualité. L’exploit est arrivé les deux fois, et l’exigence de qualité a entraîné la
+prédiction dans sa chute.
+
+**Nommer la source de données à l’avance.** « Le capital-risque dans la robotique de défense » est
+vrai avec la série d’un fournisseur et partiel avec celle d’un autre. « Le top 3 des sujets » ne se
+tranche pas du tout.
+
+**Ne prédire que ce qui serait visible.** Les appels d’offres sont confidentiels. Le fonctionnement
+sans cloud chez un client n’est audité par personne, pas plus que la question de savoir si un robot
+a été vendu ou prêté. Si une prédiction peut se réaliser sans que personne ne puisse le voir, elle
+sera notée fausse.
+
+**Décoter chaque étape qui dépend d’une institution.** La technologie est allée plus vite que les
+régulateurs, les services achats et les relecteurs pendant toute l’année. Une chaîne de trois
+événements probables n’est pas elle-même probable.
+
+Il y en a une cinquième, plus petite. Sur douze niveaux de confiance, je ne suis jamais descendu
+sous 60 %. Soit je n’ai choisi que des choses auxquelles je croyais, ce qui donne une liste moins
+intéressante, soit j’hésitais à écrire un petit nombre à côté de ma propre idée.
+
+## Le thème a-t-il tenu ?
+
+L’an dernier, j’écrivais que « 2026 sera l’année où l’IA incarnée se heurte au mur du déploiement »,
+et que l’écart entre une démo convaincante et un système qui fonctionne 10 000 fois d’affilée était
+plus large que l’engouement ne le laissait croire.
+
+Je pense que cela a tenu, et c’est la partie de l’article que je défendrais le plus. L’un des tests
+de généralisation les plus soigneux de l’année a donné 56 % dans des foyers inconnus. Un modèle de
+robot à 552 milliards de paramètres existe, et ce n’est pas lui qui est en tête du benchmark. Des
+modèles du monde tournent pendant une heure et perdent la trace d’une pièce en dix minutes. Les
+livraisons d’humanoïdes ont plus que doublé, et les robots qui rapportent sont encore, pour la
+plupart, ceux qui ont des roues.
+
+Les deux jokers que je nommais se sont partagés. L’argent de la défense est arrivé encore plus vite
+que prévu, et il redessine la carte des financements comme annoncé. La « première blessure grave
+causée par un humanoïde » qui devait « changer le débat réglementaire du jour au lendemain » n’est
+pas venue. Le débat a bougé quand même, pour des raisons qui tiennent plus à la sécurité nationale
+qu’à la sécurité des personnes.
+
+Ce que j’ai complètement manqué, c’est qui se retrouverait dans les classements. Il y a un an,
+« modèle de fondation pour robots » désignait un VLA venu d’un laboratoire de robotique. Fin 2026,
+la tête d’un classement sur robots réels est occupée par des modèles généralistes de pointe. Ce
+changement touche d’un coup les prédictions 1, 4 et 11, et aucun de mes douze paris ne l’anticipait.
+
+L’an dernier, je concluais ainsi : « Des prédictions qui ne peuvent pas être fausses ne sont pas des
+prédictions, ce sont des esquives déguisées en analyses. » À cette aune, l’exercice a fonctionné.
+Trois étaient clairement fausses, et deux ne pouvaient pas l’être, ce que je n’avais pas remarqué en
+les écrivant.
+
+Si vous avez des éléments qui feraient bouger l’un de ces verdicts, en particulier les chiffres de
+PitchBook derrière la prédiction 8, un appel d’offres public pour la prédiction 9, ou un vrai
+décompte des sujets pour la prédiction 12, je veux vraiment les voir.
+[Écrivez-moi](mailto:contact@dtsbourg.me).
+
+La liste de 2027 est la prochaine étape : une affirmation par pari, moins d’esquives involontaires,
+et au moins un nombre sous les 50 %. En attendant, je retourne au travail !
+
+---
+
+> Ce bilan a été noté par GPT-6.3 Astra et Gemini 4 Neon, travaillant indépendamment, puis coordonné
+> et vérifié à la source par Claude. Les verdicts, et les erreurs qu’ils décrivent, sont les miens.
