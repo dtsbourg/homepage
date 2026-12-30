@@ -13,6 +13,8 @@ import {
   BlueSkyIcon,
 } from '@/components/SocialIcons'
 import portraitImage from '@/images/portrait.jpg'
+import { JsonLd } from '@/components/JsonLd'
+import { person } from '@/lib/person'
 import { alternates } from '@/lib/site'
 
 function SocialLink({
@@ -52,13 +54,21 @@ function MailIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 
 export const metadata: Metadata = {
   title: 'About',
-  description: "I'm Dylan Bourgeois. I craft artificially intelligent minds.",
+  description:
+    'Dylan Bourgeois is an AI engineer and founder in New York: co-author of GNNExplainer, co-founder of Claryo, founding engineer at Robust.AI.',
   alternates: alternates('/about'),
 }
 
 export default function About() {
   return (
     <Container className="mt-16 sm:mt-32">
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'ProfilePage',
+          mainEntity: person,
+        }}
+      />
       <div className="grid grid-cols-1 gap-y-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-12">
         <div className="lg:pl-20">
           <div className="max-w-xs px-2.5 lg:max-w-none">
@@ -142,7 +152,7 @@ export default function About() {
         </div>
         <div className="lg:pl-20">
           <ul role="list">
-            <SocialLink href="http://github.com/dtsbourg" icon={GitHubIcon}>
+            <SocialLink href="https://github.com/dtsbourg" icon={GitHubIcon}>
               Find me on GitHub
             </SocialLink>
             <SocialLink

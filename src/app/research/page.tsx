@@ -54,7 +54,7 @@ function Publication({
 export const metadata: Metadata = {
   title: 'Research',
   description:
-    'Research on graph neural networks, explainability, machine learning for code, and real-time machine learning for particle physics.',
+    'Research by Dylan Bourgeois on weight-space programming, formal checks of French law, graph neural networks (GNNExplainer) and machine learning for code.',
   alternates: alternates('/research'),
 }
 
@@ -65,6 +65,40 @@ export default function Speaking() {
       intro="This work is the product of diverse research interests and a variety of research opportunities that I have been lucky enough to pursue. The overarching goal is to provide interpretable methods, useful in their application but that also provide a broader understanding of the problem at hand."
     >
       <div className="space-y-20">
+        <ResearchSection title="Independent work">
+          <Publication
+            title="Installed, not trained: plugging programs into a model's weights"
+            description="Exact programs written into the weights of Qwen3.5-4B, a pretrained language model, with no training. Each one is worked out from formulas and ships as a small patch that can be removed."
+            authors="D. Bourgeois"
+            event="Zenodo 2026"
+            ctas={[
+              { title: 'Article', href: '/en/articles/installed-not-trained' },
+              {
+                title: 'PDF',
+                href: '/en/articles/installed-not-trained.pdf',
+              },
+              {
+                title: 'DOI',
+                href: 'https://doi.org/10.5281/zenodo.24570919',
+              },
+            ]}
+          />
+          <Publication
+            title="Checking French law with Z3 and Lean"
+            description="An audit of all 76 French codes, 165,362 articles in force. What a machine checker finds in the law, what the proofs do and don't certify, and which errors can be caught before a text takes effect."
+            authors="D. Bourgeois"
+            event="Article series, 2026"
+            ctas={[
+              { title: 'Part 1', href: '/en/articles/checked-not-compiled' },
+              { title: 'Part 2', href: '/en/articles/find-and-replace' },
+              { title: 'Part 3', href: '/en/articles/before-it-starts' },
+              {
+                title: 'Code',
+                href: 'https://github.com/dtsbourg/fr-law-formal',
+              },
+            ]}
+          />
+        </ResearchSection>
         <ResearchSection title="Publications">
           <Publication
             title="Explanations and meaningful information: at the interface between technical capabilities and legal frameworks"

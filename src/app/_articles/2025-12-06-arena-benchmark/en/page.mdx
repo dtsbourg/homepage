@@ -22,6 +22,9 @@ export const article = {
   description:
     'The benchmarks driving AI development have a fatal flaw: they reward performance over competence, eloquence over accuracy. Understanding this gap is the first step to building, and choosing, systems that actually work.',
   slug: 'arena-benchmark',
+  searchTitle: 'Who Judges the Machines? How AI Benchmarks Mislead',
+  searchDescription:
+    'AI benchmarks reward performance over competence and eloquence over accuracy. Understanding that gap is the first step to choosing systems that work.',
   lang: 'en',
 }
 
@@ -38,6 +41,7 @@ who will win based on their current rating."
 
 <Figure
   src={socialNetwork}
+  alt="Film still: the Elo rating formulas written on a dorm window"
   title="Social Network"
   caption="Screenshot from the movie The Social Network by David Fincher (2010). Ironically, [the formula has a typo ...](https://www.reddit.com/r/MovieDetails/comments/cx70is/in_the_social_network_andrew_garfield/)"
 />
@@ -89,6 +93,7 @@ check the rankings like athletes checking league standings.
 
 <Image
   src={linkedinScreenshot}
+  alt="LinkedIn post arguing that Mistral Large 3 trails the leaders, citing its 38 on Artificial Analysis and its 28th place on LMArena"
   title="LinkedIn Screenshot"
   caption="Screenshot from LinkedIn showing the impact of LMArena on company perceptions."
 />
@@ -159,6 +164,7 @@ the vote is cast.
 
 <Figure
   src={lmarenaCompare}
+  alt="LMArena battle screen: two anonymous assistants answer the same prompt, with buttons to vote left, right, tie or both bad"
   title="Demo of LMArena comparison"
   caption="An example of comparing two models on LMArena."
 />
@@ -202,6 +208,7 @@ measure and what users need.
 
 <Figure
   src={lmarenaLeaderboard}
+  alt="LMArena leaderboard overview: gemini-3-pro leads the text ranking and claude-opus-4-5 thinking leads WebDev"
   title=""
   caption="A screenshot from the current LMArena leaderboard (as of December 6th 2025)"
 />
@@ -328,7 +335,12 @@ designed to measure fluid intelligence, the kind of abstract reasoning that lets
 problems they've never seen before. The puzzles look simple: given a 10×10 grid with colored squares
 following some pattern, predict how the pattern continues.
 
-<Figure src={arc} title="ARC-AGI" caption="A sample puzzle from the ARC-AGI dataset." />
+<Figure
+  src={arc}
+  alt="ARC-AGI puzzle: three pairs of grids where enclosed green shapes get filled in yellow, and a fourth with the answer left as a question mark"
+  title="ARC-AGI"
+  caption="A sample puzzle from the ARC-AGI dataset."
+/>
 
 Humans, including children, solve these puzzles by extracting principles. "Ah, the squares turn
 yellow when they are enclosed by green squares." Models, even frontier ones, mostly fail. When they
@@ -351,6 +363,7 @@ good measure."
 
 <Figure
   src={goodhart}
+  alt="Black and white portrait of Charles Goodhart"
   title="Charles Goodhart"
   caption="Charles Goodhart, the economist who coined the term 'Goodhart's law'."
 />
@@ -414,6 +427,7 @@ It's happening right now across the benchmark ecosystem:
 
 <Figure
   src={mmlu}
+  alt="Rows of the MMLU-CF dataset: multiple-choice questions with four options and the correct answer"
   title="the MMLU dataset"
   caption="Example data from the [MMLU-CF dataset](https://huggingface.co/datasets/microsoft/MMLU-CF/viewer/default/val?row=0&views%5B%5D=val)"
 />
@@ -456,7 +470,11 @@ overall rankings without checking category-specific performance. Investors value
 benchmark positions without understanding confidence intervals. Reddit users get confused about AI
 progress.
 
-<Image src={redditScreenshot} title="Reddit Screenshot" />
+<Image
+  src={redditScreenshot}
+  alt="Reddit post asking why Llama 405B ranks below Gemma 3 12B on the LMArena text leaderboard"
+  title="Reddit Screenshot"
+/>
 
 Different users need radically different things:
 
@@ -520,7 +538,7 @@ The leaderboard may crown a champion. But a champion of what? And for whom? And 
 win a race when the finish line measures the wrong distance, in the wrong direction, toward a
 destination no one actually needs to reach?
 
-<Image src={deepmind} />
+<Image src={deepmind} alt="" />
 
 ## Reading Between the Rankings
 
@@ -683,7 +701,11 @@ network that would reshape how humans connect. The formula worked because rating
 was simple: people could agree, roughly, on attractiveness. The criteria were shallow but
 consistent.
 
-<Image src={socialNetwork2} title="The Social Network" />
+<Image
+  src={socialNetwork2}
+  alt="Film still from The Social Network: four students gathered around a computer screen"
+  title="The Social Network"
+/>
 
 While the story is surely apocryphal, today, that same formula sits at the heart of a much harder
 problem: rating the intelligence of artificial intelligence itself. Not the "narrow" intelligence of
@@ -747,6 +769,7 @@ And, of course, the final one: are we sure this is really a good idea?
 
 <Figure
   src={goodidea}
+  alt="Script page. Mark: We're ranking girls. Eduardo: Why? Mark: To watch the bottom 200's heads explode. Eduardo: You think that's such a good idea? Mark: What's the algorithm?"
   title="Is this really a good idea?"
   caption="A screenshot from the script of The Social Network (2010), directed by David Fincher, screenplayed by Aaron Sorkin."
 />

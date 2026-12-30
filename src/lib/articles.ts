@@ -13,10 +13,15 @@ export interface Article {
   date: string
   lang?: string
   slug: string
+  // Shorter versions for search results, when the title or description on the
+  // page would be cut off there.
+  searchTitle?: string
+  searchDescription?: string
   // Optional, for search and citation metadata.
   keywords?: string[]
   updated?: string
   doi?: string
+  // Google Scholar only accepts a PDF served from the same folder as the page.
   pdf?: string
 }
 

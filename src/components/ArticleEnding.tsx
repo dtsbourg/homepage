@@ -10,14 +10,16 @@ const text = {
   en: {
     next: 'Read next',
     read: 'Read article',
-    bio: "I'm Dylan, an engineer and entrepreneur based in New York City. I build systems that perceive, understand, and act in the world.",
+    intro: "I'm",
+    bio: ', an engineer and entrepreneur based in New York City. I build systems that perceive, understand, and act in the world.',
     services: 'Work with me',
     rss: 'Follow by RSS',
   },
   fr: {
     next: 'À lire ensuite',
     read: "Lire l'article",
-    bio: 'Je suis Dylan, ingénieur et entrepreneur basé à New York. Je construis des systèmes qui perçoivent, comprennent et agissent dans le monde.',
+    intro: 'Je suis',
+    bio: ', ingénieur et entrepreneur basé à New York. Je construis des systèmes qui perçoivent, comprennent et agissent dans le monde.',
     services: 'Travailler avec moi (en anglais)',
     rss: 'Suivre par RSS (en anglais)',
   },
@@ -55,7 +57,13 @@ export async function ArticleEnding({
           ))}
         </div>
         <div className="mt-12 border-t border-zinc-100 pt-8 text-sm dark:border-zinc-700/40">
-          <p className="text-zinc-600 dark:text-zinc-400">{t.bio}</p>
+          <p className="text-zinc-600 dark:text-zinc-400">
+            {t.intro}{' '}
+            <Link href="/about" className={linkStyles}>
+              Dylan Bourgeois
+            </Link>
+            {t.bio}
+          </p>
           <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
             <Link href="/services" className={linkStyles}>
               {t.services}

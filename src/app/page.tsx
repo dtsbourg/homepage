@@ -23,7 +23,9 @@ import logoOgment from '@/images/logos/ogment.png'
 import logoStealth from '@/images/logos/ghost.svg'
 import { type ArticleWithSlug, getAllArticles } from '@/lib/articles'
 import { formatDate } from '@/lib/formatDate'
-import { alternates } from '@/lib/site'
+import { JsonLd } from '@/components/JsonLd'
+import { person } from '@/lib/person'
+import { alternates, siteUrl } from '@/lib/site'
 
 export const metadata: Metadata = {
   alternates: alternates('/'),
@@ -204,6 +206,15 @@ export default async function Home() {
 
   return (
     <>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'Dylan Bourgeois',
+          url: siteUrl,
+          publisher: person,
+        }}
+      />
       <Container className="mt-16 sm:mt-32">
         <div className="max-w-2xl">
           <h1 className="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
@@ -221,7 +232,7 @@ export default async function Home() {
               icon={XIcon}
             />
             <SocialLink
-              href="http://github.com/dtsbourg"
+              href="https://github.com/dtsbourg"
               aria-label="Follow on GitHub"
               icon={GitHubIcon}
             />

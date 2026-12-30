@@ -37,6 +37,7 @@ emerge.
 
 <Figure
   src={oriolTweet}
+  alt="Tweet by Oriol Vinyals crediting Gemini 3 to better pre-training and post-training, and calling post-training 'still a total greenfield'"
   title="Oriol's Tweet"
   caption="Source: [Oriol Vinyals's Tweet](https://x.com/OriolVinyalsML/status/1990854455802343680)"
 />
@@ -98,6 +99,7 @@ That is what **post-training** is fundamentally about.
 
 <Figure
   src={modelDevelopmentPipeline}
+  alt="Flow chart: pretraining, midtraining and long context produce OLMo 3 Base, then SFT, DPO and RLVR stages lead to the Think, Instruct and RL Zero models"
   title="Model Development Pipeline"
   caption="Model Development Pipeline for OLMo 3, the latest open model from AllenAI."
 />
@@ -116,6 +118,7 @@ inappropriate requests. It builds intuition, not expertise.
 
 <Figure
   src={preTraining}
+  alt="Table of the Dolma 3 sources: Common Crawl web pages are 76% of the 6T-token mix, followed by science PDFs, GitHub code, arXiv, math pages and Wikipedia"
   title="Pre-Training"
   caption="Composition of [Dolma 3](https://huggingface.co/datasets/allenai/dolma3_mix-6T-1025), the dataset used for pre-training OLMo 3. It includes a 9T pool of data, the 6T mix used for final model training, and the 150B mix used for experimentation."
 />
@@ -129,6 +132,7 @@ understanding and narrative continuity.
 
 <Figure
   src={midtraining}
+  alt="Timeline of recent language models from 2024 to 2025, with icons for the data types, learning rate schedule and long-context method each used in mid-training"
   title="Mid-Training"
   caption="Mid Training of recent models. Only selected models with detailed data mix are shown. In the long context part, Hybrid means a combination of different attention mechanisms, INT is the abbreviation for interleaving global and local attentions. Source: [Kaixiang Mo et al](https://arxiv.org/html/2510.06826v1)."
 />
@@ -137,6 +141,7 @@ This is the bridge. Pre-training gave the model fluency. Mid-training gives it l
 
 <Figure
   src={wikiqaDataset}
+  alt="Rows of the WikiQA dataset on Hugging Face, each pairing a question with a candidate answer and a label"
   title="WikiQA Dataset"
   caption="[WikiQA](https://huggingface.co/datasets/wiki_qa) one of the datasets used for mid-training of OLMo 3."
 />
@@ -282,6 +287,7 @@ learning from fixed examples or pairwise comparisons, the model actively explore
 
 <Figure
   src={rlTask}
+  alt="Four example RL tasks with their rewards: instruction following, math and coding are verifiable, general chat is scored by an LLM judge"
   title="RL Task"
   caption="Example RL Tasks for OLMo 3. There are some verifiable tasks, like math problems and code problems, and some non-verifiable tasks, like writing a story or a poem."
 />
@@ -435,7 +441,12 @@ expertise:
 - **Expert stage (RL)**: Discover through practice. Try new strategies. Learn from outcomes. Develop
   intuition beyond explicit rules.
 
-<Figure src={taskTree} title="Task Tree" caption="Task Tree for OLMo 3" />
+<Figure
+  src={taskTree}
+  alt="Dendrogram grouping OLMo evaluation tasks into code, math, fill-in-the-middle, multiple choice and generative question answering clusters"
+  title="Task Tree"
+  caption="Task Tree for OLMo 3"
+/>
 
 Reversing this sequence doesn't just make training harder, it fundamentally changes what the model
 learns. An RL-first approach forces the model to discover everything through trial and error,

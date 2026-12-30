@@ -1,12 +1,14 @@
 import { type Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ArticleEnding } from '@/components/ArticleEnding'
+import { JsonLd } from '@/components/JsonLd'
 import {
   type ArticleWithSlug,
   getAllArticles,
   getArticle,
   getArticleOgImageSrc,
 } from '@/lib/articles'
+import { person } from '@/lib/person'
 import { alternates, isLocale, type Locale, locales, siteUrl } from '@/lib/site'
 
 type Props = {
@@ -62,8 +64,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ogImageUrl = await getOgImageUrl(article, locale)
 
   return {
-    title: article.title,
-    description: article.description,
+    title: article.searchTitle
+      ? { absolute: article.searchTitle }
+      : article.title,
+    description: article.searchDescription ?? article.description,
     keywords: article.keywords
       ? ['Dylan Bourgeois', ...article.keywords]
       : [
@@ -109,7 +113,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           citation_publication_date: article.date.replaceAll('-', '/'),
           citation_doi: article.doi,
           citation_abstract_html_url: `${siteUrl}${path}`,
-          ...(article.pdf ? { citation_pdf_url: article.pdf } : {}),
+          ...(article.pdf
+            ? { citation_pdf_url: `${siteUrl}${article.pdf}` }
+            : {}),
         }
       : undefined,
     alternates: alternates(
@@ -137,18 +143,8 @@ export default async function ArticlePage({ params }: Props) {
     image: [await getOgImageUrl(article, locale)],
     datePublished: article.date,
     dateModified: article.updated ?? article.date,
-    author: {
-      '@type': 'Person',
-      name: article.author,
-      url: siteUrl,
-      jobTitle: 'AI Researcher & Engineer, Founder',
-      sameAs: ['https://twitter.com/dtsbourg', 'https://github.com/dtsbourg'],
-    },
-    publisher: {
-      '@type': 'Person',
-      name: 'Dylan Bourgeois',
-      url: siteUrl,
-    },
+    author: person,
+    publisher: { '@id': person['@id'] },
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': url,
@@ -168,18 +164,12 @@ export default async function ArticlePage({ params }: Props) {
       : {}),
     inLanguage: locale,
     isAccessibleForFree: true,
-    copyrightHolder: {
-      '@type': 'Person',
-      name: 'Dylan Bourgeois',
-    },
+    copyrightHolder: { '@id': person['@id'] },
   }
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+      <JsonLd data={structuredData} />
       <Content />
       <ArticleEnding article={article} locale={locale} />
     </>
