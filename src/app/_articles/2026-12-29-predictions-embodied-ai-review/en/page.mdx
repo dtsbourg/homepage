@@ -2,6 +2,7 @@ import { ArticleLayout } from '@/components/ArticleLayout'
 import Prediction from '@/components/mdx/Prediction'
 import PredictionScorecard, { StatRow } from '@/components/mdx/PredictionScorecard'
 import Callout from '@/components/mdx/Callout'
+import TableOfContents from '@/components/mdx/TableOfContents'
 
 export const article = {
   author: 'Dylan Bourgeois',
@@ -37,6 +38,48 @@ citation between now and Thursday. So let's see which ones look naive.
 The short version: five came true, two half true, three were wrong, and two can't be graded at all.
 That's 6 out of the 10 I could resolve, against an average stated confidence of 80%. I was
 overconfident, and in a very specific way that is worth looking at.
+
+<TableOfContents
+  groups={[
+    {
+      title: 'The grading',
+      items: [
+        { title: 'How this was graded', anchor: 'how-this-was-graded' },
+        { title: 'The scorecard', anchor: 'the-scorecard' },
+      ],
+    },
+    {
+      title: 'Predictions 1 to 6',
+      items: [
+        { title: '1. VLA scaling', anchor: '1-vla-scaling' },
+        { title: '2. Tactile VLAs', anchor: '2-tactile-vlas' },
+        { title: '3. On-board VLAs', anchor: '3-on-board-vlas' },
+        { title: '4. Open-weight parity', anchor: '4-open-weight-parity' },
+        { title: '5. Mobile robots vs humanoids', anchor: '5-mobile-robots-vs-humanoids' },
+        { title: '6. Long-horizon chaining', anchor: '6-long-horizon-chaining' },
+      ],
+    },
+    {
+      title: 'Predictions 7 to 12',
+      items: [
+        { title: '7. One-hour world models', anchor: '7-one-hour-world-models' },
+        { title: '8. Defense robotics investment', anchor: '8-defense-robotics-investment' },
+        { title: '9. Fleet orchestration', anchor: '9-fleet-orchestration' },
+        { title: '10. Humanoid safety regulation', anchor: '10-humanoid-safety-regulation' },
+        { title: '11. Standardized benchmarking', anchor: '11-standardized-benchmarking' },
+        { title: '12. Gaussian Splatting', anchor: '12-gaussian-splatting' },
+      ],
+    },
+    {
+      title: 'Looking back',
+      items: [
+        { title: 'The calibration', anchor: 'the-calibration' },
+        { title: 'What I would do differently', anchor: 'what-i-would-do-differently' },
+        { title: 'Did the theme hold?', anchor: 'did-the-theme-hold' },
+      ],
+    },
+  ]}
+/>
 
 ## How this was graded
 

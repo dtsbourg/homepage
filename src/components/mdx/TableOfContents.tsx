@@ -13,6 +13,12 @@ interface TableOfContentsProps {
   items?: TocItem[]
   // Optional: sections gathered under a few part labels, laid out two parts across.
   groups?: TocGroup[]
+  locale?: keyof typeof headings
+}
+
+const headings = {
+  en: 'Table of Contents',
+  fr: 'Sommaire',
 }
 
 function TocLink({ item }: { item: TocItem }) {
@@ -33,9 +39,13 @@ function TocLink({ item }: { item: TocItem }) {
 export default function TableOfContents({
   items = [],
   groups,
+  locale = 'en',
 }: TableOfContentsProps) {
   return (
-    <nav className="not-prose my-8 rounded-xl border border-zinc-200 bg-zinc-50/50 p-5 dark:border-zinc-700/50 dark:bg-zinc-800/30">
+    <nav
+      aria-label={headings[locale]}
+      className="not-prose my-8 rounded-xl border border-zinc-200 bg-zinc-50/50 p-5 dark:border-zinc-700/50 dark:bg-zinc-800/30"
+    >
       <div className="mb-4 flex items-center gap-2">
         <svg
           className="h-5 w-5 text-zinc-500 dark:text-zinc-400"
@@ -45,6 +55,7 @@ export default function TableOfContents({
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
+          aria-hidden="true"
         >
           <line x1="8" y1="6" x2="21" y2="6" />
           <line x1="8" y1="12" x2="21" y2="12" />
@@ -54,7 +65,7 @@ export default function TableOfContents({
           <line x1="3" y1="18" x2="3.01" y2="18" />
         </svg>
         <span className="text-sm font-semibold text-zinc-700 dark:text-zinc-300">
-          Table of Contents
+          {headings[locale]}
         </span>
       </div>
       {groups ? (

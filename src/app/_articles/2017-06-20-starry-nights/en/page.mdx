@@ -1,4 +1,5 @@
 import { ArticleLayout } from '@/components/ArticleLayout'
+import starryNight from '../starry-night.jpg'
 
 export const article = {
   author: 'Dylan Bourgeois',
@@ -23,7 +24,12 @@ Is it the subject ? Somehow when we see this painting we associate its style to 
 style of the painting can be thought of as an independent component from the subject it represents,
 would it be possible to apply the style of _Starry Night_ to another painting of picture ?
 
-![Vincent van Gogh's famous Starry Night painting showing swirling night sky over a village](https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1280px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg)
+<Image
+  src={starryNight}
+  alt="Vincent van Gogh's famous Starry Night painting showing swirling night sky over a village"
+  loading="eager"
+  fetchPriority="high"
+/>
 
 In A Neural Algorithm of Artistic Style, [^1] published in 2015 by Gatys, Ecker & Bethge, the
 authors try to address this question using recent advancements in Artificial Neural Networks. They
@@ -43,8 +49,6 @@ means losing a lot of information about the structure of the image : when you se
 you don't count the individual pixels to recognise a cat. What you do is look for features. These
 are characteristics of what you are looking at that help you identify it : is it cute ? is it furry
 ? does it have a nose ? does it have whiskers ? ...
-
-![Close-up photograph of a cat's face demonstrating visual features used in image recognition](https://www.petdrugsonline.co.uk/images/page-headers/cats-master-header)
 
 Thankfully, researchers have already worked on this problem. A Convolutional Neural Network extracts
 **features** from an image. It does so in an abstract manner, looking for lines or shapes. These are
@@ -70,7 +74,7 @@ relatedness, between features. In other words, if you have some feature "blue" a
 "swirly", they are highly correlated in Starry Night. [^3] Formally this is computed as the Gramian
 Matrix in the feature space, a common measure of correlation. [^4]
 
-![Diagram showing content and style representations being combined through neural style transfer algorithm](https://3.bp.blogspot.com/-jYGbp0Ow1Cc/WA6oWw63F7I/AAAAAAAABWc/8_E5A1dbPP4xeo1GuIGTsYvG6TuXIfmoQCLcB/s1600/image06.png)
+![Diagram showing content and style representations being combined through neural style transfer algorithm](https://3.bp.blogspot.com/-jYGbp0Ow1Cc/WA6oWw63F7I/AAAAAAAABWc/8_E5A1dbPP4xeo1GuIGTsYvG6TuXIfmoQCLcB/s800-rj/image06.png)
 
 We have now got all the pieces to the puzzle ! We extract structure from the image, and style from
 the painting. When similar features are matched between the image and the painting (for example a
@@ -81,7 +85,7 @@ looks a lot like the painting, but retaining its structure.
 I'll leave you with some examples taken from the paper and some cool flower dinosaurs by Chris
 Rodley [^6]:
 
-![Artistic style transfer example showing flower patterns applied to create colorful dinosaur illustrations by Chris Rodley](http://kottke.org/plus/misc/images/chris-rodley-01.jpg)
+![Artistic style transfer example showing flower patterns applied to create colorful dinosaur illustrations by Chris Rodley](https://kottke.org/plus/misc/images/chris-rodley-01.jpg)
 
 Have you generated some cool style transferred art ? Share it with me on
 [twitter](https://twitter.com/dtsbourg) !

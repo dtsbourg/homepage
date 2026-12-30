@@ -1,6 +1,7 @@
 import { ArticleLayout } from '@/components/ArticleLayout'
 import Callout from '@/components/mdx/Callout'
 import Figure from '@/components/mdx/Figure'
+import VideoEmbed from '@/components/mdx/VideoEmbed'
 import modelDevelopmentPipeline from '../olmo.png'
 import oriolTweet from '../oriol-tweet.png'
 import preTraining from '../pre-train-mix.png'
@@ -8,6 +9,7 @@ import midtraining from '../midtraining.png'
 import wikiqaDataset from '../wikiqa.png'
 import taskTree from '../task-tree.png'
 import rlTask from '../rl-task.png'
+import TableOfContents from '@/components/mdx/TableOfContents'
 
 export const article = {
   author: 'Dylan Bourgeois',
@@ -59,6 +61,21 @@ like end-to-end optimization methods and more like a skill curriculum.
 In this post, I'll try to break down how this curriculum works, why it matters, and what open
 questions remain as we refine the craft of teaching machines to think.
 
+<TableOfContents
+  items={[
+    { title: 'The limits of pre-training', anchor: 'the-limits-of-pre-training' },
+    { title: 'The model development pipeline', anchor: 'the-model-development-pipeline' },
+    {
+      title: 'The three (current) pillars of post-training',
+      anchor: 'the-three-current-pillars-of-post-training',
+    },
+    { title: 'Why sequencing matters', anchor: 'why-sequencing-matters' },
+    { title: 'What remains unsolved', anchor: 'what-remains-unsolved' },
+    { title: 'Teaching rather than training', anchor: 'teaching-rather-than-training' },
+    { title: 'Resources', anchor: 'resources' },
+  ]}
+/>
+
 ## The limits of pre-training
 
 Next-token prediction is a powerful learning objective because it exposes a model to:
@@ -75,12 +92,7 @@ However, it also has fundamental constraints:
 - It mostly teaches correlation, not causation
 - It lacks persistent feedback on outcomes
 
-<iframe
-  className="aspect-video w-full"
-  src={'https://www.youtube.com/embed/aR20FWCCjAs'}
-  title="Ilya Sutskever on the limits of pre-training"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-></iframe>
+<VideoEmbed id="aR20FWCCjAs" title="Ilya Sutskever on the limits of pre-training" />
 
 A pre-trained model might generate code that looks correct but doesn't run. It can produce fluent
 explanations that are wrong in subtle ways. It may respond helpfully in one domain but fail to

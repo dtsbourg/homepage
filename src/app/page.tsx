@@ -222,8 +222,15 @@ export default async function Home() {
           </h1>
           <p className="mt-6 text-base text-zinc-600 dark:text-zinc-400">
             I&apos;m Dylan, an engineer and entrepreneur based in New York City.{' '}
-            I build systems that perceive, understand, and act in the world.
-            Let&apos;s chat!
+            I build systems that perceive, understand, and act in the world. I
+            also{' '}
+            <Link
+              href="/services"
+              className="font-medium text-darkLavender transition hover:text-darkLavender/80 dark:text-lavender dark:hover:text-lavender/80"
+            >
+              work with companies
+            </Link>{' '}
+            that want to do the same. Let&apos;s chat!
           </p>
           <div className="mt-6 flex gap-6">
             <SocialLink
@@ -268,7 +275,6 @@ export default async function Home() {
             ))}
           </div>
           <div className="space-y-10 lg:pl-16 xl:pl-24">
-            {/* <Newsletter /> */}
             <Resume />
           </div>
         </div>

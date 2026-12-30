@@ -1,6 +1,7 @@
 import { ArticleLayout } from '@/components/ArticleLayout'
 import AheadTable from '@/components/mdx/law/AheadTable'
 import KeptEdit from '@/components/mdx/law/KeptEdit'
+import TableOfContents from '@/components/mdx/TableOfContents'
 
 export const article = {
   author: 'Dylan Bourgeois',
@@ -60,6 +61,28 @@ semblables sur le droit fédéral suisse et les a
 [racontées](https://pascalbirchler.com/errors-in-swiss-federal-law/) ce mois-ci. Parmi les erreurs
 confirmées, 36 se trouvaient dans des versions consolidées suisses qui n’avaient pas encore pris
 effet.
+
+<TableOfContents
+  locale="fr"
+  items={[
+    {
+      title: 'Des erreurs qui n’ont pas encore eu lieu',
+      anchor: 'des-erreurs-qui-nont-pas-encore-eu-lieu',
+    },
+    { title: 'Des réécritures qui gardent le bug', anchor: 'des-réécritures-qui-gardent-le-bug' },
+    {
+      title: 'Des règles qui ne reposent plus sur rien',
+      anchor: 'des-règles-qui-ne-reposent-plus-sur-rien',
+    },
+    {
+      title: 'Ce que les contrôles signalent et laissent de côté',
+      anchor: 'ce-que-les-contrôles-signalent-et-laissent-de-côté',
+    },
+    { title: 'Les faire corriger', anchor: 'les-faire-corriger' },
+    { title: 'Essayer soi-même', anchor: 'essayer-soi-même' },
+    { title: 'Sources', anchor: 'sources' },
+  ]}
+/>
 
 ## Des erreurs qui n’ont pas encore eu lieu
 

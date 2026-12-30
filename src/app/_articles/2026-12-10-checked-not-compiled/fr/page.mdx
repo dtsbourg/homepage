@@ -3,6 +3,7 @@ import FindingsTable from '@/components/mdx/law/FindingsTable'
 import GapSize from '@/components/mdx/law/GapSize'
 import GreenBuild from '@/components/mdx/law/GreenBuild'
 import LawHole from '@/components/mdx/law/LawHole'
+import TableOfContents from '@/components/mdx/TableOfContents'
 
 export const article = {
   author: 'Dylan Bourgeois',
@@ -66,6 +67,23 @@ avoir essayé sur le droit français, voici quatre constats.
    trouve font un seul jour ou un seul euro de large.
 4. **Le droit a besoin de tests de non-régression.** Le moment le plus utile pour lancer un contrôle
    est celui où un texte change, avant sa signature.
+
+<TableOfContents
+  locale="fr"
+  items={[
+    { title: 'Que veut dire compiler une loi ?', anchor: 'que-veut-dire-compiler-une-loi' },
+    { title: 'Comment trouve-t-on un trou ?', anchor: 'comment-trouve-t-on-un-trou' },
+    { title: 'Quelqu’un peut-il tomber dedans ?', anchor: 'quelquun-peut-il-tomber-dedans' },
+    { title: 'Qu’ajoute la preuve ?', anchor: 'quajoute-la-preuve' },
+    {
+      title: 'À quoi ressembleraient des tests pour la loi ?',
+      anchor: 'à-quoi-ressembleraient-des-tests-pour-la-loi',
+    },
+    { title: 'Et ensuite ?', anchor: 'et-ensuite' },
+    { title: 'Essayer soi-même', anchor: 'essayer-soi-même' },
+    { title: 'Sources', anchor: 'sources' },
+  ]}
+/>
 
 ## Que veut dire compiler une loi ?
 

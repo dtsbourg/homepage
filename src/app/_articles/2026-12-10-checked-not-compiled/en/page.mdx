@@ -3,6 +3,7 @@ import FindingsTable from '@/components/mdx/law/FindingsTable'
 import GapSize from '@/components/mdx/law/GapSize'
 import GreenBuild from '@/components/mdx/law/GreenBuild'
 import LawHole from '@/components/mdx/law/LawHole'
+import TableOfContents from '@/components/mdx/TableOfContents'
 
 export const article = {
   author: 'Dylan Bourgeois',
@@ -63,6 +64,22 @@ they? Having tried it on French law, here are four claims.
    day or a single euro wide.
 4. **Law needs regression tests.** The most useful moment to run a check is when a text changes, and
    before it is signed.
+
+<TableOfContents
+  items={[
+    { title: 'What does it mean to compile a law?', anchor: 'what-does-it-mean-to-compile-a-law' },
+    { title: 'How do you find a hole?', anchor: 'how-do-you-find-a-hole' },
+    { title: 'Can anyone stand in it?', anchor: 'can-anyone-stand-in-it' },
+    { title: 'What does the proof add?', anchor: 'what-does-the-proof-add' },
+    {
+      title: 'What would a test suite for the law look like?',
+      anchor: 'what-would-a-test-suite-for-the-law-look-like',
+    },
+    { title: 'Where could this go next?', anchor: 'where-could-this-go-next' },
+    { title: 'Running it yourself', anchor: 'running-it-yourself' },
+    { title: 'Sources', anchor: 'sources' },
+  ]}
+/>
 
 ## What does it mean to compile a law?
 

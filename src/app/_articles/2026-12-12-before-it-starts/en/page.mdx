@@ -1,6 +1,7 @@
 import { ArticleLayout } from '@/components/ArticleLayout'
 import AheadTable from '@/components/mdx/law/AheadTable'
 import KeptEdit from '@/components/mdx/law/KeptEdit'
+import TableOfContents from '@/components/mdx/TableOfContents'
 
 export const article = {
   author: 'Dylan Bourgeois',
@@ -54,6 +55,18 @@ a change already scheduled. The faults that do turn up come in three kinds:
 The idea of checking scheduled law comes from Pascal Birchler, who ran similar checks on Swiss
 federal law and [wrote them up](https://pascalbirchler.com/errors-in-swiss-federal-law/) this month.
 Of the errors he confirmed, 36 were in Swiss consolidations that had not taken effect yet.
+
+<TableOfContents
+  items={[
+    { title: 'Errors that have not happened yet', anchor: 'errors-that-have-not-happened-yet' },
+    { title: 'Rewrites that keep the bug', anchor: 'rewrites-that-keep-the-bug' },
+    { title: 'Rules with nothing under them', anchor: 'rules-with-nothing-under-them' },
+    { title: 'What the checks flag and leave out', anchor: 'what-the-checks-flag-and-leave-out' },
+    { title: 'Getting them fixed', anchor: 'getting-them-fixed' },
+    { title: 'Running it yourself', anchor: 'running-it-yourself' },
+    { title: 'Sources', anchor: 'sources' },
+  ]}
+/>
 
 ## Errors that have not happened yet
 

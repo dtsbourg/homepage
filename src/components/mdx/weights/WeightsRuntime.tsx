@@ -5,12 +5,25 @@ import { useEffect, useRef } from 'react'
 import { TAPE_FONTS } from './fonts'
 import { SKELETONS } from './skeletons'
 
+// The tape letters only matter once the figures run, so their stylesheet is
+// added after the page has rendered instead of holding it back.
+function loadTapeFonts() {
+  if (document.querySelector('link[data-tape-fonts]')) return
+  let link = document.createElement('link')
+  link.rel = 'stylesheet'
+  link.href = TAPE_FONTS
+  link.dataset.tapeFonts = ''
+  document.head.append(link)
+}
+
 // Loads the measured data and the figure code, then mounts every WeightsFigure in the article.
 // Rendered once, after the last figure.
 export default function WeightsRuntime() {
   let ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    loadTapeFonts()
+
     let cleanup: (() => void) | undefined
     let cancelled = false
     let root =
@@ -36,7 +49,6 @@ export default function WeightsRuntime() {
 
   return (
     <div ref={ref} className="wi not-prose">
-      <link rel="stylesheet" href={TAPE_FONTS} precedence="default" />
       <div className="tip" id="tip" hidden />
     </div>
   )

@@ -2,6 +2,7 @@ import { ArticleLayout } from '@/components/ArticleLayout'
 import Prediction from '@/components/mdx/Prediction'
 import PredictionScorecard, { StatRow } from '@/components/mdx/PredictionScorecard'
 import Callout from '@/components/mdx/Callout'
+import TableOfContents from '@/components/mdx/TableOfContents'
 
 export const article = {
   author: 'Dylan Bourgeois',
@@ -39,6 +40,61 @@ paraissent naïves.
 En bref : cinq se sont réalisées, deux à moitié, trois étaient fausses, et deux ne peuvent pas être
 notées du tout. Cela fait 6 sur les 10 que j’ai pu trancher, pour une confiance moyenne annoncée de
 80 %. J’étais trop sûr de moi, et d’une façon bien précise qui mérite qu’on s’y arrête.
+
+<TableOfContents
+  locale="fr"
+  groups={[
+    {
+      title: 'La notation',
+      items: [
+        { title: 'Comment j’ai noté', anchor: 'comment-jai-noté' },
+        { title: 'Le bilan', anchor: 'le-bilan' },
+      ],
+    },
+    {
+      title: 'Prédictions 1 à 6',
+      items: [
+        { title: '1. Le passage à l’échelle des VLA', anchor: '1-le-passage-à-léchelle-des-vla' },
+        { title: '2. Les VLA tactiles', anchor: '2-les-vla-tactiles' },
+        { title: '3. Les VLA embarqués', anchor: '3-les-vla-embarqués' },
+        { title: '4. La parité des poids ouverts', anchor: '4-la-parité-des-poids-ouverts' },
+        {
+          title: '5. Robots mobiles contre humanoïdes',
+          anchor: '5-robots-mobiles-contre-humanoïdes',
+        },
+        {
+          title: '6. Les longs enchaînements de tâches',
+          anchor: '6-les-longs-enchaînements-de-tâches',
+        },
+      ],
+    },
+    {
+      title: 'Prédictions 7 à 12',
+      items: [
+        { title: '7. Une heure de modèle du monde', anchor: '7-une-heure-de-modèle-du-monde' },
+        {
+          title: '8. L’investissement dans la robotique de défense',
+          anchor: '8-linvestissement-dans-la-robotique-de-défense',
+        },
+        { title: '9. L’orchestration de flottes', anchor: '9-lorchestration-de-flottes' },
+        {
+          title: '10. La réglementation de la sécurité des humanoïdes',
+          anchor: '10-la-réglementation-de-la-sécurité-des-humanoïdes',
+        },
+        { title: '11. Des benchmarks communs', anchor: '11-des-benchmarks-communs' },
+        { title: '12. Le Gaussian Splatting', anchor: '12-le-gaussian-splatting' },
+      ],
+    },
+    {
+      title: 'Avec le recul',
+      items: [
+        { title: 'La calibration', anchor: 'la-calibration' },
+        { title: 'Ce que je ferais autrement', anchor: 'ce-que-je-ferais-autrement' },
+        { title: 'Le thème a-t-il tenu ?', anchor: 'le-thème-a-t-il-tenu' },
+      ],
+    },
+  ]}
+/>
 
 ## Comment j’ai noté
 
