@@ -1,0 +1,594 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+import Prediction from '@/components/mdx/Prediction'
+import PredictionList from '@/components/mdx/PredictionList'
+import BarList from '@/components/mdx/BarList'
+import Callout from '@/components/mdx/Callout'
+
+export const article = {
+  author: 'Dylan Bourgeois',
+  date: '2026-12-31',
+  title: 'The robots work. Who owns the work? 12 predictions for 2027',
+  description:
+    'Twelve bets on robotics and physical AI in 2027: robot companies that buy their customers, general models that beat robot models, the first fleet hack, and who gets paid when a machine does the job.',
+  slug: 'predictions-physical-ai-2027',
+  searchTitle: '12 predictions for robotics and physical AI in 2027',
+  searchDescription:
+    'Twelve falsifiable predictions for robotics and physical AI in 2027, each with odds, a pass or fail test, and the reasons it might be wrong.',
+  lang: 'en',
+  keywords: [
+    'robotics',
+    'physical AI',
+    'predictions',
+    '2027',
+    'humanoid robots',
+    'robot foundation models',
+    'robot training data',
+    'forecasting',
+  ],
+}
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+The best score on [one real-robot leaderboard](https://phail.ai/) now belongs to a model that was
+built to write text and code. A year ago I made
+[twelve predictions](/en/articles/predictions-embodied-ai) about whether robots would work, and when
+I [graded them](/en/articles/predictions-embodied-ai-review) this week, that was the one I hadn't
+seen coming.
+
+So for 2027 I'm more interested in the next question. If a machine can do the job, who gets paid for
+it, and who answers for it when it goes wrong?
+
+My own answer is that **the most valuable companies won't be robotics companies or data companies.
+They will be the ones that own an outcome**: AI-native businesses that build or buy the robot, run
+it, and sell clean floors, moved pallets or finished walls. I made that argument for software in
+[Skin in the game](/en/articles/skin-in-the-game-vertical-ai). I think it applies even more when the
+product weighs 60 kilos and can break something.
+
+I also learned a few things about making predictions. Last year's average confidence was 80%, and I
+got 6 out of 10. So this time there is one claim per bet, and a test that names what counts. I think
+each of these is more likely than not, or it wouldn't be on the list, but my odds are lower than
+last year's and I expect to get about four of them wrong. (I had promised at least one number below
+50%. I tried it, and a prediction at 10% is just a confident way of saying something won't happen.
+So I kept the bets I believe in.)
+
+<PredictionList
+  groups={[
+    {
+      title: 'The money',
+      items: [
+        {
+          n: 1,
+          title: 'If you can’t sell to them, buy them',
+          anchor: '1-if-you-cant-sell-to-them-buy-them',
+          confidence: 70,
+        },
+        {
+          n: 2,
+          title: 'A robot’s mistakes are worth more than its successes',
+          anchor: '2-a-robots-mistakes-are-worth-more-than-its-successes',
+          confidence: 65,
+        },
+      ],
+    },
+    {
+      title: 'The brains',
+      items: [
+        {
+          n: 3,
+          title: 'The best robot brain wasn’t built for robots',
+          anchor: '3-the-best-robot-brain-wasnt-built-for-robots',
+          confidence: 70,
+        },
+        {
+          n: 4,
+          title: 'Robots stop taking turns',
+          anchor: '4-robots-stop-taking-turns',
+          confidence: 80,
+        },
+        {
+          n: 5,
+          title: 'Self-improvement gets a body',
+          anchor: '5-self-improvement-gets-a-body',
+          confidence: 60,
+        },
+      ],
+    },
+    {
+      title: 'The machines',
+      items: [
+        {
+          n: 6,
+          title: 'The robot in your living room is one you programmed',
+          anchor: '6-the-robot-in-your-living-room-is-one-you-programmed',
+          confidence: 65,
+        },
+        {
+          n: 7,
+          title: 'Record shipments, mass extinction',
+          anchor: '7-record-shipments-mass-extinction',
+          confidence: 75,
+        },
+        {
+          n: 8,
+          title: 'Someone hacks the fleet',
+          anchor: '8-someone-hacks-the-fleet',
+          confidence: 65,
+        },
+      ],
+    },
+    {
+      title: 'The people',
+      items: [
+        {
+          n: 9,
+          title: 'One person, 100 robots',
+          anchor: '9-one-person-100-robots',
+          confidence: 55,
+        },
+        {
+          n: 10,
+          title: 'The right not to train your replacement',
+          anchor: '10-the-right-not-to-train-your-replacement',
+          confidence: 60,
+        },
+      ],
+    },
+    {
+      title: 'The wild ones',
+      items: [
+        {
+          n: 11,
+          title: 'Robots keep the peace',
+          anchor: '11-robots-keep-the-peace',
+          confidence: 60,
+        },
+        {
+          n: 12,
+          title: 'The surgeon only watches',
+          anchor: '12-the-surgeon-only-watches',
+          confidence: 55,
+        },
+      ],
+    },
+  ]}
+/>
+
+<Callout type="info" title="The rules">
+  Every bet runs from 1 January to 31 December 2027 and needs public evidence. If nobody can see it
+  happen, it counts as a miss. Anything that happened before 2027 doesn't count, and I say so where
+  something already came close.
+</Callout>
+
+## 1. If you can't sell to them, buy them
+
+<Prediction confidence={70}>
+
+A robotics company buys a business it could have sold robots to, with at least 50 employees, and
+runs it itself.
+
+</Prediction>
+
+Selling robots to a cleaning company is miserable. The margins are thin, the pilot drags on, and if
+the robot works, the customer keeps most of the savings. At some point the obvious question is why
+you're selling to them at all.
+
+SoftBank Robotics has already asked it. In March its American arm
+[bought Green Clean Commercial](https://www.softbankrobotics.com/news/20260325/), a cleaning
+contractor, and kept it running as the "operational service engine" of a new business. The press
+release says the quiet part out loud: working inside live buildings "allows the models to
+continuously learn and improve while operations are being delivered". One deal gets you the revenue,
+the contracts, the staff who know the job, and the training data.
+
+That was 2026, so it doesn't count here. I'm betting it was the first of many, in cleaning,
+logistics, construction or farming.
+
+**Why I might be wrong**
+
+Robotics startups burn cash, and a cleaning company is mostly payroll. Partnerships get you onto the
+same floors without taking on the salaries. And the buyers may come from the other side: a private
+equity fund that owns the contractors and simply rents the robots.
+
+## 2. A robot's mistakes are worth more than its successes
+
+<Prediction confidence={65}>
+
+A named robotics or robot-data company says publicly that it pays, or charges, more for recordings
+of failures and recoveries than for clean demonstrations.
+
+</Prediction>
+
+Data for language models moved through stages. First you scraped the web. Then you paid people to
+label things. Then you paid experts, which is the business Mercor built. Then you built environments
+where a model could try, fail and be scored. Each stage was more expensive per example, and each one
+taught the model something the previous stage couldn't.
+
+Robotics is moving through the same stages, faster, and is currently in the "pay for hours of
+footage" one. That market is already open for business: companies
+[pay employers to record their crews at work](https://origindatapartners.com/physical-ai/companies-that-pay-to-record-work),
+and one published rate, from Mercor itself, is \$12 to \$18 per approved hour. Which suggests the
+Mercor of robotics may just be Mercor.
+
+But the thousandth hour of someone folding towels correctly teaches a robot very little. The useful
+clip is the second when the towel slips and a person catches it. Physical Intelligence built
+[a training method](https://arxiv.org/abs/2511.14759) around a robot's own experience and the
+corrections people make when it goes wrong. If that is where the learning is, that is where the
+price should go.
+
+**Why I might be wrong**
+
+Failures may turn out to be free. A deployed fleet produces them all day, so the companies that need
+them most may never have to buy any. And if prices do split this way, the contracts could stay
+private, in which case I lose this one without ever finding out.
+
+## 3. The best robot brain wasn't built for robots
+
+<Prediction confidence={70}>
+
+A company confirms that its robots are doing paid work for a customer with a general-purpose model
+choosing each movement, and no robot-specific AI model underneath.
+
+</Prediction>
+
+This is the one I missed completely last year. I made four predictions about models built for robots
+and none about the possibility that a general model would walk in and take the top spot.
+
+<BarList
+  title="Reliability on everyday tasks, real Franka arms"
+  max={100}
+  bars={[
+    { label: 'Human operator', value: 99.6, display: '99.6%' },
+    { label: 'GPT-6.3 Astra', note: 'general', value: 87.6, display: '87.6%', highlight: true },
+    { label: 'GPT-6.2 Astra', note: 'general', value: 80.6, display: '80.6%', highlight: true },
+    { label: 'FLUX-mimic-x', note: 'built for robots', value: 69.9, display: '69.9%' },
+    { label: 'Claude Opus 5.6', note: 'general', value: 64.8, display: '64.8%', highlight: true },
+    { label: 'Cosmos3 Nano', note: 'built for physical AI', value: 64.2, display: '64.2%' },
+    { label: 'GR00T N1.7', note: 'built for robots', value: 54.4, display: '54.4%' },
+  ]}
+>
+
+Source: [PhAIL](https://phail.ai/), 29 December 2026. Selected entries. General-purpose models are
+highlighted.
+
+</BarList>
+
+OpenAI's jump from 80.6% to 87.6% took less than two weeks. In the same month, OpenAI released
+Skydive, which operates a computer from a live video stream, and within three days
+[at least four robotics teams](https://www.humanoidsdaily.com/news/openai-skydive-robots-tuesday-labs-voxel-sharpa)
+had pointed it at a robot. They put camera feeds and buttons on a web page and let it click. One of
+those founders called it a robot foundation model. OpenAI's announcement hadn't mentioned robots at
+all.
+
+I'm not betting on the next score, though. Once a benchmark passes 80%, it has told you most of what
+it can. The better test is whether someone trusts the thing with a job. In factories today, the
+general model [is usually the planner](https://read.corematter.com/p/state-of-physical-ai-2026), and
+a specialised robot model does the moving. I'm betting that somebody drops the second one.
+
+If that happens, "robot brain" stops being a product category and becomes a thing you call through
+an API. That's bad news for companies whose only asset is the brain, and it's a large part of why I
+think the value moves to whoever owns the job.
+
+**Why I might be wrong**
+
+The leaderboard tasks are the easy ones. [Another benchmark](https://arxiv.org/abs/2610.34527) had
+GPT-6 Astra at 80% on simple contact tasks, 48% when it had to regulate force, and zero when it had
+to do both while changing its grip. Speed is the other problem: the leader completes 0.6 tasks a
+minute, and the human does 1.9. On PhAIL's simulated boards, when the clock keeps running while the
+model thinks, the models built for robots are back in front. A customer paying by the hour will
+notice.
+
+## 4. Robots stop taking turns
+
+<Prediction confidence={80}>
+
+A robot anyone can buy runs on a single model that sees, hears, speaks and moves at the same time,
+and its maker shows it changing task mid-movement because someone told it to.
+
+</Prediction>
+
+Talk to a robot today and you're usually using a walkie-talkie. You speak, it thinks, it moves, and
+if you say "no, the other one" halfway through, it finishes picking up the wrong one first.
+
+Full-duplex models fix that. They listen while they act. Skydive did it for the computer screen, and
+in research,
+[ELLSA](https://proceedings.iclr.cc/paper_files/paper/2026/hash/6d8af672c0bca7a4be6f0cd0d229c05c-Abstract-Conference.html)
+already does it with speech, vision and robot actions in one model, including what its authors call
+"action barge-ins". NVIDIA's [DyaPlex](https://research.nvidia.com/labs/amri/projects/DyaPlex/) has
+a humanoid listening, talking and gesturing at once. I haven't found one on sale that does it while
+doing a physical job.
+
+It sounds like a small interface improvement. I think it's the point where a robot starts to feel
+like something you work with instead of something you operate.
+
+**Why I might be wrong**
+
+"A single model" is a strict condition. The practical way to build this is several models stitched
+together, and a customer would never know the difference. Interrupting a moving arm is also a safety
+question, and the safe answer to "wait!" is to stop, not to improvise.
+
+## 5. Self-improvement gets a body
+
+<Prediction confidence={60}>
+
+A published, controlled experiment on a real robot shows that letting it change its own learning
+procedure makes it learn later tasks faster.
+
+</Prediction>
+
+Recursive self-improvement is the most loaded phrase in AI, so let me be narrow about it. A robot
+that practises and gets better is just learning. The interesting case is a robot that gets better
+_at getting better_.
+
+The pieces turned up in the last three months. Large models can now
+[write a robot policy's weights directly](https://arxiv.org/abs/2612.45610), with no gradient
+training, and reach 92% on a standard simulated benchmark. They can
+[edit a deployed policy](https://arxiv.org/abs/2612.14417) so that a real quadruped recovers from a
+fault. They wrote a [253-parameter controller](https://arxiv.org/abs/2611.21958) that steered a real
+tractor. In another paper, a robot that failed to lift a box
+[designed itself new gripper sleeves](https://arxiv.org/abs/2611.39816) and then lifted it.
+
+I have a soft spot for this one, because it's close to
+[what we did with a language model](/en/articles/installed-not-trained): programs written into the
+weights and shipped as a small patch. Apply that to a robot and the big model isn't the robot's
+brain, it's the engineer. It writes something tiny that runs on the machine, watches it fail,
+rewrites it, and leaves.
+
+What nobody has shown is the recursive part. A [93-page survey](https://arxiv.org/abs/2610.29677)
+from October concludes that the physical studies it reviewed "have yet to isolate gains attributable
+to recursion". That's a very clear gap for someone to fill.
+
+**Why I might be wrong**
+
+It's an expensive experiment: many robots, many resets, and a control group that gets the same
+practice without the self-modification. The likely outcome is a lot of papers with "recursive" in
+the title and no control group.
+
+## 6. The robot in your living room is one you programmed
+
+<Prediction confidence={65}>
+
+One programmable robot under \$1,000, with a camera and an open SDK, ships 50,000 units in 2027,
+confirmed by its maker.
+
+</Prediction>
+
+The home robot everyone is waiting for folds laundry. 1X opened preorders for NEO over a year ago,
+took more than 10,000 reservations in five days, and
+[began delivering this month](https://www.1x.tech/discover/1x-2026-update), to friends and family.
+
+Meanwhile, Hugging Face had close to
+[10,000 Reachy Minis](https://huggingface.co/blog/clem/reachymini-appstore) in people's hands by
+May. It's a small desktop robot that can't fold anything. Most of the people who built its first 200
+apps had never written robotics code. Then came
+[Microduck](https://axios.com/2026/08/27/hugging-face-debuts-microduck-a-399-robot), a \$399 biped
+that waddles, and it reportedly passed 10,000 orders within days.
+
+This is what the personal computer looked like at the start: a machine that did nothing useful, sold
+to people who wanted to find out what it could do. The difference is that in 1977 you had to learn
+to program it. Now you describe what you want and an agent writes the code.
+
+**Why I might be wrong**
+
+The PC had the spreadsheet. Nobody has found the robot's yet, and without one, these end up in the
+drawer with the drone. There's precedent for that too: Sphero's BB-8 and Anki's Cozmo were small,
+clever, programmable and sold in huge numbers a decade ago, and neither started a revolution. My bet
+is that a coding agent is the part they were missing.
+
+## 7. Record shipments, mass extinction
+
+<Prediction confidence={75}>
+
+A humanoid robot maker that has raised at least \$100 million files for insolvency or shuts down.
+
+</Prediction>
+
+Humanoid shipments
+[passed 38,000](https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service)
+in the first nine months of 2026, against
+[about 16,000 installed](https://counterpointresearch.com/default.htm/insights/Global-Humanoid-Robot-Installations-Reach-16%2C000-Units-in-2025-as-Mass-Production-Picks-Pace)
+in all of 2025. I expect 2027 to break that record easily. I also expect it to kill companies, and
+the two aren't in contradiction.
+
+<BarList
+  title="Unitree’s average revenue per humanoid, over three reported years"
+  bars={[
+    { label: 'First year', value: 593.4, display: 'RMB 593,400' },
+    { label: 'Second year', value: 260.4, display: 'RMB 260,400' },
+    { label: 'Third year', value: 166.4, display: 'RMB 166,400', highlight: true },
+  ]}
+>
+
+Source: Unitree's prospectus, via
+[China Biz Insider](https://chinabizinsider.com/chinas-robotics-price-war-has-already-begun-unitree-needs-a-second-act/).
+
+</BarList>
+
+Prices are collapsing, and the leader can live with that because it has the volume. The company in
+eighth place can't. We've seen this with solar panels, scooters and electric cars: the product wins
+and most of the people who make it don't. Yicai counts
+[at least 29 Chinese robotics companies](https://www.yicaiglobal.com/news/nearly-30-chinese-robotics-firms-go-under-in-last-two-years-despite-rapid-industry-growth)
+that have gone bankrupt, dissolved or stopped operating since 2025. One of the casualties, Dataa
+Robotics, had [raised about \$745 million](https://en.jiemian.com/article/12548182.html).
+
+**Why I might be wrong**
+
+There is an enormous amount of money around, and companies that have raised \$100 million rarely die
+in public. They get merged, "pivot", or are kept alive by a local government that would rather not
+have the headline.
+
+The price war may also stay in China.
+[Andrew Kang](https://x.com/Rewkang/status/2138370490955882729), who runs a listed robotics fund,
+expects the opposite in the US: too few robots, protected makers and "GPU level margins". But in his
+own illustrative numbers, most of the profit comes from the work the robot does, not from selling
+it.
+
+## 8. Someone hacks the fleet
+
+<Prediction confidence={65}>
+
+A vendor or public authority confirms a malicious intrusion that reached at least 100 deployed
+robots in a single incident. Robotaxis, delivery drones and vacuums count. Military systems don't.
+
+</Prediction>
+
+We already know attackers will go after physical infrastructure. A year ago this week, coordinated
+attacks hit
+[more than 30 wind and solar farms](https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/)
+in Poland, plus a plant that heats almost half a million homes. The Polish response team described
+the goal as "purely destructive" and compared it to arson.
+
+And we know robots are soft targets. In August a researcher published
+[two ways to take full control of a Unitree G1](https://thehackernews.com/2026/08/two-unitree-g1-edu-humanoid-robot-flaws.html),
+one of them starting over Bluetooth. In 2024 someone
+[took over robot vacuums in several US cities](https://www.abc.net.au/news/2024-10-11/robot-vacuum-yells-racial-slurs-at-family-after-being-hacked/104445408)
+and shouted slurs through them. That was funny, in a horrible way, because it was a vacuum.
+
+A fleet is one login controlling hundreds of machines with wheels, arms and cameras, inside
+buildings. Most companies have one person for the doors and another for the network. A robot fleet
+needs both to be the same person.
+
+**Why I might be wrong**
+
+It may happen and stay quiet. Vendors have every reason to call it an "outage", and most places
+don't force them to say otherwise. It's also possible that ransomware crews are still making easier
+money from hospitals and accounting software.
+
+## 9. One person, 100 robots
+
+<Prediction confidence={55}>
+
+A company says that one remote operator now covers at least 100 of its robots that pick, place or
+handle things for customers.
+
+</Prediction>
+
+In Manila, there are people whose job is to restock shelves in Japanese convenience stores. The
+robot does it alone until it drops a bottle, about 4% of the time, and then someone puts on a
+headset and picks it up from another country. Each of them
+[watches around 50 robots](https://restofworld.org/2025/philippines-offshoring-automation-tech-jobs/),
+according to an employee who spoke to Rest of World.
+
+So remote work has already come for physical jobs. The labour crosses the border, the worker
+doesn't, and neither does the local minimum wage.
+
+The number to watch is the ratio. At one to one, a remote robot is an expensive way of hiring
+someone. At one to 100, it's a different economy. I'd like every robotics company to publish it, the
+way Waymo publishes safety data.
+
+**Why I might be wrong**
+
+Doubling the ratio means halving the failures, and the last failures are the strange ones. The
+people doing this work already report dizziness from the headsets after a shift of about 50
+takeovers. And companies would much rather say "autonomous" than tell you who is watching.
+
+## 10. The right not to train your replacement
+
+<Prediction confidence={60}>
+
+A signed agreement between a union and an employer, in any country, specifically limits the use of
+workers' recordings to train robots.
+
+</Prediction>
+
+If prediction 2 is right and footage of skilled work is valuable, then somebody owns it. Today that
+is mostly the employer, and in some programmes it's the employer who decides how the money is split.
+
+Unions have noticed the robots. Hyundai's went on strike this summer for a say over them, and
+[settled for being kept informed](https://lostjobs.ai/ai-jobs/hyundai-union-100k-won-info-sharing-not-consent/).
+This week's news is more interesting: HD Hyundai Heavy Industries
+[signed a pact with its union](https://www.koreatimes.co.kr/business/companies/20261230/hd-hyundai-heavy-industries-union-sign-landmark-industrial-transition-pact)
+that defines what its surveillance cameras are for and bans using the footage for anything else. The
+reports I read don't mention training robots, but it isn't a big step from there.
+
+I think this will be one of the big labour questions of the decade. "Will a robot take my job" is
+hard to negotiate. "Did you film me to build it, and what do I get" is not.
+
+**Why I might be wrong**
+
+Contracts renew every few years, and this needs one to land in the right twelve months with the
+right sentence in it. Many of the workplaces being recorded have no union at all. And workers may
+simply prefer a cheque to a limit, which would be a perfectly reasonable choice, and would make this
+bet wrong.
+
+## 11. Robots keep the peace
+
+<Prediction confidence={60}>
+
+A government or international body monitoring a ceasefire in Ukraine confirms that it uses drones or
+ground robots to check compliance.
+
+</Prediction>
+
+Last week, the US
+[launched a mechanism](https://kyivindependent.com/us-launches-christmas-ceasefire-monitoring-mechanism-as-ukraine-fears-russian-violations/)
+to monitor a 48-hour Christmas truce. Each side then
+[accused the other](https://dronexl.co/2026/12/27/christmas-ceasefire-drone-violations-ukraine-russia/)
+of thousands of violations, most of them by drone. I couldn't find any public statement of how the
+monitors were checking.
+
+Drones aren't new to this job: the OSCE flew them in eastern Ukraine before 2022, alongside hundreds
+of human observers. What has changed is that it's now hard to imagine doing it with people in white
+jeeps. The front is too long, too mined, and too full of things that fly. Watching it with machines
+is the only version that makes sense to me.
+
+**Why I might be wrong**
+
+This is partly a bet on peace, and I have no special insight into that. The truces could collapse in
+January and never come back. The monitoring could also stay in the hands of intelligence services,
+who aren't known for explaining their methods.
+
+## 12. The surgeon only watches
+
+<Prediction confidence={55}>
+
+A hospital or company reports an AI-controlled robot clipping, cutting or stitching soft tissue
+inside a living patient, working out the movement itself while a surgeon supervises. Following a
+pre-drawn plan doesn't count.
+
+</Prediction>
+
+This month, a team in China published [SharpSurg](https://arxiv.org/abs/2612.09684), a system
+running on a commercial surgical robot. It completed a 25-step gallbladder removal in three out of
+three live pigs. Along the way it hit 41 anomalies, dealt with 36 on its own, and asked for a
+surgeon for the other five.
+
+That last number is the one I find most impressive. A robot that knows when to ask for help is much
+closer to an operating room than one that is right slightly more often.
+
+And the operating room is closer than I thought. In Hong Kong, a
+[first-in-human trial](https://clinicaltrials.gov/study/NCT07705828) has been recruiting patients
+since June. The surgeon does the main work at the console, and an AI-run "third hand" holds tissue
+out of the way and places clips when asked. It takes orders and doesn't make decisions. That's how I
+expect this to arrive: one small step at a time, with someone watching.
+
+Robots already cut human tissue on their own in one narrow sense: there is
+[a prostate system](https://www.therobotreport.com/procept-biorobotics-wins-de-novo-nod-fda-aquabeam-prostate-treatment/)
+that carries out a plan the surgeon has mapped. That's why pre-drawn plans don't count here. A clip
+placed by the Hong Kong arm on a spoken request would.
+
+**Why I might be wrong**
+
+The Hong Kong trial plans for ten patients and runs until 2029, so its results may not be public in
+time. Everything else I found is still in pigs. Medicine is slow on purpose, and this is one bet
+where I'd rather lose than see someone rush.
+
+## What would change my mind
+
+If I'm right, by next December the interesting robotics companies will look strangely like cleaning
+companies, warehouse operators and builders. The brain will be rented, the body will be cheap, and
+the hard part will be getting into the building and being trusted to stay.
+
+If I'm wrong, it will probably be because one of the layers turned out to be a real moat after all:
+a robot model that general models can't catch, or a humanoid so far ahead that everyone has to buy
+it. Both are possible. If you see either one coming, I'd like to hear about it.
+
+I'll grade these in December, in public, like
+[last time](/en/articles/predictions-embodied-ai-review). If you think one of these is obviously
+wrong, or already happened, please [tell me](mailto:contact@dtsbourg.me).
+
+Now back to building!
+
+---
+
+> GPT-6.3 Astra and Gemini 4 Neon stress-tested these predictions, looking for any that had already
+> come true, and Claude helped with the research and the drafting. Models from all three families
+> are on the leaderboard in prediction 3. The bets, and the odds, are mine.

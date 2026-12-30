@@ -4,6 +4,11 @@ import { type Locale } from '@/lib/site'
 // Hand-picked, best match first. The first two that exist in the reader's
 // language are shown, topped up with the most recent articles if needed.
 const related: Record<string, string[]> = {
+  'predictions-physical-ai-2027': [
+    'predictions-embodied-ai-review',
+    'skin-in-the-game-vertical-ai',
+    'installed-not-trained',
+  ],
   'predictions-embodied-ai-review': [
     'predictions-embodied-ai',
     'impedance-mismatch-automation',
