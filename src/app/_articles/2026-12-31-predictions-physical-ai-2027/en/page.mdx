@@ -81,8 +81,8 @@ So I kept the bets I believe in.)
         },
         {
           n: 4,
-          title: 'Robots stop taking turns',
-          anchor: '4-robots-stop-taking-turns',
+          title: 'AI stops taking turns',
+          anchor: '4-ai-stops-taking-turns',
           confidence: 80,
         },
         {
@@ -258,6 +258,10 @@ had pointed it at a robot. They put camera feeds and buttons on a web page and l
 those founders called it a robot foundation model. OpenAI's announcement hadn't mentioned robots at
 all.
 
+A week later, OpenAI stopped leaving it to others. It announced
+[GPT-Ada](https://openai.com/index/voyager), a general model it had tested on robots in its own lab,
+and said it wants partners that build or use them.
+
 I'm not betting on the next score, though. Once a benchmark passes 80%, it has told you most of what
 it can. The better test is whether someone trusts the thing with a job. In factories today, the
 general model [is usually the planner](https://read.corematter.com/p/state-of-physical-ai-2026), and
@@ -283,34 +287,46 @@ minute, and the human does 1.9. On PhAIL's simulated boards, when the clock keep
 model thinks, the models built for robots are back in front. A customer paying by the hour will
 notice.
 
-## 4. Robots stop taking turns
+## 4. AI stops taking turns
 
 <Prediction confidence={80}>
 
-A robot anyone can buy runs on a single model that sees, hears, speaks and moves at the same time,
-and its maker shows it changing task mid-movement because someone told it to.
+Full-duplex becomes the standard. At least three major AI companies ship a product that watches,
+listens and acts at the same time, on phones, computers or robots.
 
 </Prediction>
 
-Talk to a robot today and you're usually using a walkie-talkie. You speak, it thinks, it moves, and
-if you say "no, the other one" halfway through, it finishes picking up the wrong one first.
+Talking to an AI today is usually like using a walkie-talkie. You speak, it thinks, it acts, and if
+you say "no, the other one" halfway through, it finishes doing the wrong one first.
 
-Full-duplex models fix that. They listen while they act. Skydive did it for the computer screen, and
-in research,
-[ELLSA](https://proceedings.iclr.cc/paper_files/paper/2026/hash/6d8af672c0bca7a4be6f0cd0d229c05c-Abstract-Conference.html)
-already does it with speech, vision and robot actions in one model, including what its authors call
-"action barge-ins". NVIDIA's [DyaPlex](https://research.nvidia.com/labs/amri/projects/DyaPlex/) has
-a humanoid listening, talking and gesturing at once. I haven't found one on sale that does it while
-doing a physical job.
+In December, OpenAI showed what happens when you take the turns out. ChatGPT's old way of using a
+computer was to take a screenshot, think, click, and take another screenshot. Skydive streams the
+whole screen to the model, including while its own actions are running, and takes your voice as a
+live stream too. OpenAI says that cut the average task on one benchmark
+[from 11 minutes to about two](https://www.humanoidsdaily.com/news/openai-skydive-robots-tuesday-labs-voxel-sharpa),
+with similar accuracy.
 
-It sounds like a small interface improvement. I think it's the point where a robot starts to feel
-like something you work with instead of something you operate.
+It isn't alone. ByteDance launched
+[a model that watches, listens and speaks at once](https://seed.bytedance.com/en/blog/seedrealtime-audio-visual-full-duplex-llm-released-toward-omni-modal-natural-interaction)
+in August. Google released
+[its first full-duplex model](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/)
+two days after Skydive, though only for developers. Before the month was out, researchers had put
+the same idea [on a desktop](https://arxiv.org/abs/2612.40869) and
+[on a real robot arm](https://arxiv.org/abs/2612.45239) that keeps listening for "stop" while it
+works.
+
+What they share is that the model reacts to events instead of waiting for a prompt. On a phone, that
+means it can follow what the camera sees while you talk. On a robot, it matters even more, because
+the world doesn't wait for its turn: a box slips, a person walks past, you change your mind.
+
+It sounds like a small interface improvement. I think it's the point where AI starts to feel like
+something you work with instead of something you operate.
 
 **Why I might be wrong**
 
-"A single model" is a strict condition. The practical way to build this is several models stitched
-together, and a customer would never know the difference. Interrupting a moving arm is also a safety
-question, and the safe answer to "wait!" is to stop, not to improvise.
+Watching and talking at once is the easy half, and acting is the hard one. A model that never stops
+watching is also expensive to run, drains a phone, and asks people to leave a camera and a
+microphone on. Companies may keep it as a demo, or a mode you switch on, for longer than I expect.
 
 ## 5. Self-improvement gets a body
 
@@ -353,7 +369,7 @@ the title and no control group.
 
 <Prediction confidence={65}>
 
-One programmable robot under \$1,000, with a camera and an open SDK, ships 50,000 units in 2027,
+One programmable robot under \$1,000, with a camera and an open SDK, ships 100,000 units in 2027,
 confirmed by its maker.
 
 </Prediction>

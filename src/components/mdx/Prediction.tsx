@@ -31,39 +31,6 @@ const text = {
   },
 }
 
-function getConfidenceColor(confidence: number) {
-  if (confidence >= 80) {
-    return {
-      bar: 'bg-emerald-500 dark:bg-emerald-400',
-      text: 'text-emerald-600 dark:text-emerald-400',
-      badge:
-        'bg-emerald-500/15 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300',
-    }
-  }
-  if (confidence >= 65) {
-    return {
-      bar: 'bg-amber-500 dark:bg-amber-400',
-      text: 'text-amber-600 dark:text-amber-400',
-      badge:
-        'bg-amber-500/15 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300',
-    }
-  }
-  return {
-    bar: 'bg-rose-500 dark:bg-rose-400',
-    text: 'text-rose-600 dark:text-rose-400',
-    badge:
-      'bg-rose-500/15 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300',
-  }
-}
-
-function getConfidenceLabel(confidence: number) {
-  if (confidence >= 85) return 'Very High'
-  if (confidence >= 75) return 'High'
-  if (confidence >= 65) return 'Moderate'
-  if (confidence >= 50) return 'Medium'
-  return 'Low'
-}
-
 function GradedPrediction({
   confidence,
   outcome,
@@ -166,9 +133,6 @@ export default function Prediction({
     )
   }
 
-  const colors = getConfidenceColor(confidence)
-  const label = getConfidenceLabel(confidence)
-
   return (
     <div className="my-8 overflow-hidden rounded-xl border border-lavender/30 bg-lavender/5 dark:border-lavender/20 dark:bg-lavender/5">
       {/* Header */}
@@ -205,21 +169,14 @@ export default function Prediction({
           <span className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
             Confidence
           </span>
-          <div className="flex items-center gap-2">
-            <span className={`text-sm font-medium ${colors.text}`}>
-              {label}
-            </span>
-            <span
-              className={`rounded-full px-2 py-0.5 text-sm font-bold ${colors.badge}`}
-            >
-              {confidence}%
-            </span>
-          </div>
+          <span className="text-sm font-semibold text-zinc-800 tabular-nums dark:text-zinc-200">
+            {confidence}%
+          </span>
         </div>
         {/* Progress bar */}
         <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700">
           <div
-            className={`h-full rounded-full ${colors.bar} transition-all duration-500 ease-out`}
+            className="h-full rounded-full bg-darkLavender dark:bg-lavender"
             style={{ width: `${confidence}%` }}
           />
         </div>
