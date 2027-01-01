@@ -46,10 +46,10 @@ product weighs 60 kilos and can break something.
 
 I also learned a few things about making predictions. Last year's average confidence was 80%, and I
 got 6 out of 10. So this time there is one claim per bet, and a test that names what counts. I think
-each of these is more likely than not, or it wouldn't be on the list, but my odds are lower than
-last year's and I expect to get about four of them wrong. (I had promised at least one number below
-50%. I tried it, and a prediction at 10% is just a confident way of saying something won't happen.
-So I kept the bets I believe in.)
+nearly all of these are more likely than not, and the last one is a coin flip, but my odds are lower
+than last year's and I expect to get about four of them wrong. (I had promised at least one number
+below 50%. I tried it, and a prediction at 10% is just a confident way of saying something won't
+happen. So I kept the bets I believe in.)
 
 <PredictionList
   groups={[
@@ -60,7 +60,7 @@ So I kept the bets I believe in.)
           n: 1,
           title: 'If you can’t sell to them, buy them',
           anchor: '1-if-you-cant-sell-to-them-buy-them',
-          confidence: 70,
+          confidence: 85,
         },
         {
           n: 2,
@@ -112,7 +112,7 @@ So I kept the bets I believe in.)
           n: 8,
           title: 'Someone hacks the fleet',
           anchor: '8-someone-hacks-the-fleet',
-          confidence: 65,
+          confidence: 90,
         },
       ],
     },
@@ -129,7 +129,7 @@ So I kept the bets I believe in.)
           n: 10,
           title: 'The right not to train your replacement',
           anchor: '10-the-right-not-to-train-your-replacement',
-          confidence: 60,
+          confidence: 80,
         },
       ],
     },
@@ -146,7 +146,7 @@ So I kept the bets I believe in.)
           n: 12,
           title: 'The surgeon only watches',
           anchor: '12-the-surgeon-only-watches',
-          confidence: 55,
+          confidence: 50,
         },
       ],
     },
@@ -161,7 +161,7 @@ So I kept the bets I believe in.)
 
 ## 1. If you can't sell to them, buy them
 
-<Prediction confidence={70}>
+<Prediction confidence={85}>
 
 A robotics company buys a business it could have sold robots to, with at least 50 employees, and
 runs it itself.
@@ -446,7 +446,7 @@ it.
 
 ## 8. Someone hacks the fleet
 
-<Prediction confidence={65}>
+<Prediction confidence={90}>
 
 A vendor or public authority confirms a malicious intrusion that reached at least 100 deployed
 robots in a single incident. Robotaxis, delivery drones and vacuums count. Military systems don't.
@@ -505,7 +505,7 @@ takeovers. And companies would much rather say "autonomous" than tell you who is
 
 ## 10. The right not to train your replacement
 
-<Prediction confidence={60}>
+<Prediction confidence={80}>
 
 A signed agreement between a union and an employer, in any country, specifically limits the use of
 workers' recordings to train robots.
@@ -561,7 +561,7 @@ who aren't known for explaining their methods.
 
 ## 12. The surgeon only watches
 
-<Prediction confidence={55}>
+<Prediction confidence={50}>
 
 A hospital or company reports an AI-controlled robot clipping, cutting or stitching soft tissue
 inside a living patient, working out the movement itself while a surgeon supervises. Following a
